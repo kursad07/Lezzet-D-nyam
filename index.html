@@ -4,17 +4,170 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lezzet Dünyam</title>
 <style>
-:root{--bg:#fff8f0;--panel:#fff;--text:#30251f;--muted:#82756d;--line:#eee1d6;--accent:#e8792e;--soft:#fff0e3;--shadow:0 10px 28px #5b351510}*{box-sizing:border-box}body{margin:0;background:#e9dfd2;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;position:relative;isolation:isolate}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#e9dfd2;background-image:linear-gradient(180deg,transparent 0 56%,rgba(73,43,25,.12) 56.2%,transparent 57%),linear-gradient(90deg,transparent 0 7%,rgba(255,255,255,.34) 7.2% 7.5%,transparent 7.7% 31%,rgba(255,255,255,.3) 31.2% 31.5%,transparent 31.7% 63%,rgba(255,255,255,.3) 63.2% 63.5%,transparent 63.7%),repeating-linear-gradient(0deg,rgba(111,79,53,.08) 0 1px,transparent 1px 72px),linear-gradient(180deg,#eee8df 0 55%,#c6a17c 55% 57%,#9b704d 57% 100%);background-size:100% 100%,100% 100%,100% 100%,100% 100%;opacity:.95}body.dark::before{filter:brightness(.38) saturate(.7)}body.dark{--bg:#191715;--panel:#24211e;--text:#f6eee7;--muted:#b9aaa0;--line:#3a332e;--accent:#ff984f;--soft:#38291f;--shadow:0 10px 28px #0003}.wrap{max-width:1240px;margin:auto;padding:26px 22px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--accent);color:white;display:grid;place-items:center;font-size:25px}h1{font-size:25px;line-height:1.1;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.layout{display:grid;grid-template-columns:225px 1fr;gap:22px}.side,.panel,.card,.empty{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:13px;height:max-content;position:sticky;top:16px}.navlabel{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800;padding:9px}.nav{width:100%;text-align:left;border:0;background:none;color:var(--text);padding:10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between}.nav.active,.nav:hover{background:var(--soft);color:var(--accent);font-weight:750}.count{color:var(--muted);font-size:12px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:0 0 17px}.welcome h2{font-size:23px;margin:0}.welcome p{margin:3px 0 0;color:var(--muted)}.toolbar{display:flex;gap:9px;margin-bottom:15px}.search{flex:1;position:relative}.search input{width:100%;padding:12px 13px 12px 40px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;outline:none}.search span{position:absolute;left:13px;top:8px;font-size:20px;color:var(--muted)}input:focus,textarea:focus,select:focus{outline:2px solid #e8792e44;border-color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:12px;cursor:pointer}.chip.active{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:15px}.card{overflow:hidden;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);border-color:var(--accent)}.photo{height:145px;background:linear-gradient(135deg,var(--soft),var(--line));display:grid;place-items:center;font-size:42px;color:var(--accent);overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.top{display:flex;justify-content:space-between;gap:8px}.name{font-weight:800;font-size:16px;margin:0}.fav{border:0;background:none;color:#d85b50;font-size:21px;cursor:pointer;padding:0}.meta{font-size:12px;color:var(--muted);margin:7px 0}.stars{color:#e9a329;font-size:13px;letter-spacing:1px}.empty{padding:45px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:18px}.empty .emoji{font-size:36px;margin-bottom:10px}.backdrop{position:fixed;inset:0;background:#17110e99;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 24px 70px #0004}.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.mhead h3{margin:0;font-size:21px}.close{border:0;background:none;color:var(--muted);font-size:25px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}.field textarea{min-height:105px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.mfoot{display:flex;justify-content:space-between;gap:9px;margin-top:17px}.right{display:flex;gap:8px}.detailphoto{width:100%;max-height:270px;object-fit:cover;border-radius:12px}.detailmeta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.section{margin:16px 0}.section h4{margin:0 0 6px}.section p{white-space:pre-wrap;color:var(--muted);margin:0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#30251f;color:white;padding:11px 17px;border-radius:30px;display:none;z-index:10}.toast.show{display:block}@media(max-width:760px){.wrap{padding:17px 12px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:3px;padding:7px}.navlabel{display:none}.nav{white-space:nowrap;width:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.welcome{align-items:flex-start;flex-direction:column}.toolbar{flex-wrap:wrap}}
+*{box-sizing:border-box}
+/* The same palette tokens paint both the site and its colour samples. */
+[data-palette="feslegen"] {
+  --bg:#f5f6eb; --panel:#fffef8; --text:#20392c; --muted:#536454;
+  --accent:#236045; --soft:#deecd9; --line:#d5deca; --secondary:#c68a29;
+}
+[data-palette="tarcin"] {
+  --bg:#fff3e3; --panel:#fffcf7; --text:#442519; --muted:#735344;
+  --accent:#ac401c; --soft:#ffe1cb; --line:#edd4bb; --secondary:#e5a33a;
+}
+[data-palette="ege"] {
+  --bg:#edf7fc; --panel:#fbfeff; --text:#122e4a; --muted:#435f76;
+  --accent:#125799; --soft:#d7ecfc; --line:#c7deec; --secondary:#129887;
+}
+[data-palette="visne"] {
+  --bg:#fff1f2; --panel:#fffbfa; --text:#4a1e2d; --muted:#77515d;
+  --accent:#a31747; --soft:#ffdae5; --line:#efccd5; --secondary:#f28673;
+}
+[data-palette="lavanta"] {
+  --bg:#f5f1ff; --panel:#fefcff; --text:#302445; --muted:#655676;
+  --accent:#6841a0; --soft:#e9ddff; --line:#ddd2ee; --secondary:#cd75a2;
+}
+.dark[data-palette="feslegen"], .dark [data-palette="feslegen"] {
+  --bg:#101f19; --panel:#1b3026; --text:#f0f6e9; --muted:#b6cdbd;
+  --accent:#8cdbaa; --soft:#294936; --line:#385447; --secondary:#f3c378;
+}
+.dark[data-palette="tarcin"], .dark [data-palette="tarcin"] {
+  --bg:#241711; --panel:#35231b; --text:#fff2df; --muted:#dac0af;
+  --accent:#ffab77; --soft:#553121; --line:#604331; --secondary:#f4cd79;
+}
+.dark[data-palette="ege"], .dark [data-palette="ege"] {
+  --bg:#0d1c30; --panel:#152c43; --text:#ecf7ff; --muted:#b2cbdf;
+  --accent:#88caff; --soft:#1d4062; --line:#2c4a64; --secondary:#56d7c6;
+}
+.dark[data-palette="visne"], .dark [data-palette="visne"] {
+  --bg:#29131e; --panel:#3b1f2b; --text:#fff0f3; --muted:#dfbdcb;
+  --accent:#ff9cba; --soft:#60283e; --line:#66384b; --secondary:#ffb092;
+}
+.dark[data-palette="lavanta"], .dark [data-palette="lavanta"] {
+  --bg:#1d162c; --panel:#2c233f; --text:#f6eeff; --muted:#cfc1e3;
+  --accent:#c9adff; --soft:#483260; --line:#524268; --secondary:#ffa8ce;
+}
+body {
+  --on-accent:#fff;
+  --highlight:color-mix(in srgb,var(--panel) 45%,transparent);
+  --shadow:0 8px 26px color-mix(in srgb,var(--accent) 7%,transparent);
+  --rating:color-mix(in srgb,var(--secondary) 42%,var(--text));
+  --heart:#b2314c;
+  margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;
+  position:relative; isolation:isolate;
+}
+body.dark {
+  color-scheme:dark; --on-accent:var(--bg); --shadow:0 10px 28px #0003;
+  --heart:#ff9ea9;
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(180deg,transparent 56%,color-mix(in srgb,var(--accent) 6%,transparent) 56.2%,transparent 57%),
+    linear-gradient(90deg,transparent 7%,var(--highlight) 7.2% 7.5%,transparent 7.7% 31%,var(--highlight) 31.2% 31.5%,transparent 31.7% 63%,var(--highlight) 63.2% 63.5%,transparent 63.7%),
+    repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent) 4%,transparent) 0 1px,transparent 1px 72px),
+    linear-gradient(180deg,var(--bg) 55%,var(--line) 55% 57%,var(--soft) 57%);
+}
+#paletteToggle {
+  display:inline-flex; align-items:center; gap:8px;
+}
+#paletteToggle::after {
+  content:""; width:6px; height:6px; border:solid currentColor;
+  border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:-3px 1px 0 2px;
+}
+#paletteToggle[aria-expanded="true"]::after {
+  transform:rotate(225deg); margin-top:4px;
+}
+.sample {
+  display:block; width:48px; height:20px; border-radius:7px;
+  background:linear-gradient(90deg,var(--accent) 40%,var(--secondary) 40% 70%,var(--soft) 70%);
+  box-shadow:inset 0 0 0 1px #0001;
+}
+#paletteToggle .sample {width:30px; height:16px; border-radius:5px}
+#palettes:not([hidden]) {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;
+  margin:-8px 0 24px;
+}
+.palette-option {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-height:46px; padding:8px 4px; font:650 14px/1.3 system-ui,sans-serif;
+  color:var(--text); background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; cursor:pointer;
+}
+.palette-option:hover {border-color:var(--accent)}
+.palette-option[aria-pressed="true"] {
+  border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent);
+  color:var(--accent); font-weight:800;
+}
+.palette-option[aria-pressed="true"] .sample::before {
+  content:"✓"; display:grid; place-items:center; width:40%; height:100%;
+  color:var(--on-accent); font-size:13px;
+}
+button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:980px) {
+  header {flex-wrap:wrap}
+}
+@media(max-width:760px) {
+  #palettes:not([hidden]) {gap:5px; margin:-10px 0 18px}
+  .palette-option {flex-direction:column; gap:5px; padding:7px 1px; font-size:clamp(10px,3vw,13px)}
+  .palette-option .sample {width:min(86%,60px)}
+  .actions .btn {padding:10px; font-size:12px}
+  .search {min-width:150px}
+  #categoryNav {display:flex; gap:3px}
+  .side .nav {align-items:center; gap:5px}
+}
+.wrap{max-width:1240px;margin:auto;padding:26px 22px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:25px}h1{font-size:25px;line-height:1.1;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.layout{display:grid;grid-template-columns:225px 1fr;gap:22px}.side,.panel,.card,.empty{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:13px;height:max-content;position:sticky;top:16px}.navlabel{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800;padding:9px}.nav{width:100%;text-align:left;border:0;background:none;color:var(--text);padding:10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between}.nav.active,.nav:hover{background:var(--soft);color:var(--accent);font-weight:750}.count{color:var(--muted);font-size:12px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:0 0 17px}.welcome h2{font-size:23px;margin:0}.welcome p{margin:3px 0 0;color:var(--muted)}.toolbar{display:flex;gap:9px;margin-bottom:15px}.search{flex:1;position:relative}.search input{width:100%;padding:12px 13px 12px 40px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;outline:none}.search span{position:absolute;left:13px;top:8px;font-size:20px;color:var(--muted)}input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:12px;cursor:pointer}.chip.active{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:15px}.card{overflow:hidden;cursor:pointer;transition:transform .15s}.card:hover{transform:translateY(-3px);border-color:var(--accent)}.photo{height:145px;background:linear-gradient(135deg,var(--soft),var(--line));display:grid;place-items:center;font-size:42px;color:var(--accent);overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.top{display:flex;justify-content:space-between;gap:8px}.name{font-weight:800;font-size:16px;margin:0}.fav{border:0;background:none;color:var(--heart);font-size:21px;cursor:pointer;padding:0}.meta{font-size:12px;color:var(--muted);margin:7px 0}.stars{color:var(--rating);font-size:13px;letter-spacing:1px}.empty{padding:45px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:18px}.empty .emoji{font-size:36px;margin-bottom:10px}.backdrop{position:fixed;inset:0;background:#17110e99;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 24px 70px #0004}.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.mhead h3{margin:0;font-size:21px}.close{border:0;background:none;color:var(--muted);font-size:25px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}.field textarea{min-height:105px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.mfoot{display:flex;justify-content:space-between;gap:9px;margin-top:17px}.right{display:flex;gap:8px}.detailphoto{width:100%;max-height:270px;object-fit:cover;border-radius:12px}.detailmeta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.section{margin:16px 0}.section h4{margin:0 0 6px}.section p{white-space:pre-wrap;color:var(--muted);margin:0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 17px;border-radius:30px;display:none;z-index:10}.toast.show{display:block}@media(max-width:760px){.wrap{padding:17px 12px}.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow:auto;gap:3px;padding:7px}.navlabel{display:none}.nav{white-space:nowrap;width:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.welcome{align-items:flex-start;flex-direction:column}.toolbar{flex-wrap:wrap}}
 
 .cook-modal{width:min(760px,100%)}.cook-intro{color:var(--muted);font-size:13px;margin:-7px 0 16px}.cook-progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0 15px}.cook-progress>div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}.cook-step-label{font-size:12px;color:var(--accent);font-weight:850;letter-spacing:.08em;text-transform:uppercase}.cook-step-card{min-height:150px;padding:22px;border:1px solid var(--line);border-radius:15px;background:var(--bg);display:flex;align-items:center;margin:10px 0 14px}.cook-step-card p{font-size:clamp(18px,3vw,23px);line-height:1.55;margin:0;white-space:pre-wrap}.cook-step-card.done{justify-content:center;text-align:center;background:var(--soft)}.cook-step-card.done p{font-size:22px;font-weight:800;color:var(--accent)}.cook-navigation{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}.cook-timer{border:1px solid var(--line);border-radius:15px;padding:16px;background:color-mix(in srgb,var(--soft) 55%,var(--panel))}.cook-timer h4{margin:0 0 8px;font-size:16px}.timer-display{font-size:clamp(36px,8vw,52px);font-weight:850;letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums;padding:7px 0;color:var(--accent)}.timer-fields{display:flex;justify-content:center;align-items:end;gap:10px;flex-wrap:wrap}.timer-fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:11px;font-weight:750}.timer-fields input{width:88px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;text-align:center}.timer-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cook-tip{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0}@media(max-width:520px){.cook-step-card{min-height:170px;padding:16px}.cook-navigation .btn{flex:1}.timer-fields input{width:76px}}
 </style></head>
-<body><div class="wrap">
-<header><div class="brand"><div class="logo">♨</div><div><h1>Lezzet Dünyam</h1><div class="sub">En sevdiğin lezzetler, tek bir yerde.</div></div></div><div class="actions"><button class="btn" id="themeBtn">🌙 Koyu tema</button><button class="btn" id="exportBtn">↧ Yedekle</button><button class="btn" id="importBtn">↥ Yedekten yükle</button><input hidden type="file" id="importFile" accept="application/json"><button class="btn primary" id="addBtn">＋ Tarif ekle</button></div></header>
+<body data-palette="feslegen"><div class="wrap">
+<header><div class="brand"><div class="logo">♨</div><div><h1>Lezzet Dünyam</h1><div class="sub">En sevdiğin lezzetler, tek bir yerde.</div></div></div><div class="actions">
+<button class="btn" type="button" id="paletteToggle" aria-controls="palettes" aria-expanded="true"><span class="sample" aria-hidden="true"></span>Renk paleti</button>
+<button class="btn" id="themeBtn">🌙 Koyu tema</button><button class="btn" id="exportBtn">↧ Yedekle</button><button class="btn" id="importBtn">↥ Yedekten yükle</button><input hidden type="file" id="importFile" accept="application/json"><button class="btn primary" id="addBtn">＋ Tarif ekle</button></div></header>
+<div id="palettes" role="group" aria-label="Renk paletleri">
+  <button class="palette-option" type="button" data-palette="feslegen" aria-pressed="true"><span class="sample" aria-hidden="true"></span>Fesleğen</button>
+  <button class="palette-option" type="button" data-palette="tarcin" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Tarçın</button>
+  <button class="palette-option" type="button" data-palette="ege" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Ege</button>
+  <button class="palette-option" type="button" data-palette="visne" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Vişne</button>
+  <button class="palette-option" type="button" data-palette="lavanta" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Lavanta</button>
+</div>
 <div class="layout"><aside class="side"><div class="navlabel">Menü</div><button class="nav" data-view="favorites">♥ Favorilerim <span class="count" id="favCount">0</span></button><div class="navlabel">Kategoriler</div><div id="categoryNav"></div></aside>
 <main><div class="welcome"><div><h2 id="viewTitle">Tariflerin</h2><p id="viewDesc">Bugün mutfağında ne var?</p></div></div><div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Tarif adı veya malzemeye göre ara..."></div><button class="btn" id="suggestBtn">✨ Ne pişirsem?</button></div><div class="chips" id="chips"></div><div id="recipeGrid" class="grid"></div></main></div></div>
 <div class="backdrop" id="formModal"><div class="modal"><div class="mhead"><h3 id="formTitle">Yeni tarif ekle</h3><button class="close" data-close="formModal">×</button></div><form id="recipeForm"><div class="formgrid"><div class="field"><label>Tarif adı *</label><input id="rName" required maxlength="80" placeholder="Örn. Mercimek çorbası"></div><div class="field"><label>Kategori</label><select id="rCategory"></select></div><div class="field"><label>Hazırlama süresi (dk)</label><input id="rTime" type="number" min="0" max="1440" placeholder="30"></div><div class="field"><label>Kaç kişilik?</label><input id="rServings" type="number" min="1" max="100" placeholder="4"></div><div class="field full"><label>Malzemeler *</label><textarea id="rIngredients" required placeholder="Her malzemeyi ayrı satıra yaz."></textarea><span class="hint">Her malzemeyi ayrı bir satıra yaz.</span></div><div class="field full"><label>Yapılışı *</label><textarea id="rInstructions" required placeholder="Tarifin hazırlanışını adım adım yaz..."></textarea></div><div class="field"><label>Puanın</label><select id="rRating"><option value="0">Henüz puanlamadım</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div><div class="field"><label>Fotoğraf ekle</label><input id="rPhoto" type="file" accept="image/*"><span class="hint">En fazla 2 MB. Bilgisayarında saklanır.</span></div></div><div class="mfoot"><button type="button" class="btn" id="deleteBtn" style="display:none">Tarifi sil</button><div class="right"><button type="button" class="btn" data-close="formModal">Vazgeç</button><button class="btn primary">Kaydet</button></div></div></form></div></div>
 <div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="cookModal"><div class="modal cook-modal"><div class="mhead"><h3 id="cookTitle">👨‍🍳 Mutfak Modu</h3><button class="close" data-close="cookModal" aria-label="Mutfak modunu kapat">×</button></div><p class="cook-intro" id="cookRecipeInfo">Tarifini adım adım takip et.</p><div class="cook-step-label" id="cookStepLabel">ADIM 1</div><div class="cook-progress"><div id="cookProgressBar"></div></div><div class="cook-step-card" id="cookStepCard"><p id="cookStepText"></p></div><div class="cook-navigation"><button class="btn" id="cookPrevBtn">← Önceki</button><button class="btn primary" id="cookNextBtn">Sonraki adım →</button></div><div class="cook-timer"><h4 id="timerHeading">⏱️ Tarif sayacı</h4><div class="timer-display" id="timerDisplay">00:00</div><div class="timer-fields"><label>Dakika<input id="timerMinutes" type="number" min="0" max="999" value="0" inputmode="numeric"></label><label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div><div class="timer-buttons"><button class="btn primary" id="timerStartBtn">▶ Başlat</button><button class="btn" id="timerPauseBtn">Ⅱ Duraklat</button><button class="btn" id="timerResetBtn">↺ Sıfırla</button></div><p class="cook-tip" id="cookTimerTip">Sayaç, seçtiğin tarifin kendine ait süresiyle başlar.</p></div></div></div><div class="toast" id="toast"></div>
 <script>
+const paletteToggle = document.getElementById('paletteToggle');
+const palettes = document.getElementById('palettes');
+const paletteOptions = [...palettes.querySelectorAll('button')];
+
+function selectPalette(option) {
+  document.body.dataset.palette = option.dataset.palette;
+  paletteOptions.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
+  paletteToggle.setAttribute('aria-label', 'Renk paleti, seçili palet ' + option.textContent);
+}
+
+function showPalettes(visible) {
+  palettes.hidden = !visible;
+  paletteToggle.setAttribute('aria-expanded', String(visible));
+}
+
+try {
+  const saved = localStorage.getItem('tarifPalette');
+  selectPalette(paletteOptions.find(button => button.dataset.palette === saved) || paletteOptions[0]);
+  showPalettes(localStorage.getItem('tarifPaletteHidden') !== 'true');
+} catch {
+  selectPalette(paletteOptions[0]);
+}
+
+paletteOptions.forEach(button => button.addEventListener('click', () => {
+  selectPalette(button);
+  try { localStorage.setItem('tarifPalette', button.dataset.palette); } catch {}
+}));
+paletteToggle.addEventListener('click', () => {
+  showPalettes(palettes.hidden);
+  try { localStorage.setItem('tarifPaletteHidden', String(palettes.hidden)); } catch {}
+});
+
 const CATS=['Kahvaltılıklar','Ana yemekler','Çorbalar','Salatalar','Mezeler','Tatlılar','Hamur işleri','İçecekler','Soslar'];
 const EXAMPLES=[{id:'demo1',name:'Mercimek Çorbası',category:'Çorbalar',time:30,servings:4,ingredients:'1 su bardağı kırmızı mercimek\n1 adet soğan\n1 adet havuç\n5 su bardağı su\nTuz ve baharatlar',instructions:'Soğanı ve havucu doğra. Mercimekle birlikte tencereye alıp suyu ekle. Yumuşayana kadar pişir ve blenderdan geçir. Baharatlarla servis et.',rating:5,favorite:true,photo:''},{id:'demo2',name:'Menemen',category:'Kahvaltılıklar',time:15,servings:2,ingredients:'2 adet yumurta\n2 adet domates\n2 adet yeşil biber\n1 yemek kaşığı zeytinyağı\nTuz',instructions:'Biberleri yağda kavur. Domatesleri ekleyip yumuşat. Yumurtaları kır, karıştırarak pişir ve sıcak servis et.',rating:4,favorite:false,photo:''},{id:'demo3',name:'Fırında Sebzeli Makarna',category:'Ana yemekler',time:40,servings:4,ingredients:'1 paket makarna\n1 kabak\n1 kapya biber\n1 su bardağı rendelenmiş kaşar\n1 su bardağı süt',instructions:'Makarnayı haşla. Sebzeleri doğrayıp sotele. Fırın kabında sütle karıştır, üzerine kaşar serp. 180 derece fırında üzeri kızarana kadar pişir.',rating:0,favorite:false,photo:''}];
 let recipes=readData(),view='all',category='Tümü',editing=null,detail=null,photo='';
