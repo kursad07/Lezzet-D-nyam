@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lezzet Dünyam</title>
+<style>
+:root{--bg:#fff8f0;--panel:#fff;--text:#30251f;--muted:#82756d;--line:#eee1d6;--accent:#e8792e;--soft:#fff0e3;--shadow:0 10px 28px #5b351510}*{box-sizing:border-box}body{margin:0;background:#e9dfd2;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;position:relative;isolation:isolate}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#e9dfd2;background-image:linear-gradient(180deg,transparent 0 56%,rgba(73,43,25,.12) 56.2%,transparent 57%),linear-gradient(90deg,transparent 0 7%,rgba(255,255,255,.34) 7.2% 7.5%,transparent 7.7% 31%,rgba(255,255,255,.3) 31.2% 31.5%,transparent 31.7% 63%,rgba(255,255,255,.3) 63.2% 63.5%,transparent 63.7%),repeating-linear-gradient(0deg,rgba(111,79,53,.08) 0 1px,transparent 1px 72px),linear-gradient(180deg,#eee8df 0 55%,#c6a17c 55% 57%,#9b704d 57% 100%);background-size:100% 100%,100% 100%,100% 100%,100% 100%;opacity:.95}body.dark::before{filter:brightness(.38) saturate(.7)}body.dark{--bg:#191715;--panel:#24211e;--text:#f6eee7;--muted:#b9aaa0;--line:#3a332e;--accent:#ff984f;--soft:#38291f;--shadow:0 10px 28px #0003}.wrap{max-width:1240px;margin:auto;padding:26px 22px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--accent);color:white;display:grid;place-items:center;font-size:25px}h1{font-size:25px;line-height:1.1;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.layout{display:grid;grid-template-columns:225px 1fr;gap:22px}.side,.panel,.card,.empty{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:13px;height:max-content;position:sticky;top:16px}.navlabel{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800;padding:9px}.nav{width:100%;text-align:left;border:0;background:none;color:var(--text);padding:10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between}.nav.active,.nav:hover{background:var(--soft);color:var(--accent);font-weight:750}.count{color:var(--muted);font-size:12px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:0 0 17px}.welcome h2{font-size:23px;margin:0}.welcome p{margin:3px 0 0;color:var(--muted)}.toolbar{display:flex;gap:9px;margin-bottom:15px}.search{flex:1;position:relative}.search input{width:100%;padding:12px 13px 12px 40px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;outline:none}.search span{position:absolute;left:13px;top:8px;font-size:20px;color:var(--muted)}input:focus,textarea:focus,select:focus{outline:2px solid #e8792e44;border-color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:12px;cursor:pointer}.chip.active{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:15px}.card{overflow:hidden;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);border-color:var(--accent)}.photo{height:145px;background:linear-gradient(135deg,var(--soft),var(--line));display:grid;place-items:center;font-size:42px;color:var(--accent);overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.top{display:flex;justify-content:space-between;gap:8px}.name{font-weight:800;font-size:16px;margin:0}.fav{border:0;background:none;color:#d85b50;font-size:21px;cursor:pointer;padding:0}.meta{font-size:12px;color:var(--muted);margin:7px 0}.stars{color:#e9a329;font-size:13px;letter-spacing:1px}.empty{padding:45px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:18px}.empty .emoji{font-size:36px;margin-bottom:10px}.backdrop{position:fixed;inset:0;background:#17110e99;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 24px 70px #0004}.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.mhead h3{margin:0;font-size:21px}.close{border:0;background:none;color:var(--muted);font-size:25px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}.field textarea{min-height:105px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.mfoot{display:flex;justify-content:space-between;gap:9px;margin-top:17px}.right{display:flex;gap:8px}.detailphoto{width:100%;max-height:270px;object-fit:cover;border-radius:12px}.detailmeta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.section{margin:16px 0}.section h4{margin:0 0 6px}.section p{white-space:pre-wrap;color:var(--muted);margin:0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#30251f;color:white;padding:11px 17px;border-radius:30px;display:none;z-index:10}.toast.show{display:block}@media(max-width:760px){.wrap{padding:17px 12px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:3px;padding:7px}.navlabel{display:none}.nav{white-space:nowrap;width:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.welcome{align-items:flex-start;flex-direction:column}.toolbar{flex-wrap:wrap}}
+
+.cook-modal{width:min(760px,100%)}.cook-intro{color:var(--muted);font-size:13px;margin:-7px 0 16px}.cook-progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0 15px}.cook-progress>div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}.cook-step-label{font-size:12px;color:var(--accent);font-weight:850;letter-spacing:.08em;text-transform:uppercase}.cook-step-card{min-height:150px;padding:22px;border:1px solid var(--line);border-radius:15px;background:var(--bg);display:flex;align-items:center;margin:10px 0 14px}.cook-step-card p{font-size:clamp(18px,3vw,23px);line-height:1.55;margin:0;white-space:pre-wrap}.cook-step-card.done{justify-content:center;text-align:center;background:var(--soft)}.cook-step-card.done p{font-size:22px;font-weight:800;color:var(--accent)}.cook-navigation{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}.cook-timer{border:1px solid var(--line);border-radius:15px;padding:16px;background:color-mix(in srgb,var(--soft) 55%,var(--panel))}.cook-timer h4{margin:0 0 8px;font-size:16px}.timer-display{font-size:clamp(36px,8vw,52px);font-weight:850;letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums;padding:7px 0;color:var(--accent)}.timer-fields{display:flex;justify-content:center;align-items:end;gap:10px;flex-wrap:wrap}.timer-fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:11px;font-weight:750}.timer-fields input{width:88px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;text-align:center}.timer-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cook-tip{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0}@media(max-width:520px){.cook-step-card{min-height:170px;padding:16px}.cook-navigation .btn{flex:1}.timer-fields input{width:76px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">♨</div><div><h1>Lezzet Dünyam</h1><div class="sub">En sevdiğin lezzetler, tek bir yerde.</div></div></div><div class="actions"><button class="btn" id="themeBtn">🌙 Koyu tema</button><button class="btn" id="exportBtn">↧ Yedekle</button><button class="btn" id="importBtn">↥ Yedekten yükle</button><input hidden type="file" id="importFile" accept="application/json"><button class="btn primary" id="addBtn">＋ Tarif ekle</button></div></header>
+<div class="layout"><aside class="side"><div class="navlabel">Menü</div><button class="nav" data-view="favorites">♥ Favorilerim <span class="count" id="favCount">0</span></button><div class="navlabel">Kategoriler</div><div id="categoryNav"></div></aside>
+<main><div class="welcome"><div><h2 id="viewTitle">Tariflerin</h2><p id="viewDesc">Bugün mutfağında ne var?</p></div></div><div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Tarif adı veya malzemeye göre ara..."></div><button class="btn" id="suggestBtn">✨ Ne pişirsem?</button></div><div class="chips" id="chips"></div><div id="recipeGrid" class="grid"></div></main></div></div>
+<div class="backdrop" id="formModal"><div class="modal"><div class="mhead"><h3 id="formTitle">Yeni tarif ekle</h3><button class="close" data-close="formModal">×</button></div><form id="recipeForm"><div class="formgrid"><div class="field"><label>Tarif adı *</label><input id="rName" required maxlength="80" placeholder="Örn. Mercimek çorbası"></div><div class="field"><label>Kategori</label><select id="rCategory"></select></div><div class="field"><label>Hazırlama süresi (dk)</label><input id="rTime" type="number" min="0" max="1440" placeholder="30"></div><div class="field"><label>Kaç kişilik?</label><input id="rServings" type="number" min="1" max="100" placeholder="4"></div><div class="field full"><label>Malzemeler *</label><textarea id="rIngredients" required placeholder="Her malzemeyi ayrı satıra yaz."></textarea><span class="hint">Her malzemeyi ayrı bir satıra yaz.</span></div><div class="field full"><label>Yapılışı *</label><textarea id="rInstructions" required placeholder="Tarifin hazırlanışını adım adım yaz..."></textarea></div><div class="field"><label>Puanın</label><select id="rRating"><option value="0">Henüz puanlamadım</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div><div class="field"><label>Fotoğraf ekle</label><input id="rPhoto" type="file" accept="image/*"><span class="hint">En fazla 2 MB. Bilgisayarında saklanır.</span></div></div><div class="mfoot"><button type="button" class="btn" id="deleteBtn" style="display:none">Tarifi sil</button><div class="right"><button type="button" class="btn" data-close="formModal">Vazgeç</button><button class="btn primary">Kaydet</button></div></div></form></div></div>
+<div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="cookModal"><div class="modal cook-modal"><div class="mhead"><h3 id="cookTitle">👨‍🍳 Mutfak Modu</h3><button class="close" data-close="cookModal" aria-label="Mutfak modunu kapat">×</button></div><p class="cook-intro" id="cookRecipeInfo">Tarifini adım adım takip et.</p><div class="cook-step-label" id="cookStepLabel">ADIM 1</div><div class="cook-progress"><div id="cookProgressBar"></div></div><div class="cook-step-card" id="cookStepCard"><p id="cookStepText"></p></div><div class="cook-navigation"><button class="btn" id="cookPrevBtn">← Önceki</button><button class="btn primary" id="cookNextBtn">Sonraki adım →</button></div><div class="cook-timer"><h4>⏱️ Mutfak sayacı</h4><div class="timer-display" id="timerDisplay">05:00</div><div class="timer-fields"><label>Dakika<input id="timerMinutes" type="number" min="0" max="999" value="5" inputmode="numeric"></label><label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div><div class="timer-buttons"><button class="btn primary" id="timerStartBtn">▶ Başlat</button><button class="btn" id="timerPauseBtn">Ⅱ Duraklat</button><button class="btn" id="timerResetBtn">↺ Sıfırla</button></div><p class="cook-tip">Sayaç, mutfak modu kapatılsa bile çalışmaya devam eder.</p></div></div></div><div class="toast" id="toast"></div>
+<script>
+const CATS=['Kahvaltılıklar','Ana yemekler','Çorbalar','Salatalar','Mezeler','Tatlılar','Hamur işleri','İçecekler','Soslar'];
+const EXAMPLES=[{id:'demo1',name:'Mercimek Çorbası',category:'Çorbalar',time:30,servings:4,ingredients:'1 su bardağı kırmızı mercimek\n1 adet soğan\n1 adet havuç\n5 su bardağı su\nTuz ve baharatlar',instructions:'Soğanı ve havucu doğra. Mercimekle birlikte tencereye alıp suyu ekle. Yumuşayana kadar pişir ve blenderdan geçir. Baharatlarla servis et.',rating:5,favorite:true,photo:''},{id:'demo2',name:'Menemen',category:'Kahvaltılıklar',time:15,servings:2,ingredients:'2 adet yumurta\n2 adet domates\n2 adet yeşil biber\n1 yemek kaşığı zeytinyağı\nTuz',instructions:'Biberleri yağda kavur. Domatesleri ekleyip yumuşat. Yumurtaları kır, karıştırarak pişir ve sıcak servis et.',rating:4,favorite:false,photo:''},{id:'demo3',name:'Fırında Sebzeli Makarna',category:'Ana yemekler',time:40,servings:4,ingredients:'1 paket makarna\n1 kabak\n1 kapya biber\n1 su bardağı rendelenmiş kaşar\n1 su bardağı süt',instructions:'Makarnayı haşla. Sebzeleri doğrayıp sotele. Fırın kabında sütle karıştır, üzerine kaşar serp. 180 derece fırında üzeri kızarana kadar pişir.',rating:0,favorite:false,photo:''}];
+let recipes=readData(),view='all',category='Tümü',editing=null,detail=null,photo='';
+
+// Soslar kategorisi ve başlangıç sos tarifleri: var olan kullanıcı kayıtları korunur.
+const sosTarifleri=[
+{id:'sos-barbeku',name:'Barbekü Sos',category:'Soslar',time:20,servings:6,ingredients:`4 yemek kaşığı domates salçası
+2 yemek kaşığı ketçap
+2 yemek kaşığı elma sirkesi
+2 yemek kaşığı esmer şeker veya bal
+1 yemek kaşığı zeytinyağı
+1 çay kaşığı hardal
+Yarım çay kaşığı tatlı toz biber
+Yarım çay kaşığı sarımsak tozu
+Tuz ve karabiber
+Yarım su bardağı su`,instructions:`1. Küçük bir sos tenceresinde zeytinyağını hafifçe ısıt.
+2. Salçayı ekleyip kokusu çıkana kadar 1 dakika karıştır.
+3. Ketçap, sirke, şeker veya bal, hardal ve baharatları ekle.
+4. Suyu azar azar ilave ederek pürüzsüz kıvam alana kadar karıştır.
+5. Kısık ateşte 8–10 dakika, ara sıra karıştırarak pişir.
+6. Soğuyunca kavanoza aktar. Izgara sebze, tavuk veya sandviçlerle servis et.`,rating:0,favorite:false,photo:''},
+{id:'sos-besamel',name:'Beşamel Sos',category:'Soslar',time:15,servings:4,ingredients:`2 yemek kaşığı tereyağı
+2 yemek kaşığı un
+2 su bardağı süt
+Tuz
+Bir tutam karabiber
+İsteğe bağlı az miktarda rendelenmiş muskat`,instructions:`1. Tereyağını küçük bir tencerede, yakmadan erit.
+2. Unu ekleyip orta-kısık ateşte 1–2 dakika kokusu çıkana kadar karıştırarak kavur.
+3. Sütü azar azar eklerken tel çırpıcıyla sürekli karıştır.
+4. Kısık ateşte koyulaşıp pürüzsüz hale gelene kadar pişir.
+5. Tuz, karabiber ve istersen muskat ekle.
+6. Lazanya, fırın makarna ve sebze yemeklerinde kullan. Çok koyu olursa biraz süt ekleyerek aç.`,rating:0,favorite:false,photo:''},
+{id:'sos-aci',name:'Acı Sos',category:'Soslar',time:20,servings:8,ingredients:`5 adet kırmızı acı biber
+2 adet olgun domates
+2 diş sarımsak
+2 yemek kaşığı elma sirkesi
+1 yemek kaşığı zeytinyağı
+Yarım çay kaşığı tuz
+1 çay kaşığı toz şeker
+Yarım çay bardağı su`,instructions:`1. Biberleri yıka; daha hafif acılık istersen çekirdeklerinin bir kısmını çıkar. Eldiven kullanabilirsin.
+2. Domatesleri rendele, sarımsakları ince doğra.
+3. Tavada zeytinyağını ısıtıp sarımsağı kısa süre çevir.
+4. Biberleri ve domatesleri ekle; 8–10 dakika pişir.
+5. Sirke, tuz, şeker ve suyu ekleyip birkaç dakika daha kaynat.
+6. Ilınınca blenderdan geçir. Soğuduktan sonra temiz, kapaklı bir kavanozda buzdolabında sakla.`,rating:0,favorite:false,photo:''},
+{id:'sos-sarimsakli-yogurt',name:'Sarımsaklı Yoğurt Sosu',category:'Soslar',time:5,servings:4,ingredients:`1 su bardağı koyu kıvamlı yoğurt
+1–2 diş sarımsak
+1 yemek kaşığı zeytinyağı
+2 yemek kaşığı ince kıyılmış dereotu veya nane
+Tuz
+İsteğe bağlı birkaç damla limon suyu`,instructions:`1. Yoğurdu bir kasede pürüzsüz olana kadar çırp.
+2. Sarımsakları ezip yoğurda ekle.
+3. Zeytinyağı, tuz ve isteğe bağlı limon suyunu karıştır.
+4. Dereotu veya naneyi ekle.
+5. Buzdolabında 10–15 dakika dinlendir. Kızartmaların, mantının ve sebzelerin yanında servis et.`,rating:0,favorite:false,photo:''},
+{id:'sos-ranch',name:'Ranch Sos',category:'Soslar',time:10,servings:5,ingredients:`4 yemek kaşığı mayonez
+4 yemek kaşığı yoğurt
+2 yemek kaşığı süt
+1 tatlı kaşığı limon suyu
+1 diş sarımsak (ezilmiş)
+1 yemek kaşığı ince kıyılmış maydanoz
+1 çay kaşığı kuru dereotu
+Yarım çay kaşığı soğan tozu (isteğe bağlı)
+Tuz ve karabiber`,instructions:`1. Mayonez, yoğurt ve sütü bir kasede karıştır.
+2. Limon suyu ve ezilmiş sarımsağı ekle.
+3. Maydanoz, dereotu, isteğe bağlı soğan tozu, tuz ve karabiberi ilave et.
+4. Pürüzsüz ve akışkan bir kıvam alana kadar karıştır.
+5. Üzerini kapatıp buzdolabında en az 20 dakika dinlendir. Salata, patates ve sebze çubuklarıyla servis et.` ,rating:0,favorite:false,photo:''}
+];
+sosTarifleri.forEach(t=>{if(!recipes.some(r=>r.id===t.id||r.name.toLocaleLowerCase('tr')===t.name.toLocaleLowerCase('tr'))){recipes.push(t);}});
+
+// Kullanıcının isteğiyle Soslar kategorisine eklenen 15 yeni sos tarifi.
+const yeniSosTarifleri = [{"id":"sos-bolonez","name":"Bolonez Sos","category":"Soslar","time":75,"servings":4,"ingredients":"300 gr orta yağlı dana kıyma\n1 adet küçük kuru soğan\n1 adet küçük havuç\n1 küçük kereviz sapı (isteğe bağlı)\n2 diş sarımsak\n2 yemek kaşığı zeytinyağı\n1 yemek kaşığı domates salçası\n400 gr rendelenmiş veya doğranmış domates\nYarım su bardağı süt\nYarım su bardağı su veya et suyu\nTuz, karabiber ve kekik","instructions":"1. Soğanı, havucu ve kereviz sapını çok küçük doğra. Zeytinyağında 5 dakika yumuşayana kadar kavur.\n2. Sarımsağı ve kıymayı ekle. Kıyma renk değiştirip suyunu çekene kadar karıştırarak pişir.\n3. Salçayı ekleyip 1 dakika kavur.\n4. Domatesleri ve suyu ilave et. Tuz, karabiber ve kekiği ekle.\n5. Kısık ateşte kapağı aralık şekilde 45–60 dakika ara sıra karıştırarak pişir.\n6. Son 10 dakikada sütü ekle. Kıvamı yoğunlaşınca makarna üzerinde veya lazanyada kullan."},{"id":"sos-pesto","name":"Pesto Sos","category":"Soslar","time":10,"servings":4,"ingredients":"2 su bardağı taze fesleğen yaprağı\nYarım su bardağı rendelenmiş parmesan veya eski kaşar\n3 yemek kaşığı dolmalık fıstık veya ceviz\n1 diş sarımsak\nYarım su bardağı zeytinyağı\n1 tatlı kaşığı limon suyu\nTuz ve karabiber","instructions":"1. Fesleğen yapraklarını yıkayıp iyice kurula.\n2. Fesleğen, fıstık veya ceviz, sarımsak ve peyniri mutfak robotuna al.\n3. Zeytinyağını azar azar ekleyerek kısa aralıklarla çek.\n4. Limon suyu, tuz ve karabiberle lezzetlendir.\n5. Daha akışkan istersen biraz daha zeytinyağı ekle. Makarna, sandviç ve fırın sebzelerle servis et."},{"id":"sos-alfredo","name":"Alfredo Sos","category":"Soslar","time":15,"servings":4,"ingredients":"2 yemek kaşığı tereyağı\n2 diş sarımsak\n200 ml krema\n1 su bardağı ince rendelenmiş parmesan veya eski kaşar\nYarım çay bardağı makarna haşlama suyu\nTuz ve bol karabiber","instructions":"1. Tereyağını tavada kısık ateşte erit.\n2. Ezilmiş sarımsağı ekleyip yakmadan 30 saniye kokusu çıkana kadar çevir.\n3. Kremayı ekle ve hafifçe ısıt; güçlü şekilde kaynatma.\n4. Rendelenmiş peyniri azar azar ekleyip eriyene kadar karıştır.\n5. Sos koyulaşırsa makarna haşlama suyuyla kıvamını aç.\n6. Tuz ve karabiberle tatlandır. Haşlanmış makarnayla hemen harmanla."},{"id":"sos-napoliten","name":"Napoliten Sos","category":"Soslar","time":35,"servings":4,"ingredients":"5 adet olgun domates veya 1 kutu doğranmış domates\n1 adet küçük kuru soğan\n2 diş sarımsak\n2 yemek kaşığı zeytinyağı\n1 tatlı kaşığı domates salçası\n5–6 yaprak taze fesleğen\nYarım çay kaşığı toz şeker (isteğe bağlı)\nTuz ve karabiber","instructions":"1. Soğanı ince doğra. Zeytinyağında yumuşayana kadar 4–5 dakika kavur.\n2. Sarımsağı ve salçayı ekleyip kısa süre karıştır.\n3. Kabukları soyulmuş ve doğranmış domatesleri tavaya al.\n4. Tuz, karabiber ve isteğe bağlı şekeri ekle.\n5. Kısık ateşte 20–25 dakika, sos kıvam alana kadar pişir.\n6. Ocaktan almaya yakın fesleğen yapraklarını ekle. Makarna ve pizza tabanında kullan."},{"id":"sos-pizza","name":"Pizza Sosu","category":"Soslar","time":15,"servings":2,"ingredients":"1 su bardağı domates püresi veya rendelenmiş domates\n1 yemek kaşığı domates salçası\n1 yemek kaşığı zeytinyağı\n1 diş sarımsak\n1 çay kaşığı kekik\nYarım çay kaşığı fesleğen\nBir tutam pul biber\nTuz ve karabiber","instructions":"1. Sarımsağı ezip zeytinyağında çok kısa süre kokusu çıkana kadar çevir.\n2. Domates püresi ve salçayı ekleyip karıştır.\n3. Kekik, fesleğen, pul biber, tuz ve karabiberi ilave et.\n4. Kısık ateşte 8–10 dakika hafifçe koyulaşana kadar pişir.\n5. Soğumaya bırak. Pizza hamuruna ince bir tabaka halinde sür."},{"id":"sos-teriyaki","name":"Teriyaki Sos","category":"Soslar","time":12,"servings":4,"ingredients":"Yarım su bardağı soya sosu\n3 yemek kaşığı bal veya esmer şeker\n3 yemek kaşığı su\n1 yemek kaşığı pirinç sirkesi veya elma sirkesi\n1 diş sarımsak (rendelenmiş)\n1 tatlı kaşığı taze zencefil (rendelenmiş)\n1 tatlı kaşığı nişasta\n2 yemek kaşığı soğuk su","instructions":"1. Soya sosu, bal, su, sirke, sarımsak ve zencefili küçük bir sos tenceresine al.\n2. Orta-kısık ateşte karıştırarak 3–4 dakika ısıt.\n3. Nişastayı 2 yemek kaşığı soğuk suyla pürüzsüz olana kadar karıştır.\n4. Nişastalı karışımı tencereye ince akıtarak ekle.\n5. Sos parlaklaşıp hafif koyulaşana kadar 1–2 dakika karıştırarak pişir.\n6. Tavuk, sebze, tofu veya pilavın üzerinde kullan. Soğudukça biraz daha koyulaşır."},{"id":"sos-chimichurri","name":"Chimichurri Sos","category":"Soslar","time":10,"servings":6,"ingredients":"Yarım demet maydanoz\n2 diş sarımsak\n3 yemek kaşığı kırmızı şarap sirkesi veya elma sirkesi\nYarım su bardağı zeytinyağı\n1 çay kaşığı kuru kekik\nYarım çay kaşığı pul biber\nTuz ve karabiber\n1 yemek kaşığı ince doğranmış taze soğan (isteğe bağlı)","instructions":"1. Maydanozu ve sarımsağı çok ince doğra.\n2. Bir kasede sirke, kekik, pul biber, tuz ve karabiberi karıştır.\n3. Zeytinyağını ekleyip karıştır.\n4. Maydanoz ve sarımsağı ilave et.\n5. En az 10–15 dakika dinlendirerek aromaların birleşmesini sağla.\n6. Izgara sebze, mantar veya et yemeklerinin yanında servis et."},{"id":"sos-balli-hardalli","name":"Ballı Hardallı Sos","category":"Soslar","time":5,"servings":4,"ingredients":"2 yemek kaşığı hardal\n2 yemek kaşığı bal\n2 yemek kaşığı yoğurt veya mayonez\n1 yemek kaşığı zeytinyağı\n1 tatlı kaşığı limon suyu\nBir tutam tuz ve karabiber","instructions":"1. Hardal ve balı küçük bir kasede pürüzsüz olana kadar karıştır.\n2. Yoğurt veya mayonezi ekle.\n3. Zeytinyağı ve limon suyunu ilave et.\n4. Tuz ve karabiberle tatlandır.\n5. Kıvamı koyu gelirse bir tatlı kaşığı su ekleyebilirsin. Tavuk, patates ve salatalarla servis et."},{"id":"sos-guacamole","name":"Guacamole","category":"Soslar","time":10,"servings":4,"ingredients":"2 adet olgun avokado\nYarım küçük kırmızı soğan\n1 küçük domates\nYarım limonun veya misket limonunun suyu\n2 yemek kaşığı ince kıyılmış kişniş veya maydanoz\nYarım çay kaşığı tuz\nİsteğe bağlı az pul biber","instructions":"1. Avokadoları ortadan kesip çekirdeklerini çıkar ve içlerini bir kaseye al.\n2. Çatalla ez; tamamen püre yapmak yerine hafif taneli bırakabilirsin.\n3. Soğanı ve domatesi küçük küpler halinde doğra.\n4. Limon suyu, kişniş veya maydanoz, tuz ve isteğe bağlı pul biberi ekle.\n5. Tüm malzemeleri nazikçe karıştır.\n6. Kararmasını yavaşlatmak için üzerini temas edecek şekilde kapatıp buzdolabında beklet. Nachos, tost ve sebzelerle servis et."},{"id":"sos-humus","name":"Humus","category":"Soslar","time":10,"servings":5,"ingredients":"2 su bardağı haşlanmış nohut\n3 yemek kaşığı tahin\n1 diş sarımsak\nYarım limonun suyu\n3 yemek kaşığı zeytinyağı\nYarım çay kaşığı kimyon\n3–5 yemek kaşığı soğuk su\nTuz\nÜzeri için zeytinyağı ve toz kırmızı biber","instructions":"1. Haşlanmış nohudu, tahini, sarımsağı, limon suyunu, zeytinyağını ve kimyonu mutfak robotuna al.\n2. Pürüzsüzleşene kadar çek.\n3. Kıvamı açmak için soğuk suyu azar azar ekle.\n4. Tuzunu kontrol edip yeniden kısa süre karıştır.\n5. Servis tabağına al, üzerine zeytinyağı ve toz kırmızı biber gezdir.\n6. Ekmek, lavaş veya çiğ sebzelerle servis et."},{"id":"sos-salsa","name":"Salsa Sos","category":"Soslar","time":12,"servings":4,"ingredients":"3 adet olgun domates\nYarım küçük kırmızı soğan\n1 adet yeşil veya kırmızı biber\n1 yemek kaşığı ince kıyılmış kişniş veya maydanoz\nYarım limonun suyu\n1 diş sarımsak\n1 yemek kaşığı zeytinyağı\nTuz ve isteğe bağlı pul biber","instructions":"1. Domateslerin çekirdekli ve sulu kısmını isteğe göre çıkarıp küçük küpler halinde doğra.\n2. Soğanı, biberi ve sarımsağı çok ince doğra.\n3. Tüm sebzeleri bir kasede birleştir.\n4. Limon suyu, zeytinyağı, kişniş veya maydanoz ve tuzu ekle.\n5. Karıştırıp 10 dakika dinlendir.\n6. Tortilla, ızgara sebze, et yemekleri veya cipsle servis et."},{"id":"sos-cafe-de-paris","name":"Café de Paris Sos","category":"Soslar","time":10,"servings":4,"ingredients":"100 gr yumuşamış tereyağı\n1 tatlı kaşığı Dijon veya normal hardal\n1 tatlı kaşığı kapari (ince doğranmış)\n1 diş sarımsak (ezilmiş)\n1 tatlı kaşığı limon suyu\n1 tatlı kaşığı Worcestershire sosu (isteğe bağlı)\n1 yemek kaşığı ince kıyılmış maydanoz\nYarım çay kaşığı köri\nBir tutam tatlı toz biber, karabiber ve tuz","instructions":"1. Yumuşamış tereyağını bir kasede krema kıvamına gelene kadar karıştır.\n2. Hardal, kapari, sarımsak ve limon suyunu ekle.\n3. Kullanacaksan Worcestershire sosunu ve baharatları ilave et.\n4. Maydanozu ekleyip tüm malzemeleri iyice karıştır.\n5. Karışımı servis öncesi kısa süre buzdolabında dinlendir.\n6. Izgara sebze, mantar veya sıcak yemeklerin üzerine küçük parçalar halinde koyarak servis et."},{"id":"sos-vinaigrette","name":"Vinaigrette Sos","category":"Soslar","time":5,"servings":4,"ingredients":"4 yemek kaşığı zeytinyağı\n2 yemek kaşığı üzüm veya elma sirkesi\n1 tatlı kaşığı hardal\n1 tatlı kaşığı limon suyu\nYarım çay kaşığı bal (isteğe bağlı)\nTuz ve karabiber","instructions":"1. Sirke, limon suyu, hardal ve isteğe bağlı balı küçük bir kavanoza koy.\n2. Tuz ve karabiber ekle.\n3. Zeytinyağını ilave et.\n4. Kavanozun kapağını kapatıp iyice çalkala; istersen çırpıcıyla da karıştırabilirsin.\n5. Salatanın üzerine servis etmeden hemen önce gezdir. Beklerse ayrışabileceği için yeniden çalkala."},{"id":"sos-sweet-chili","name":"Sweet Chili Sos","category":"Soslar","time":20,"servings":8,"ingredients":"2 adet kırmızı kapya biber\n1 adet küçük acı kırmızı biber (isteğe bağlı)\n2 diş sarımsak\nYarım su bardağı su\nYarım su bardağı pirinç sirkesi veya elma sirkesi\n4 yemek kaşığı toz şeker\nYarım çay kaşığı tuz\n1 tatlı kaşığı nişasta\n2 yemek kaşığı soğuk su","instructions":"1. Kapya biberi, kullanacaksan acı biberi ve sarımsağı ince doğra veya rondodan geçir.\n2. Su, sirke, şeker ve tuzu küçük bir tencereye al.\n3. Biber ve sarımsağı ekleyip kaynama noktasına getir; kısık ateşte 8–10 dakika pişir.\n4. Nişastayı 2 yemek kaşığı soğuk suyla aç.\n5. Nişastalı karışımı tencereye ekleyip 1–2 dakika karıştırarak koyulaştır.\n6. Soğutup temiz bir kavanoza aktar. Kızartmalar, börekler ve sebzelerle servis et."},{"id":"sos-arrabbiata","name":"Arrabbiata Sos","category":"Soslar","time":25,"servings":4,"ingredients":"400 gr doğranmış domates veya domates püresi\n2 yemek kaşığı zeytinyağı\n3 diş sarımsak\nYarım çay kaşığı pul biber (acı seviyorsan artırabilirsin)\n1 tatlı kaşığı domates salçası\n1 çay kaşığı kuru kekik\n4–5 yaprak taze fesleğen\nTuz ve karabiber","instructions":"1. Zeytinyağını tavada ısıt. İnce doğranmış sarımsağı yakmadan kısa süre çevir.\n2. Pul biberi ve salçayı ekleyip 30 saniye karıştır.\n3. Domatesleri ilave et.\n4. Tuz, karabiber ve kekiği ekleyerek kısık ateşte 15–18 dakika pişir.\n5. Ocaktan almaya yakın fesleğen yapraklarını ekle.\n6. Haşlanmış makarnayla harmanlayarak sıcak servis et."}];
+let soslarDegisti = false;
+for (const tarif of yeniSosTarifleri) {
+  const bulunan = recipes.find(r => (r.id === tarif.id) || ((r.name || '').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr')));
+  if (bulunan) {
+    if (bulunan.category !== 'Soslar') { bulunan.category = 'Soslar'; soslarDegisti = true; }
+  } else {
+    recipes.push(tarif);
+    soslarDegisti = true;
+  }
+}
+if (soslarDegisti) persist();
+
+
+// Hamur işleri kategorisine eklenen altı yeni tarif.
+const hamurIsiTarifleri=[
+{id:'hamur-simit',name:'Simit',category:'Hamur işleri',time:100,servings:8,ingredients:`4 su bardağı un
+1,5 su bardağı ılık su
+1 paket instant maya (10 gr)
+1 yemek kaşığı toz şeker
+1 tatlı kaşığı tuz
+2 yemek kaşığı sıvı yağ
+Yarım çay bardağı pekmez
+Yarım çay bardağı su
+1,5 su bardağı kavrulmuş susam`,instructions:`1. Ilık su, maya ve şekeri karıştırıp 5 dakika beklet.
+2. Unu ve tuzu ekle. Sıvı yağı ilave edip yumuşak bir hamur yoğur.
+3. Üzerini kapatıp yaklaşık 45 dakika mayalandır.
+4. Hamuru 8 bezeye ayır. Her bezeyi uzun şerit yapıp iki şeridi birbirine dolayarak halka şekli ver.
+5. Pekmezle suyu karıştır. Simitleri önce pekmezli suya, ardından susama batır.
+6. Yağlı kağıt serili tepsiye dizip 15 dakika beklet.
+7. Önceden ısıtılmış 200 derece fırında yaklaşık 18–22 dakika kızarana kadar pişir.`,rating:0,favorite:false,photo:''},
+{id:'hamur-corek',name:'Çörek',category:'Hamur işleri',time:110,servings:8,ingredients:`4 su bardağı un
+1 su bardağı ılık süt
+Yarım su bardağı ılık su
+1 paket instant maya (10 gr)
+2 yemek kaşığı yoğurt
+Yarım çay bardağı sıvı yağ
+1 yemek kaşığı şeker
+1 tatlı kaşığı tuz
+Üzeri için 1 yumurta sarısı ve susam`,instructions:`1. Ilık süt, su, maya ve şekeri karıştırıp 5 dakika beklet.
+2. Yoğurt, sıvı yağ, tuz ve unu azar azar ekleyerek yumuşak bir hamur yoğur.
+3. Hamurun üzerini kapatıp 45–50 dakika mayalandır.
+4. Hamuru 8 parçaya ayırıp yuvarlak veya oval çörekler şekillendir.
+5. Tepsiye dizip 15 dakika daha dinlendir.
+6. Üzerlerine yumurta sarısı sürüp susam serp.
+7. 180 derece önceden ısıtılmış fırında 20–25 dakika pişir.`,rating:0,favorite:false,photo:''},
+{id:'hamur-pisi',name:'Pişi',category:'Hamur işleri',time:75,servings:6,ingredients:`3 su bardağı un
+1 su bardağı ılık su
+1 paket instant maya (10 gr)
+1 tatlı kaşığı şeker
+1 tatlı kaşığı tuz
+Kızartmak için sıvı yağ`,instructions:`1. Ilık su, maya ve şekeri karıştırıp 5 dakika beklet.
+2. Un ve tuzu ekleyerek yumuşak, ele hafif yapışan bir hamur yoğur.
+3. Üzerini kapatıp 40–45 dakika mayalandır.
+4. Hamuru hafif unlanmış tezgahta yaklaşık 1 cm kalınlığında aç.
+5. Kare veya yuvarlak parçalar kesip 10 dakika dinlendir.
+6. Yağı derin bir tavada orta ateşte ısıt. Pişileri kontrollü şekilde, iki tarafı altın rengi olana kadar kızart.
+7. Kağıt havlu üzerine alıp sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'hamur-gozleme',name:'Gözleme',category:'Hamur işleri',time:60,servings:6,ingredients:`4 su bardağı un
+1,5 su bardağı ılık su
+1 tatlı kaşığı tuz
+İç harcı için 300 gr beyaz peynir
+Yarım demet maydanoz
+İsteğe bağlı 1 su bardağı rendelenmiş kaşar
+Pişirmek için az tereyağı`,instructions:`1. Un, su ve tuzu bir araya getirip pürüzsüz bir hamur yoğur. 20 dakika dinlendir.
+2. Peyniri ezip ince kıyılmış maydanozla karıştır. İstersen kaşar ekle.
+3. Hamuru 6 bezeye ayır. Her bezeyi ince yuvarlak aç.
+4. İç harcı yarısına yay, diğer yarısını üzerine kapatıp kenarlarını bastır.
+5. Isıtılmış yağsız sac veya tavada iki tarafını da kızarana kadar pişir.
+6. Sıcakken üzerine az tereyağı sürüp servis et.`,rating:0,favorite:false,photo:''},
+{id:'hamur-katmer',name:'Katmer',category:'Hamur işleri',time:90,servings:6,ingredients:`4 su bardağı un
+1,5 su bardağı ılık su
+1 tatlı kaşığı tuz
+4 yemek kaşığı eritilmiş tereyağı
+3 yemek kaşığı sıvı yağ
+Arası için 3 yemek kaşığı tahin veya isteğe göre sade tereyağı
+Üzeri için isteğe bağlı pudra şekeri`,instructions:`1. Un, su ve tuzu karıştırıp yumuşak bir hamur yoğur. Üzerini kapatıp 20 dakika dinlendir.
+2. Hamuru 6 bezeye ayırıp bezeleri ince aç.
+3. Her hamurun üzerine eritilmiş tereyağı ve sıvı yağ karışımından sür. İstersen az tahin gezdir.
+4. Hamuru bohça gibi katlayıp 10 dakika dinlendir.
+5. Katladığın hamurları tekrar nazikçe aç.
+6. Isıtılmış tavada orta-kısık ateşte iki yüzünü de kızart.
+7. Sade veya isteğe göre pudra şekeri serperek sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'hamur-acma',name:'Açma',category:'Hamur işleri',time:120,servings:10,ingredients:`5 su bardağı un
+1,5 su bardağı ılık süt
+1 paket instant maya (10 gr)
+2 yemek kaşığı toz şeker
+1 tatlı kaşığı tuz
+1 yumurta akı
+Yarım su bardağı sıvı yağ
+100 gr yumuşamış tereyağı
+Üzeri için 1 yumurta sarısı ve susam`,instructions:`1. Ilık süt, maya ve şekeri karıştırıp 5 dakika beklet.
+2. Yumurta akı, sıvı yağ, tuz ve unu azar azar ekleyerek yumuşak bir hamur yoğur.
+3. Üzerini kapatıp 50–60 dakika mayalandır.
+4. Hamuru 10 bezeye ayır. Her bezeyi uzun şerit yap, üzerine az tereyağı sürüp burgu ver ve halka şekline getir.
+5. Yağlı kağıt serili tepsiye dizip 20 dakika tepsi mayası ver.
+6. Üzerlerine yumurta sarısı sürüp susam serp.
+7. 180 derece önceden ısıtılmış fırında 20–25 dakika, üzerleri kızarana kadar pişir.`,rating:0,favorite:false,photo:''}
+];
+hamurIsiTarifleri.forEach(t=>{if(!recipes.some(r=>r.id===t.id||r.name.toLocaleLowerCase('tr')===t.name.toLocaleLowerCase('tr'))){recipes.push(t);}});
+persist();
+
+// Kullanıcının eklediği tarif: Yalancı Tavukgöğsü Tatlısı
+if(!recipes.some(r=>r.name==='Yalancı Tavukgöğsü Tatlısı')){
+ recipes.unshift({
+  id:'recipe-yalanci-tavukgogsu',
+  name:'Yalancı Tavukgöğsü Tatlısı',
+  category:'Tatlılar',
+  time:0,
+  servings:0,
+  ingredients:`125 gr tereyağı veya margarin
+1 tepeleme su bardağı un
+1,5 su bardağı toz şeker
+1 litre süt
+1 paket şekerli vanilin
+Üzeri için 1 tatlı kaşığı tarçın`,
+  instructions:`1. Tereyağını tencerede erit.
+2. Unu ekleyip kokusu çıkana kadar yaklaşık 3–4 dakika kavur.
+3. Sütü yavaş yavaş eklerken çırpma teliyle karıştır.
+4. Şekeri ekle ve karışım koyulaşana kadar pişir.
+5. Vanilini ekleyip ocağı kapat.
+6. Mikserle 4–5 dakika çırp.
+7. Hafifçe ıslatılmış borcama dök ve soğumaya bırak.
+8. Buzdolabında 3–4 saat dinlendir.
+9. Dilimleyip üzerine tarçın serperek servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Haydari
+if(!recipes.some(r=>r.name==='Haydari')){
+ recipes.unshift({
+  id:'recipe-haydari',
+  name:'Haydari',
+  category:'Mezeler',
+  time:10,
+  servings:4,
+  ingredients:`2 su bardağı süzme yoğurt
+100 gr beyaz peynir
+2 diş sarımsak
+2 yemek kaşığı zeytinyağı
+1 yemek kaşığı tereyağı
+1 yemek kaşığı kuru nane
+2 yemek kaşığı ince kıyılmış dereotu
+Tuz (peynirin tuzuna göre)
+Üzeri için zeytinyağı ve kuru nane`,
+  instructions:`1. Beyaz peyniri bir çatalla ez.
+2. Süzme yoğurdu peynirle pürüzsüz olana kadar karıştır.
+3. Sarımsakları ezip yoğurtlu karışıma ekle.
+4. İnce kıyılmış dereotunu, zeytinyağını ve tuzu ekleyip karıştır.
+5. Tereyağını küçük bir tavada erit. Kuru naneyi ekleyip kısa süre ısıt.
+6. Naneli tereyağını haydarinin üzerine gezdir.
+7. Buzdolabında 15–20 dakika dinlendir. Üzerine biraz zeytinyağı ve kuru nane ekleyerek servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Limonata
+if(!recipes.some(r=>r.name==='Limonata')){
+ recipes.unshift({
+  id:'recipe-limonata',
+  name:'Limonata',
+  category:'İçecekler',
+  time:15,
+  servings:6,
+  ingredients:`4 adet limon
+1 su bardağı toz şeker
+1,5 litre soğuk su
+İsteğe bağlı birkaç dal taze nane
+Servis için buz`,
+  instructions:`1. Limonları güzelce yıka. Kabuklarının yalnızca sarı kısmını rendele.
+2. Rendelenmiş limon kabuklarını şekerle bir kapta ovup 5 dakika beklet.
+3. Limonların suyunu sıkıp şekerli karışıma ekle.
+4. Soğuk suyu ilave et ve şeker tamamen eriyene kadar karıştır.
+5. Karışımı süzerek sürahiye aktar.
+6. Buzdolabında soğut. İsteğe bağlı taze nane ve buzla servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Çoban Salatası
+if(!recipes.some(r=>r.name==='Çoban Salatası')){
+ recipes.unshift({
+  id:'recipe-coban-salatasi',
+  name:'Çoban Salatası',
+  category:'Salatalar',
+  time:15,
+  servings:4,
+  ingredients:`4 adet domates
+2 adet salatalık
+2 adet yeşil biber
+1 küçük kuru soğan
+Yarım demet maydanoz
+4 yemek kaşığı zeytinyağı
+1 limonun suyu
+1 yemek kaşığı nar ekşisi (isteğe bağlı)
+Tuz`,
+  instructions:`1. Domatesleri, salatalıkları ve yeşil biberleri yıkayıp küçük küpler halinde doğra.
+2. Kuru soğanı ince ince doğra.
+3. Maydanozu yıkayıp ince kıy.
+4. Doğradığın bütün malzemeleri geniş bir salata kasesine al.
+5. Zeytinyağı, limon suyu, isteğe bağlı nar ekşisi ve tuzu küçük bir kapta karıştır.
+6. Sosu salatanın üzerine döküp harmanla. Taze olarak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Kuymak
+if(!recipes.some(r=>r.name==='Kuymak')){
+ recipes.unshift({
+  id:'recipe-kuymak',
+  name:'Kuymak',
+  category:'Kahvaltılıklar',
+  time:15,
+  servings:2,
+  ingredients:`2 yemek kaşığı tereyağı
+2 yemek kaşığı mısır unu
+1 su bardağı su
+150–200 gr Trabzon peyniri (kolot peyniri) veya uzayan tuzsuz peynir
+Gerekirse bir tutam tuz`,
+  instructions:`1. Tereyağını tavada, orta-kısık ateşte erit.
+2. Mısır ununu ekleyip kokusu çıkana ve rengi hafifçe dönene kadar 2–3 dakika kavur.
+3. Suyu azar azar eklerken topaklanmaması için sürekli karıştır.
+4. Karışım koyulaşınca peyniri küçük parçalar halinde ekle.
+5. Peynir eriyip uzamaya başlayana kadar kısık ateşte karıştırarak pişir. Peynir tuzluysa ayrıca tuz ekleme.
+6. Tereyağı yüzeye çıkınca ocaktan al ve sıcakken servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Tarhana Çorbası
+if(!recipes.some(r=>r.name==='Tarhana Çorbası')){
+ recipes.unshift({
+  id:'recipe-tarhana-corbasi',
+  name:'Tarhana Çorbası',
+  category:'Çorbalar',
+  time:35,
+  servings:4,
+  ingredients:`1 su bardağı tarhana
+6 su bardağı su veya et/tavuk suyu
+1 yemek kaşığı tereyağı
+1 yemek kaşığı domates salçası
+1 diş sarımsak (isteğe bağlı)
+1 çay kaşığı kuru nane
+Pul biber (isteğe bağlı)
+Tuz`,
+  instructions:`1. Tarhanayı 1 su bardağı soğuk suyla bir kasede karıştırıp 10 dakika beklet.
+2. Tencerede tereyağını erit. Domates salçasını ekleyip 1–2 dakika kavur.
+3. İsteğe bağlı ezilmiş sarımsağı ekle ve kısa süre karıştır.
+4. Sulandırılmış tarhanayı tencereye azar azar eklerken sürekli karıştır.
+5. Kalan suyu ilave et. Kaynayana kadar karıştırarak pişir; ardından kısık ateşte 10–15 dakika, kıvam alana kadar pişirmeye devam et.
+6. Kuru nane, isteğe bağlı pul biber ve tuzu ekle. Sıcak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Tavuk Suyu Çorbası
+if(!recipes.some(r=>r.name==='Tavuk Suyu Çorbası')){
+ recipes.unshift({
+  id:'recipe-tavuk-suyu-corbasi',
+  name:'Tavuk Suyu Çorbası',
+  category:'Çorbalar',
+  time:40,
+  servings:4,
+  ingredients:`1 adet tavuk göğsü veya 2 tavuk budu
+6 su bardağı su
+Yarım su bardağı tel şehriye
+1 yemek kaşığı tereyağı
+1 yemek kaşığı un
+Tuz
+Karabiber
+Yarım limonun suyu (isteğe bağlı)
+Üzeri için ince kıyılmış maydanoz`,
+  instructions:`1. Tavuğu tencereye al. Üzerine suyu ekleyip tavuk iyice pişene kadar yaklaşık 20–25 dakika haşla.
+2. Haşlanan tavuğu sudan çıkar, soğuyunca didikleyerek küçük parçalara ayır. Tavuk suyunu süzerek ayır.
+3. Başka bir tencerede tereyağını erit. Unu ekleyip kokusu çıkana kadar 1–2 dakika kavur.
+4. Ayırdığın tavuk suyunu azar azar eklerken topaklanmaması için sürekli karıştır.
+5. Çorba kaynamaya başlayınca tel şehriyeyi ekle ve yumuşayana kadar yaklaşık 8–10 dakika pişir.
+6. Didiklenmiş tavukları, tuzu ve karabiberi ekleyip birkaç dakika daha kaynat.
+7. İsteğe bağlı limon suyu ekle. Üzerine maydanoz serperek sıcak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Ezogelin Çorbası
+if(!recipes.some(r=>r.name==='Ezogelin Çorbası')){
+ recipes.unshift({
+  id:'recipe-ezogelin-corbasi',
+  name:'Ezogelin Çorbası',
+  category:'Çorbalar',
+  time:40,
+  servings:4,
+  ingredients:`1 su bardağı kırmızı mercimek
+2 yemek kaşığı ince bulgur
+2 yemek kaşığı pirinç
+1 adet kuru soğan
+1 yemek kaşığı domates salçası
+1 yemek kaşığı tereyağı
+1 yemek kaşığı zeytinyağı
+1 tatlı kaşığı kuru nane
+1 çay kaşığı kimyon
+Pul biber
+Tuz
+6–7 su bardağı sıcak su veya et suyu`,
+  instructions:`1. Kırmızı mercimeği, pirinci ve bulguru yıkayıp süz.
+2. Tencerede tereyağı ve zeytinyağını ısıt. Küçük doğranmış soğanı ekleyip yumuşayana kadar kavur.
+3. Domates salçasını ekleyip kokusu çıkana kadar 1–2 dakika kavur.
+4. Yıkanmış mercimek, pirinç ve bulguru tencereye al. Sıcak suyu veya et suyunu ekleyip karıştır.
+5. Kaynayınca ateşi kıs. Bakliyatlar iyice yumuşayana kadar yaklaşık 25–30 dakika pişir; ara sıra karıştır.
+6. Kuru nane, kimyon, pul biber ve tuzu ekle. Kıvamı koyu gelirse biraz sıcak su ilave et.
+7. Birkaç dakika daha kaynatıp sıcak servis et. İsteğe göre üzerine limon sıkabilirsin.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği çorbalar: İşkembe, Kelle Paça, Domates ve Ayran Aşı
+const yeniCorbalar = [
+ {id:'recipe-iskembe-corbasi',name:'İşkembe Çorbası',category:'Çorbalar',time:90,servings:4,ingredients:`500 gr temizlenmiş dana işkembe
+1,5 litre su
+2 yemek kaşığı un
+2 yemek kaşığı tereyağı
+3 diş sarımsak
+Yarım limonun suyu
+Tuz
+Üzeri için: sirke, ezilmiş sarımsak ve pul biber`,instructions:`1. Temizlenmiş işkembeyi bol suyla yıka. Tencereye alıp üzerini geçecek kadar su ekle ve yumuşayana kadar yaklaşık 60–75 dakika pişir.
+2. İşkembeyi çıkarıp küçük şeritler halinde doğra. Haşlama suyunu süzerek ayır.
+3. Ayrı bir tencerede tereyağını erit, unu ekleyip kokusu çıkana kadar kısa süre kavur.
+4. İşkembe suyunu azar azar ekleyip topaklanmaması için karıştır.
+5. Doğranmış işkembeyi ekle ve kısık ateşte 10–15 dakika kaynat.
+6. Ezilmiş sarımsak, limon suyu ve tuzu ekleyip karıştır.
+7. Sıcak servis et. İsteğe göre sarımsaklı sirke ve pul biber sun.` ,rating:0,favorite:false,photo:''},
+ {id:'recipe-kelle-paca-corbasi',name:'Kelle Paça Çorbası',category:'Çorbalar',time:150,servings:6,ingredients:`1 adet temizlenmiş kuzu kelle
+2 adet kuzu paça
+2 litre su
+4 diş sarımsak
+Yarım limonun suyu
+2 yemek kaşığı un
+1 yemek kaşığı tereyağı
+Tuz
+Üzeri için sirke ve pul biber`,instructions:`1. Temizlenmiş kelle ve paçaları büyük bir tencereye al. Üzerini geçecek kadar su ekleyip kaynat; oluşan köpüğü al.
+2. Kısık ateşte etler kemiklerinden kolayca ayrılana kadar yaklaşık 2 saat pişir.
+3. Etleri dikkatlice çıkar. Yenilebilir etleri kemiklerinden ayırıp küçük parçalara doğra; suyunu süzerek sakla.
+4. Tencerede tereyağını erit, unu ekleyip kısa süre kavur.
+5. Süzülmüş et suyunu azar azar ekleyerek karıştır. Doğranmış etleri ilave et.
+6. Ezilmiş sarımsak, limon suyu ve tuzu ekleyip 10 dakika daha kaynat.
+7. Sıcak servis et; isteğe göre sirke ve pul biber ekle.`,rating:0,favorite:false,photo:''},
+ {id:'recipe-domates-corbasi',name:'Domates Çorbası',category:'Çorbalar',time:30,servings:4,ingredients:`5 adet olgun domates veya 2 su bardağı domates rendesi
+1 yemek kaşığı tereyağı
+1 yemek kaşığı zeytinyağı
+1,5 yemek kaşığı un
+4 su bardağı sıcak su veya sebze suyu
+Yarım su bardağı süt (isteğe bağlı)
+Tuz
+Karabiber
+Üzeri için rendelenmiş kaşar peyniri`,instructions:`1. Domatesleri rendele. Tencerede tereyağı ve zeytinyağını ısıt.
+2. Unu ekleyip kokusu çıkana kadar 1–2 dakika kavur.
+3. Domates rendesini ilave edip 5 dakika pişir.
+4. Sıcak suyu azar azar eklerken çırpma teliyle karıştır.
+5. Kaynayınca kısık ateşte 15 dakika pişir. Pürüzsüz kıvam istersen blenderdan geçir.
+6. İsteğe bağlı sütü ekleyip birkaç dakika ısıt; tuz ve karabiberle tatlandır.
+7. Üzerine kaşar peyniri serperek sıcak servis et.`,rating:0,favorite:false,photo:''},
+ {id:'recipe-ayran-asi-corbasi',name:'Ayran Aşı Çorbası',category:'Çorbalar',time:35,servings:4,ingredients:`1 su bardağı aşurelik buğday
+Yarım su bardağı nohut
+2,5 su bardağı yoğurt
+2 su bardağı soğuk su (kıvama göre)
+1 yemek kaşığı kuru nane
+Tuz
+Üzeri için zeytinyağı ve nane`,instructions:`1. Buğdayı ve nohudu ayrı kaplarda bir gece önceden ıslat.
+2. Buğdayı yumuşayana kadar yaklaşık 25–30 dakika haşla. Nohudu da ayrı olarak tamamen yumuşayana kadar pişir.
+3. Haşlanan malzemeleri süzüp soğumaya bırak.
+4. Yoğurdu geniş bir kapta çırp. Soğuk suyu azar azar ekleyerek ayran kıvamına getir.
+5. Soğumuş buğday ve nohudu yoğurtlu karışıma ekle. Tuzunu ayarla.
+6. Buzdolabında soğut. Üzerine zeytinyağında hafifçe ısıtılmış nane gezdirerek soğuk servis et.`,rating:0,favorite:false,photo:''}
+];
+let corbaEklendi=false;
+for (const tarif of yeniCorbalar) {
+ if (!recipes.some(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'))) {
+  recipes.unshift(tarif); corbaEklendi=true;
+ }
+}
+if (corbaEklendi) persist();
+
+// Kullanıcının eklediği çorbalar: Çeşmi Nigar ve Yayla
+const eklenenYeniCorbalar = [
+ {id:'recipe-cesmi-nigar',name:'Çeşmi Nigar Çorbası',category:'Çorbalar',time:45,servings:4,ingredients:`1 su bardağı kırmızı mercimek
+1 adet kuru soğan
+1 yemek kaşığı un
+2 yemek kaşığı tereyağı
+5 su bardağı sıcak su veya et suyu
+1 su bardağı süt
+1 adet yumurta sarısı
+Yarım limonun suyu
+Tuz
+Karabiber
+Üzeri için: tereyağı ve kuru nane`,instructions:`1. Mercimeği yıkayıp süz. Tencerede tereyağını erit, yemeklik doğranmış soğanı yumuşayana kadar kavur.
+2. Unu ekleyip kokusu çıkana kadar 1–2 dakika kavur.
+3. Mercimeği ve sıcak suyu ilave et. Mercimekler iyice yumuşayana kadar yaklaşık 25 dakika pişir.
+4. Çorbayı blenderdan geçirerek pürüzsüz hale getir.
+5. Bir kasede süt, yumurta sarısı ve limon suyunu çırp. Çorbadan birkaç kaşık alıp terbiyeye yavaşça ekleyerek ılıştır.
+6. Terbiyeyi tencereye azar azar ve sürekli karıştırarak dök. Kısık ateşte 5 dakika ısıt; kaynatıp kesilmesine izin verme.
+7. Tuz ve karabiberi ekle. Üzerine tereyağında kızdırılmış nane gezdirerek sıcak servis et.`,rating:0,favorite:false,photo:''},
+ {id:'recipe-yayla-corbasi',name:'Yayla Çorbası',category:'Çorbalar',time:35,servings:4,ingredients:`Yarım su bardağı pirinç
+6 su bardağı su
+1,5 su bardağı yoğurt
+1 yemek kaşığı un
+1 adet yumurta sarısı
+1 yemek kaşığı tereyağı
+1 tatlı kaşığı kuru nane
+Tuz`,instructions:`1. Pirinci yıkayıp tencereye al. Suyu ekleyerek pirinçler yumuşayana kadar yaklaşık 15 dakika haşla.
+2. Bir kasede yoğurt, un ve yumurta sarısını pürüzsüz olana kadar çırp.
+3. Kaynayan pirinç suyundan bir kepçe alıp yoğurtlu karışıma yavaşça ekle ve karıştırarak ılıştır.
+4. Terbiyeyi tencereye azar azar, sürekli karıştırarak ilave et.
+5. Kısık ateşte birkaç dakika daha pişir. Tuzunu ekle; yoğurdun kesilmemesi için harlı ateşte kaynatma.
+6. Küçük bir tavada tereyağını eritip naneyi ekle. Naneli yağı çorbanın üzerine gezdirerek sıcak servis et.`,rating:0,favorite:false,photo:''}
+];
+let yeniCorbaEklendi=false;
+for (const tarif of eklenenYeniCorbalar) {
+ if (!recipes.some(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'))) {
+  recipes.unshift(tarif); yeniCorbaEklendi=true;
+ }
+}
+if (yeniCorbaEklendi) persist();
+
+// Yağlama: hamur ve kıymalı harç tek tarifte birleştirildi.
+{
+ const isYaglama = r => {
+  const name = (r.name || '').toLocaleLowerCase('tr').trim();
+  return r.id === 'recipe-kayseri-yaglamasi' || r.id === 'recipe-yaglama-hamuru' ||
+   ['kayseri yağlaması','yağlama','yağlama kıymalı harç','yağlama hamuru'].includes(name);
+ };
+ const matches = recipes.filter(isYaglama);
+ const existing = matches.find(r => r.photo) || matches[0];
+ const updated = {
+  id:'recipe-kayseri-yaglamasi',
+  name:'Yağlama',
+  category:'Ana yemekler',
+  time:90,
+  servings:6,
+  ingredients:`HAMURU İÇİN:
+5 su bardağı un
+1 paket kuru maya (10 gr)
+1 tatlı kaşığı toz şeker
+1,5 tatlı kaşığı tuz
+2 yemek kaşığı sıvı yağ
+Yaklaşık 2 su bardağı ılık su
+
+KIYMALI HARCI İÇİN:
+350 gr kıyma
+2 adet kuru soğan
+2 adet yeşil biber
+1 adet domates
+1 yemek kaşığı domates salçası
+2 yemek kaşığı sıvı yağ
+1 su bardağı sıcak su
+Tuz
+Karabiber
+Pul biber
+İsteğe göre kimyon
+
+SERVİS İÇİN (isteğe bağlı):
+Sarımsaklı yoğurt ve maydanoz`,
+  instructions:`1. Ilık suyu, kuru mayayı ve şekeri bir kapta karıştırıp 5 dakika beklet.
+2. Unu geniş bir yoğurma kabına al. Tuz ve sıvı yağı ekle. Mayalı suyu azar azar ilave ederek yumuşak, ele hafif yapışan bir hamur yoğur.
+3. Hamurun üzerini örtüp ılık bir yerde yaklaşık 40–45 dakika, hacmi iki katına çıkana kadar mayalandır.
+4. Mayalanan hamuru 10–12 bezeye ayır. Her bezeyi unlanmış tezgahta ince yuvarlak şekilde aç.
+5. Açtığın hamurları önceden ısıtılmış yağsız tavada veya sacda, iki tarafı da pişene kadar kontrollü şekilde pişir. Kurumamaları için üzerlerini temiz bir bezle ört.
+6. Kıymalı harç için soğanları ve yeşil biberleri küçük küçük doğra. Sıvı yağı tavada ısıtıp soğan ve biberleri yumuşayana kadar kavur.
+7. Kıymayı ekle ve rengi dönene kadar kavur. Salçayı ve küçük doğranmış domatesi ilave edip birkaç dakika pişir.
+8. Sıcak suyu, tuzu, karabiberi, pul biberi ve isteğe göre kimyonu ekle. Kısık ateşte 10–15 dakika, sulu ama kıvamlı bir harç olana kadar pişir.
+9. Pişen hamurları üst üste diz. Her katın üzerine kıymalı harçtan yayarak kat kat hazırla; en üst kata da harç koy.
+10. Yağlamayı dilimleyerek sıcak servis et. İstersen yanında sarımsaklı yoğurt ve maydanoz sun.`,
+  rating:existing ? (Number(existing.rating)||0) : 0,
+  favorite:matches.some(r=>!!r.favorite),
+  photo:existing ? (existing.photo||'') : ''
+ };
+ recipes = recipes.filter(r => !isYaglama(r));
+ recipes.unshift(updated);
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Tiramisu
+if(!recipes.some(r=>r.name==='Tiramisu')){
+ recipes.unshift({
+  id:'recipe-tiramisu',
+  name:'Tiramisu',
+  category:'Tatlılar',
+  time:30,
+  servings:6,
+  ingredients:`1 paket kedidili bisküvi (savoiardi)
+1 su bardağı soğumuş koyu kahve
+250 gr mascarpone peyniri (veya labne)
+200 ml soğuk krema
+3 yemek kaşığı pudra şekeri
+1 paket vanilin
+Üzeri için 1–2 yemek kaşığı kakao`,
+  instructions:`1. Kahveyi hazırlayıp tamamen soğumaya bırak.
+2. Soğuk kremayı pudra şekeri ve vanilinle koyulaşana kadar çırp.
+3. Mascarpone peynirini ayrı bir kapta pürüzsüz olana kadar karıştır; ardından kremaya spatulayla yavaşça yedir.
+4. Kedidili bisküvileri soğuk kahveye çok kısa batırıp dikdörtgen bir kaba tek sıra diz.
+5. Kremanın yarısını bisküvilerin üzerine yay. İkinci kat kahveye batırılmış bisküvileri dizip kalan kremayı üzerine sür.
+6. Üzerini kapatıp buzdolabında en az 4 saat dinlendir. Servisten hemen önce kakao ele.` ,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Pizza
+if(!recipes.some(r=>r.name==='Pizza')){
+ recipes.unshift({
+  id:'recipe-pizza',
+  name:'Pizza',
+  category:'Ana yemekler',
+  time:60,
+  servings:4,
+  ingredients:`Hamuru için:
+3 su bardağı un
+1 su bardağı ılık su
+1 paket instant maya (10 gr)
+1 tatlı kaşığı toz şeker
+1 tatlı kaşığı tuz
+2 yemek kaşığı zeytinyağı
+
+Sosu için:
+2 yemek kaşığı domates salçası
+2 yemek kaşığı zeytinyağı
+3 yemek kaşığı su
+1 çay kaşığı kekik
+
+Üzeri için:
+1,5 su bardağı rendelenmiş mozzarella veya kaşar peyniri
+Sucuk, zeytin, mantar ve yeşil biber (isteğe göre)`,
+  instructions:`1. Ilık su, maya ve şekeri karıştırıp 5 dakika beklet.
+2. Unu ve tuzu geniş bir kaba al. Mayalı karışımı ve zeytinyağını ekleyip yumuşak bir hamur yoğur.
+3. Hamurun üzerini örtüp ılık bir yerde yaklaşık 30–40 dakika mayalandır.
+4. Salça, zeytinyağı, su ve kekiği karıştırarak pizza sosunu hazırla.
+5. Hamuru unlanmış tezgahta açıp yağlı kağıt serilmiş tepsiye yerleştir. Üzerine sosu yay.
+6. Peyniri ve tercih ettiğin malzemeleri üzerine dağıt.
+7. Önceden ısıtılmış 220°C fırında kenarları kızarıp peynir eriyene kadar yaklaşık 12–15 dakika pişir. Dilimleyerek sıcak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Sosisli Poğaça
+if(!recipes.some(r=>r.id==='recipe-sosisli-pogaca' || r.name==='Sosisli Poğaça')){
+ recipes.unshift({
+  id:'recipe-sosisli-pogaca',
+  name:'Sosisli Poğaça',
+  category:'Hamur işleri',
+  time:90,
+  servings:12,
+  ingredients:`Hamuru için:
+1 su bardağı ılık süt
+Yarım su bardağı sıvı yağ
+3 yemek kaşığı yoğurt
+1 yumurtanın akı
+1 yemek kaşığı toz şeker
+1 paket instant maya (10 gr)
+1 tatlı kaşığı tuz
+4–4,5 su bardağı un (kontrollü ekle)
+
+İç harcı için:
+6 adet sosis (ikiye bölünmüş)
+
+Üzeri için:
+1 yumurta sarısı
+Susam veya çörek otu`,
+  instructions:`1. Ilık sütü, şekeri ve mayayı bir kapta karıştırıp 5 dakika beklet.
+2. Sıvı yağı, yoğurdu ve yumurta akını ekle. Tuz ve unu azar azar ilave ederek yumuşak, ele hafif yapışan bir hamur yoğur.
+3. Hamurun üzerini kapatıp ılık bir yerde yaklaşık 40–45 dakika, iki katına çıkana kadar mayalandır.
+4. Hamurdan 12 eşit parça koparıp bezeler yap. Her bezeyi elinle aç.
+5. Her parçanın içine yarım sosis koyup hamuru kapat. Yağlı kağıt serili tepsiye aralıklı diz.
+6. Tepside 15 dakika daha beklet. Üzerlerine yumurta sarısı sürüp susam veya çörek otu serp.
+7. Önceden ısıtılmış 180°C fırında yaklaşık 20–25 dakika, üzerleri kızarana kadar pişir. Ilık servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Zeytinyağlı Yaprak Sarma
+if(!recipes.some(r=>r.id==='recipe-zeytinyagli-yaprak-sarma' || r.name==='Zeytinyağlı Yaprak Sarma')){
+ recipes.unshift({
+  id:'recipe-zeytinyagli-yaprak-sarma',
+  name:'Zeytinyağlı Yaprak Sarma',
+  category:'Mezeler',
+  time:75,
+  servings:6,
+  ingredients:`Yaklaşık 300 gr salamura asma yaprağı
+1,5 su bardağı pirinç
+2 adet kuru soğan
+Yarım su bardağı zeytinyağı
+1 yemek kaşığı dolmalık fıstık (isteğe bağlı)
+1 yemek kaşığı kuş üzümü (isteğe bağlı)
+1 tatlı kaşığı kuru nane
+Yarım demet maydanoz
+1 çay kaşığı yenibahar
+Yarım çay kaşığı karabiber
+1 tatlı kaşığı toz şeker
+Tuz (yaprağın tuzuna göre)
+1 limonun suyu
+1,5–2 su bardağı sıcak su`,
+  instructions:`1. Salamura asma yapraklarını fazla tuzunu bırakması için ılık suda beklet. Gerekirse birkaç kez sudan geçirip süz.
+2. Kuru soğanları ince doğra. Zeytinyağının bir kısmını tencerede ısıtıp soğanları yumuşayana kadar kavur. Kullanacaksan dolmalık fıstıkları ekleyip hafifçe renk aldır.
+3. Yıkanmış pirinci ekleyip birkaç dakika kavur. Kuş üzümü, kuru nane, yenibahar, karabiber, toz şeker ve yaprağın tuzuna göre tuz ilave et.
+4. Yarım su bardağı sıcak su ekleyip pirinç suyu çekene kadar kısık ateşte kısa süre pişir. Ocağı kapatıp ince kıyılmış maydanozu karıştır ve harcı ılıt.
+5. Yaprakların damarlı yüzü içte kalacak şekilde birer birer aç. Saplarını ayır. Geniş yaprakları ikiye bölebilirsin.
+6. Her yaprağın ortasına az miktarda iç harç koy. Yanlarını içe katlayıp ince bir rulo şeklinde sar; pirinçler şişeceği için çok sıkı sarma.
+7. Tencerenin tabanına birkaç yaprak ser. Sarmaları aralarında boşluk kalmayacak şekilde diz. Kalan zeytinyağı, limon suyu ve sıcak suyu üzerine gezdir. Açılmamaları için üstlerine düz bir tabak kapat.
+8. Kısık ateşte pirinçler ve yapraklar yumuşayana kadar yaklaşık 40–50 dakika pişir. Gerekirse az miktarda sıcak su ekle. Tencerede soğumaya bırak; ılık veya soğuk servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Ayran
+if(!recipes.some(r=>r.id==='recipe-ayran' || r.name==='Ayran')){
+ recipes.unshift({
+  id:'recipe-ayran',
+  name:'Ayran',
+  category:'İçecekler',
+  time:5,
+  servings:4,
+  ingredients:`2 su bardağı yoğurt
+2 su bardağı soğuk su
+Yarım çay kaşığı tuz (isteğe bağlı)
+Servis için birkaç buz küpü (isteğe bağlı)`,
+  instructions:`1. Yoğurdu derin bir sürahiye veya karıştırma kabına al.
+2. Soğuk suyu ve isteğe bağlı tuzu ekle.
+3. Köpüklenip pürüzsüz olana kadar çırp veya blenderdan geçir. Kıvamını isteğine göre biraz su ekleyerek ayarla.
+4. Soğuk servis et; istersen bardaklara buz ekle.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Tablacı Salatası
+if(!recipes.some(r=>r.id==='recipe-tablaci-salatasi' || r.name==='Tablacı Salatası')){
+ recipes.unshift({
+  id:'recipe-tablaci-salatasi',
+  name:'Tablacı Salatası',
+  category:'Salatalar',
+  time:15,
+  servings:4,
+  ingredients:`3 adet olgun domates
+1 adet kuru soğan
+2 adet yeşil biber
+Yarım demet maydanoz
+1 tatlı kaşığı sumak
+1 çay kaşığı pul biber veya isot
+2 yemek kaşığı nar ekşisi
+1 yemek kaşığı limon suyu
+2 yemek kaşığı zeytinyağı
+Tuz`,
+  instructions:`1. Domatesleri, kuru soğanı ve yeşil biberleri çok küçük küpler halinde doğra.
+2. Maydanozu ince ince kıy.
+3. Doğradığın sebzeleri ve maydanozu geniş bir kâseye al.
+4. Sumak, pul biber veya isot ve tuzu ekle.
+5. Nar ekşisi, limon suyu ve zeytinyağını ilave edip güzelce karıştır.
+6. Lezzetlerin birbirine geçmesi için birkaç dakika dinlendir ve taze servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Kısır
+if(!recipes.some(r=>r.id==='recipe-kisir' || r.name==='Kısır')){
+ recipes.unshift({
+  id:'recipe-kisir',
+  name:'Kısır',
+  category:'Salatalar',
+  time:30,
+  servings:6,
+  ingredients:`2 su bardağı ince köftelik bulgur
+1,5 su bardağı sıcak su
+1 adet kuru soğan
+2 yemek kaşığı domates salçası
+1 yemek kaşığı biber salçası
+Yarım çay bardağı zeytinyağı
+3-4 dal taze soğan
+Yarım demet maydanoz
+Yarım demet taze nane (isteğe bağlı)
+1 adet limonun suyu
+2 yemek kaşığı nar ekşisi
+1 tatlı kaşığı pul biber
+1 çay kaşığı kimyon
+Tuz
+İsteğe bağlı: küçük doğranmış salatalık ve domates`,
+  instructions:`1. İnce bulguru geniş bir kaba al. Üzerine sıcak suyu dök, kapağını kapatıp yaklaşık 10–15 dakika şişmeye bırak.
+2. Kuru soğanı küçük küçük doğra. Zeytinyağında yumuşayana kadar kavur.
+3. Domates ve biber salçasını ekleyip kokusu çıkana kadar kısa süre kavur.
+4. Salçalı karışımı şişen bulgura ekle ve bulgurların rengi eşitlenene kadar karıştır.
+5. Pul biber, kimyon ve tuzu ilave et. Karışım ılınınca ince kıyılmış taze soğanı, maydanozu ve naneyi ekle.
+6. Limon suyu ve nar ekşisini dökerek iyice karıştır.
+7. İsteğe bağlı doğranmış salatalık ve domatesi ekle. Tadına bakıp limon, nar ekşisi ve tuzunu ayarla. Dinlendirdikten sonra servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Makarna Salatası
+if(!recipes.some(r=>r.id==='recipe-makarna-salatasi' || r.name==='Makarna Salatası')){
+ recipes.unshift({
+  id:'recipe-makarna-salatasi',
+  name:'Makarna Salatası',
+  category:'Salatalar',
+  time:25,
+  servings:6,
+  ingredients:`1 paket boncuk veya burgu makarna
+1 su bardağı haşlanmış mısır
+5-6 adet kornişon turşu
+1 adet küçük havuç (haşlanmış ve küp doğranmış)
+Yarım su bardağı haşlanmış bezelye
+Yarım demet dereotu
+4 yemek kaşığı yoğurt
+2 yemek kaşığı mayonez (isteğe bağlı)
+1 yemek kaşığı zeytinyağı
+Tuz ve karabiber`,
+  instructions:`1. Makarnayı tuzlu kaynar suda paketin üzerindeki süreye göre haşla. Süz ve soğumaya bırak.
+2. Haşlanmış havucu ve kornişon turşuları küçük küpler halinde doğra. Dereotunu ince kıy.
+3. Yoğurdu, isteğe bağlı mayonezi, zeytinyağını, tuzu ve karabiberi bir kâsede karıştır.
+4. Soğuyan makarnayı mısır, havuç, bezelye, turşu ve dereotuyla geniş bir kapta birleştir.
+5. Yoğurtlu sosu ekleyip ezmeden güzelce karıştır.
+6. Buzdolabında kısa süre dinlendirip soğuk servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Tost
+if(!recipes.some(r=>r.id==='recipe-tost' || r.name==='Tost')){
+ recipes.unshift({
+  id:'recipe-tost',
+  name:'Tost',
+  category:'Kahvaltılıklar',
+  time:10,
+  servings:2,
+  ingredients:`4 dilim tost ekmeği
+4 dilim kaşar peyniri
+2 tatlı kaşığı tereyağı
+İsteğe bağlı: sucuk veya domates`,
+  instructions:`1. Tost ekmeklerinin arasına kaşar peynirini yerleştir. İstersen sucuk veya ince dilimlenmiş domates de ekle.
+2. Ekmeklerin dış yüzeylerine ince bir tabaka tereyağı sür.
+3. Tost makinesini ısıt ve tostları içine yerleştir.
+4. Ekmekler kızarıp kaşar peyniri eriyene kadar pişir.
+5. Sıcak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Köstebek Pasta
+if(!recipes.some(r=>r.id==='recipe-kostebek-pasta' || r.name==='Köstebek Pasta')){
+ recipes.unshift({
+  id:'recipe-kostebek-pasta',
+  name:'Köstebek Pasta',
+  category:'Tatlılar',
+  time:55,
+  servings:8,
+  ingredients:`Kek için:
+3 adet yumurta
+1 su bardağı toz şeker
+1 su bardağı süt
+Yarım su bardağı sıvı yağ
+2 yemek kaşığı kakao
+1,5 su bardağı un
+1 paket kabartma tozu
+1 paket şekerli vanilin
+
+Kreması için:
+2 paket krem şanti
+2 su bardağı soğuk süt
+1 adet muz (isteğe bağlı)`,
+  instructions:`1. Yumurtaları ve şekeri köpük köpük olana kadar çırp.
+2. Sütü ve sıvı yağı ekleyip karıştır. Kakao, un, kabartma tozu ve vanilini eleyerek ilave et.
+3. Kek harcını yağlanmış yuvarlak kalıba dök. Önceden ısıtılmış 180 derece fırında yaklaşık 25–30 dakika pişir. Soğumaya bırak.
+4. Krem şantiyi soğuk sütle koyulaşana kadar çırpıp buzdolabında dinlendir.
+5. Soğuyan kekin orta kısmını kenarlarda pay bırakarak dikkatlice oy. Çıkardığın kek parçalarını ufalayarak kenara ayır.
+6. İsteğe bağlı muzları dilimleyip kekin üzerine yerleştir. Krem şantiyi kubbe biçiminde yay.
+7. Ayırdığın kek kırıntılarını kremanın üzerine kapla. Buzdolabında en az 2 saat dinlendirip dilimleyerek servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Baklava
+if(!recipes.some(r=>r.id==='recipe-baklava' || r.name==='Baklava')){
+ recipes.unshift({
+  id:'recipe-baklava',
+  name:'Baklava',
+  category:'Tatlılar',
+  time:90,
+  servings:10,
+  ingredients:`1 paket baklavalık yufka
+250 gr tereyağı
+2 su bardağı ince çekilmiş ceviz veya Antep fıstığı
+
+Şerbeti için:
+3 su bardağı toz şeker
+3 su bardağı su
+1 tatlı kaşığı limon suyu`,
+  instructions:`1. Şeker ve suyu tencereye al. Kaynamaya başladıktan sonra orta ateşte yaklaşık 15 dakika kaynat.
+2. Limon suyunu ekleyip 2 dakika daha kaynat. Şerbeti ocaktan al ve tamamen soğumaya bırak.
+3. Tereyağını erit. Tepsiyi yağla ve yufkaları tepsiye kat kat yerleştirirken aralarına az miktarda eritilmiş tereyağı sür.
+4. Yufkaların yaklaşık yarısı yerleşince ceviz veya Antep fıstığını eşit şekilde yay.
+5. Kalan yufkaları da aynı şekilde aralarına tereyağı sürerek üst üste diz.
+6. Baklavayı keskin bir bıçakla dilimle. Kalan tereyağını üzerine gezdir.
+7. Önceden ısıtılmış 180 derece fırında üzeri kızarana kadar yaklaşık 35–45 dakika pişir.
+8. Fırından çıkan sıcak baklavanın üzerine soğuk şerbeti kepçeyle eşit şekilde dök. Şerbetini çekmesi için dinlendir.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Magnolya
+if(!recipes.some(r=>r.id==='recipe-magnolya' || r.name==='Magnolya')){
+ recipes.unshift({
+  id:'recipe-magnolya',
+  name:'Magnolya',
+  category:'Tatlılar',
+  time:30,
+  servings:6,
+  ingredients:`1 litre süt
+1 su bardağı toz şeker
+2 yemek kaşığı un
+2 yemek kaşığı nişasta
+1 adet yumurta sarısı
+1 paket şekerli vanilin
+1 yemek kaşığı tereyağı
+1 paket sıvı krema (200 ml)
+1 paket sade bisküvi
+2 adet muz veya 1 su bardağı doğranmış çilek`,
+  instructions:`1. Sütü, şekeri, unu, nişastayı ve yumurta sarısını tencereye alıp pürüzsüz olana kadar çırp.
+2. Orta ateşte sürekli karıştırarak koyulaşıp göz göz olana kadar pişir.
+3. Ocaktan al. Vanilin ve tereyağını ekleyip karıştır. Ilınmaya bırak.
+4. Ilınan muhallebiye sıvı kremayı ekle ve pürüzsüz olana kadar çırp.
+5. Bisküvileri rondodan geçirerek ufala. Muz veya çileği dilimle.
+6. Servis bardaklarının tabanına bisküvi kırıntısı koy. Kenarlara meyve dilimleri yerleştir.
+7. Muhallebiyi bardaklara paylaştır. Üzerine yeniden bisküvi kırıntısı ve meyve ekle.
+8. Buzdolabında en az 2 saat soğutup servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Pembe Sultan
+if(!recipes.some(r=>r.id==='recipe-pembe-sultan' || r.name==='Pembe Sultan')){
+ recipes.unshift({
+  id:'recipe-pembe-sultan',
+  name:'Pembe Sultan',
+  category:'Mezeler',
+  time:25,
+  servings:4,
+  ingredients:`2 orta boy kırmızı pancar
+1,5 su bardağı koyu kıvamlı yoğurt
+1 diş sarımsak
+1 yemek kaşığı zeytinyağı
+1 yemek kaşığı mayonez (isteğe bağlı)
+Tuz
+Üzeri için ince kıyılmış dereotu veya ceviz (isteğe bağlı)`,
+  instructions:`1. Pancarları yumuşayana kadar haşla veya fırında pişir. Soğuduktan sonra kabuklarını soyup rendele.
+2. Sarımsağı ezip yoğurt, tuz ve isteğe bağlı mayonezle karıştır.
+3. Rendelenmiş pancarı yoğurtlu karışıma ekleyip iyice harmanla.
+4. Servis tabağına al, üzerine zeytinyağı gezdir. İsteğe bağlı dereotu veya cevizle süsle.
+5. Buzdolabında kısa süre dinlendirip soğuk servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Yoğurtlu Semizotu
+if(!recipes.some(r=>r.id==='recipe-yogurtlu-semizotu' || r.name==='Yoğurtlu Semizotu')){
+ recipes.unshift({
+  id:'recipe-yogurtlu-semizotu',
+  name:'Yoğurtlu Semizotu',
+  category:'Mezeler',
+  time:15,
+  servings:4,
+  ingredients:`1 demet semizotu
+1,5 su bardağı koyu kıvamlı yoğurt
+1 diş sarımsak
+1 yemek kaşığı zeytinyağı
+Tuz
+Üzeri için ceviz içi (isteğe bağlı)`,
+  instructions:`1. Semizotunu bol suyla birkaç kez yıka ve suyunu iyice süzdür.
+2. Yapraklarını ve ince, körpe saplarını ayırıp iri parçalar halinde doğra.
+3. Yoğurdu ezilmiş sarımsak ve tuzla pürüzsüz olana kadar karıştır.
+4. Semizotunu yoğurda ekleyip nazikçe harmanla.
+5. Servis tabağına al, üzerine zeytinyağı gezdir. İsteğe bağlı ceviz ekleyip soğuk servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Daha önce kaydedilmiş Yoğurtlu Semizotu tarifinin kategorisini de güncelle.
+const semizotuMeze=recipes.find(r=>r.id==='recipe-yogurtlu-semizotu' || r.name==='Yoğurtlu Semizotu');
+if(semizotuMeze && semizotuMeze.category!=='Mezeler'){ semizotuMeze.category='Mezeler'; persist(); }
+
+// Kullanıcının eklediği tarif: Havuç Tarator
+if(!recipes.some(r=>r.id==='recipe-havuc-tarator' || r.name==='Havuç Tarator')){
+ recipes.unshift({
+  id:'recipe-havuc-tarator',
+  name:'Havuç Tarator',
+  category:'Mezeler',
+  time:25,
+  servings:4,
+  ingredients:`4 orta boy havuç
+1,5 su bardağı koyu kıvamlı yoğurt
+1 diş sarımsak
+2 yemek kaşığı zeytinyağı
+2 yemek kaşığı dövülmüş ceviz (isteğe bağlı)
+Tuz`,
+  instructions:`1. Havuçları yıka, soy ve rendele.
+2. Zeytinyağını tavada ısıt. Rendelenmiş havuçları ekleyip orta ateşte yumuşayana kadar 7–10 dakika kavur.
+3. Havuçları ocaktan alıp tamamen soğumaya bırak.
+4. Yoğurdu ezilmiş sarımsak ve tuzla karıştır.
+5. Soğuyan havuçları yoğurtlu karışıma ekleyip harmanla. Servis tabağına al ve isteğe bağlı cevizle süsle.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Atom
+if(!recipes.some(r=>r.id==='recipe-atom' || r.name==='Atom')){
+ recipes.unshift({
+  id:'recipe-atom',
+  name:'Atom',
+  category:'Mezeler',
+  time:15,
+  servings:4,
+  ingredients:`1,5 su bardağı süzme yoğurt
+2 yemek kaşığı labne (isteğe bağlı)
+2 diş sarımsak
+2 yemek kaşığı tereyağı
+1 yemek kaşığı zeytinyağı
+1-2 tatlı kaşığı pul biber veya acı biber
+Tuz
+Üzeri için kuru nane (isteğe bağlı)`,
+  instructions:`1. Süzme yoğurdu bir kaseye al. Ezilmiş sarımsak ve tuzu ekleyip karıştır. Daha yumuşak bir kıvam istersen labne ilave et.
+2. Yoğurtlu karışımı servis tabağına yay.
+3. Tereyağı ve zeytinyağını küçük bir tavada ısıt. Pul biberi ekleyip kısa süre, yakmadan karıştır.
+4. Hazırladığın biberli yağı yoğurdun üzerine gezdir.
+5. İsteğe bağlı kuru nane serperek soğuk servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Ezme
+if(!recipes.some(r=>r.id==='recipe-ezme' || r.name==='Ezme')){
+ recipes.unshift({
+  id:'recipe-ezme',
+  name:'Ezme',
+  category:'Mezeler',
+  time:20,
+  servings:4,
+  ingredients:`3 adet olgun domates
+2 adet sivri biber
+1 küçük kuru soğan
+1 diş sarımsak
+Yarım demet maydanoz
+1 yemek kaşığı biber salçası
+2 yemek kaşığı zeytinyağı
+1 yemek kaşığı nar ekşisi
+Yarım limonun suyu
+Pul biber, sumak ve tuz`,
+  instructions:`1. Domates, biber, soğan, sarımsak ve maydanozu çok ince doğra veya rondodan kısa aralıklarla geçir.
+2. Sebzelerin fazla suyunu süz.
+3. Biber salçası, zeytinyağı, nar ekşisi ve limon suyunu ekle.
+4. Pul biber, sumak ve tuzla tatlandırıp iyice karıştır.
+5. Lezzetinin oturması için buzdolabında 15 dakika dinlendir ve soğuk servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Milkshake
+if(!recipes.some(r=>r.id==='recipe-milkshake' || r.name==='Milkshake')){
+ recipes.unshift({
+  id:'recipe-milkshake',
+  name:'Milkshake',
+  category:'İçecekler',
+  time:5,
+  servings:2,
+  ingredients:`3 su bardağı soğuk süt
+4 top vanilyalı dondurma
+1 adet muz veya 6 adet çilek (isteğe bağlı)
+1 tatlı kaşığı kakao veya çikolata sosu (isteğe bağlı)
+Üzeri için krem şanti veya meyve (isteğe bağlı)`,
+  instructions:`1. Soğuk sütü ve vanilyalı dondurmayı blender haznesine al.
+2. Muzlu hazırlamak istersen muzu, çilekli hazırlamak istersen yıkanmış çilekleri ekle.
+3. Karışım pürüzsüz ve köpüklü olana kadar blenderdan geçir.
+4. Bardaklara paylaştır. İstersen üzerine krem şanti, meyve veya çikolata sosu ekleyerek hemen servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Sıcak Çikolata
+if(!recipes.some(r=>r.id==='recipe-sicak-cikolata' || r.name==='Sıcak Çikolata')){
+ recipes.unshift({
+  id:'recipe-sicak-cikolata',
+  name:'Sıcak Çikolata',
+  category:'İçecekler',
+  time:10,
+  servings:2,
+  ingredients:`2 su bardağı süt
+80 gr bitter veya sütlü çikolata
+1 yemek kaşığı kakao
+1 yemek kaşığı toz şeker (isteğe bağlı)
+1 çay kaşığı nişasta (daha koyu kıvam için, isteğe bağlı)
+Üzeri için marshmallow veya krema (isteğe bağlı)`,
+  instructions:`1. Sütü küçük bir tencereye al. Kakao ve kullanacaksan şekeri ekleyip çırp.
+2. Orta-kısık ateşte karıştırarak ısıt; kaynatmamaya dikkat et.
+3. Küçük parçalara böldüğün çikolatayı ekle ve tamamen eriyene kadar karıştır.
+4. Daha koyu kıvam istersen nişastayı az miktarda soğuk sütle açıp tencereye ekle; bir iki dakika karıştırarak pişir.
+5. Bardaklara paylaştır. İstersen üzerine krema veya marshmallow ekleyip sıcak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Latte
+if(!recipes.some(r=>r.id==='recipe-latte' || r.name==='Latte')){
+ recipes.unshift({
+  id:'recipe-latte',
+  name:'Latte',
+  category:'İçecekler',
+  time:8,
+  servings:1,
+  ingredients:`1 shot espresso (yaklaşık 30 ml) veya yarım su bardağı koyu demlenmiş kahve
+1 su bardağı süt
+İsteğe bağlı şeker veya vanilya şurubu`,
+  instructions:`1. Espressoyu hazırla. Espresso makinen yoksa koyu bir kahve demleyebilirsin.
+2. Sütü küçük bir cezvede veya tencerede ısıt; kaynatma.
+3. Sütü el köpürtücüsüyle ya da kapaklı ısıya dayanıklı bir kapta dikkatlice çalkalayarak köpürt. Sıcak sıvıyla çalışırken kapağın sağlam kapalı olduğundan ve kabın ısıya dayanıklı olduğundan emin ol.
+4. Espressoyu büyük bir fincana dök.
+5. Sıcak sütü yavaşça ekle, üzerine süt köpüğünü koy.
+6. İstersen şeker veya vanilya şurubuyla tatlandırıp servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Kullanıcının eklediği tarif: Kruvasan
+if(!recipes.some(r=>r.id==='recipe-kruvasan' || r.name==='Kruvasan')){
+ recipes.unshift({
+  id:'recipe-kruvasan',
+  name:'Kruvasan',
+  category:'Hamur işleri',
+  time:210,
+  servings:8,
+  ingredients:`Hamuru için:
+4 su bardağı un
+1 su bardağı ılık süt
+Yarım su bardağı ılık su
+2 yemek kaşığı toz şeker
+1 paket instant maya (10 gr)
+1 tatlı kaşığı tuz
+2 yemek kaşığı yumuşak tereyağı
+
+Katlamak için:
+200 gr soğuk tereyağı
+
+Üzeri için:
+1 yumurta sarısı
+1 yemek kaşığı süt`,
+  instructions:`1. Ilık sütü, suyu, şekeri ve mayayı karıştırıp 5 dakika beklet.
+2. Unu ve tuzu geniş bir kaba al. Mayalı karışımı ve yumuşak tereyağını ekleyip pürüzsüz bir hamur yoğur.
+3. Hamuru kapatıp buzdolabında yaklaşık 30 dakika dinlendir.
+4. Soğuk tereyağını iki yağlı kâğıt arasında kare biçiminde düzleştir. Hamuru açıp tereyağını ortasına yerleştir ve hamurla tamamen kapat.
+5. Hamuru uzun dikdörtgen şeklinde aç. Üç kat olacak şekilde katla, üzerini kapatıp buzdolabında 30 dakika dinlendir. Bu açma, katlama ve soğutma işlemini toplam 3 kez tekrarla.
+6. Hamuru son kez yaklaşık yarım santimetre kalınlığında aç. Üçgenler kes, geniş kenarlarından başlayarak hafifçe kıvırıp kruvasan şekli ver.
+7. Yağlı kâğıt serili tepsiye aralıklı diz. Üzerini örtüp yaklaşık 1–1,5 saat, belirgin şekilde kabarana kadar mayalandır.
+8. Yumurta sarısı ile sütü karıştırıp üzerlerine sür.
+9. Önceden ısıtılmış 190°C fırında yaklaşık 18–22 dakika, altın rengi olana kadar pişir. Ilık servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Su Böreği
+if(!recipes.some(r=>r.id==='recipe-su-boregi' || r.name==='Su Böreği')){
+ recipes.unshift({
+  id:'recipe-su-boregi',
+  name:'Su Böreği',
+  category:'Hamur işleri',
+  time:100,
+  servings:8,
+  ingredients:`Hamuru için:
+5 adet yumurta
+4,5–5 su bardağı un (kontrollü ekle)
+1 tatlı kaşığı tuz
+2–3 yemek kaşığı su (gerekirse)
+
+İç harcı için:
+300 gr beyaz peynir veya böreklik peynir
+Yarım demet maydanoz
+
+Araları ve tepsi için:
+125 gr tereyağı
+Yarım çay bardağı sıvı yağ
+Haşlamak için geniş tencerede kaynar su
+Soğutmak için bir kap soğuk su`,
+  instructions:`1. Yumurtaları ve tuzu karıştır. Unu azar azar ekleyerek sertçe ama pürüzsüz bir hamur yoğur. Gerekirse çok az su ekle.
+2. Hamuru 10–12 bezeye ayır. Üzerini örtüp 20 dakika dinlendir.
+3. Peyniri ufala ve ince kıyılmış maydanozla karıştır. Tereyağını eritip sıvı yağla birleştir.
+4. Bezeleri tepsi büyüklüğünde ince yufkalar halinde aç. İlk yufkayı haşlamadan yağlanmış tepsiye ser.
+5. Diğer yufkaları tek tek kaynar tuzlu suda yaklaşık 30–40 saniye haşla; ardından soğuk suya alıp dikkatlice süzdür.
+6. Haşlanan yufkaları tepsiye buruşturarak yerleştir. Her katın üzerine yağ karışımından gezdir. Yufkaların yaklaşık yarısında peynirli harcı eşitçe yay.
+7. Kalan yufkaları da aynı şekilde haşlayıp yağlayarak üst üste yerleştir. En üste haşlanmamış son yufkayı ser ve kalan yağı sür.
+8. Önceden ısıtılmış 180°C fırında üzeri iyice kızarana kadar yaklaşık 40–50 dakika pişir. Biraz dinlendirip dilimleyerek servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+// Kullanıcının eklediği tarif: Bazlama
+if(!recipes.some(r=>r.id==='recipe-bazlama' || r.name==='Bazlama')){
+ recipes.unshift({
+  id:'recipe-bazlama',
+  name:'Bazlama',
+  category:'Hamur işleri',
+  time:100,
+  servings:8,
+  ingredients:`5 su bardağı un
+1,5 su bardağı ılık su
+Yarım su bardağı ılık süt
+1 paket instant maya (10 gr)
+1 yemek kaşığı toz şeker
+1,5 tatlı kaşığı tuz
+2 yemek kaşığı zeytinyağı`,
+  instructions:`1. Ilık suyu, sütü, şekeri ve mayayı karıştırıp 5 dakika beklet.
+2. Unu ve tuzu geniş bir kaba al. Mayalı karışımı ve zeytinyağını ekleyerek yumuşak, ele hafif yapışan bir hamur yoğur. Gerekirse unu azar azar ayarla.
+3. Hamurun üzerini kapatıp ılık bir yerde yaklaşık 45–60 dakika, iki katına çıkana kadar mayalandır.
+4. Hamuru 8 bezeye ayır. Her bezeyi hafif unlanmış tezgahta yaklaşık 1–1,5 cm kalınlığında yuvarlak aç.
+5. Bezelerin üzerini örtüp 15 dakika daha dinlendir.
+6. Yapışmaz tavayı orta-kısık ateşte ısıt. Bazlamaları yağ eklemeden, her iki yüzünü de kontrollü şekilde çevirerek pişir. İçlerinin de pişmesi için gerekirse ateşi kıs.
+7. Pişen bazlamaları temiz bir bezin arasına alıp sıcak servis et.`,
+  rating:0,
+  favorite:false,
+  photo:''
+ });
+ persist();
+}
+
+
+// Yeni eklenen ana yemekler ve mezeler
+const yeniAnaYemeklerVeMezeler = [
+{id:'main-kremali-makarna',name:'Kremalı Makarna',category:'Ana yemekler',time:25,servings:4,ingredients:`1 paket makarna
+1 yemek kaşığı tereyağı
+1 yemek kaşığı zeytinyağı
+2 diş sarımsak
+1 paket (200 ml) krema
+Yarım su bardağı rendelenmiş parmesan veya kaşar
+Tuz ve karabiber
+İsteğe bağlı maydanoz`,instructions:`1. Makarnayı tuzlu kaynar suda paketteki süreye göre haşla. Bir çay bardağı kadar haşlama suyunu ayırıp makarnayı süz.
+2. Tavada tereyağı ve zeytinyağını ısıt. İnce doğranmış sarımsağı kısa süre kokusu çıkana kadar çevir.
+3. Kremayı ekle, kısık ateşte 3–4 dakika ısıt.
+4. Rendelenmiş peyniri, tuz ve karabiberi ekleyip karıştır.
+5. Makarnayı sosa ilave et. Gerekirse ayırdığın haşlama suyundan azar azar ekleyerek kıvamı aç.
+6. Maydanozla süsleyip sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'main-tas-kebabi',name:'Tas Kebabı',category:'Ana yemekler',time:100,servings:4,ingredients:`600 g kuşbaşı dana eti
+1 adet kuru soğan
+2 diş sarımsak
+2 yemek kaşığı sıvı yağ
+1 yemek kaşığı domates salçası
+1 adet havuç
+2 adet patates
+3 su bardağı sıcak su
+Tuz, karabiber, kekik`,instructions:`1. Eti tencerede yağla birlikte suyunu salıp çekene kadar kavur.
+2. Yemeklik doğranmış soğanı ve sarımsağı ekleyip yumuşat.
+3. Salçayı ilave ederek 1 dakika kavur.
+4. Doğranmış havuç ve patatesleri ekle. Sıcak suyu ilave edip karıştır.
+5. Kısık ateşte etler ve sebzeler yumuşayana kadar yaklaşık 60–75 dakika pişir.
+6. Tuz ve baharatlarını ayarlayıp sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'main-orman-kebabi',name:'Orman Kebabı',category:'Ana yemekler',time:80,servings:4,ingredients:`500 g kuşbaşı dana veya kuzu eti
+1 adet kuru soğan
+1 adet havuç
+1 su bardağı bezelye
+2 adet patates
+1 yemek kaşığı domates salçası
+2 yemek kaşığı sıvı yağ
+3 su bardağı sıcak su
+Tuz, karabiber, kekik`,instructions:`1. Tencerede yağı ısıtıp eti suyunu salıp çekene kadar kavur.
+2. Doğranmış soğanı ekleyip birkaç dakika kavur, ardından salçayı ilave et.
+3. Küp doğranmış havuç ve patatesleri, bezelyeyi ekle.
+4. Sıcak suyu ilave edip karıştır.
+5. Kısık ateşte et ve sebzeler yumuşayana kadar 50–60 dakika pişir.
+6. Tuz ve baharatları ekleyip sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'main-karniyarik',name:'Karnıyarık',category:'Ana yemekler',time:65,servings:4,ingredients:`4 adet orta boy patlıcan
+250 g kıyma
+1 adet kuru soğan
+2 adet yeşil biber
+2 adet domates
+2 diş sarımsak
+1 yemek kaşığı domates salçası
+3 yemek kaşığı sıvı yağ
+Tuz, karabiber
+1 su bardağı sıcak su`,instructions:`1. Patlıcanları alacalı soyup tuzlu suda 15 dakika beklet, kurula. Tavada az yağla veya fırında yumuşayana kadar pişir.
+2. İç harç için soğanı ve biberi yağda kavur. Kıymayı ekleyip rengi dönene kadar pişir.
+3. Doğranmış domates, sarımsak, salça, tuz ve karabiberi ekleyip 5 dakika pişir.
+4. Patlıcanları fırın kabına alıp ortalarını aç. Kıymalı harcı paylaştır.
+5. Sıcak suyu kabın kenarından dök. Üzerlerine domates ve biber yerleştir.
+6. 190 derece önceden ısıtılmış fırında yaklaşık 25–30 dakika pişir.`,rating:0,favorite:false,photo:''},
+{id:'main-hunkar-begendi',name:'Hünkar Beğendi',category:'Ana yemekler',time:90,servings:4,ingredients:`600 g kuşbaşı dana eti
+1 adet kuru soğan
+1 yemek kaşığı domates salçası
+2 adet domates
+2 yemek kaşığı sıvı yağ
+1 su bardağı sıcak su
+4 adet büyük patlıcan
+1 yemek kaşığı tereyağı
+1 yemek kaşığı un
+1 su bardağı süt
+Yarım su bardağı rendelenmiş kaşar
+Tuz, karabiber`,instructions:`1. Patlıcanları közleyip kabuklarını soy ve ince doğra.
+2. Tencerede yağı ısıt, eti kavur. Soğanı ekleyip yumuşat; salça ve doğranmış domatesleri ilave et.
+3. Sıcak suyu ekleyip etler yumuşayana kadar kısık ateşte yaklaşık 60 dakika pişir.
+4. Beğendi için tereyağını erit, unu kokusu çıkana kadar kavur. Sütü azar azar ekleyerek karıştır.
+5. Köz patlıcanı ve kaşarı ilave et. Tuz ve karabiberle tatlandırıp koyulaşana kadar karıştır.
+6. Beğendiyi tabağa yay, üzerine etli harcı koyarak sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'main-kagit-kebabi',name:'Kağıt Kebabı',category:'Ana yemekler',time:75,servings:4,ingredients:`500 g kuşbaşı kuzu veya dana eti
+1 adet patates
+1 adet havuç
+1 su bardağı bezelye
+1 adet kuru soğan
+1 adet kapya biber
+1 yemek kaşığı domates salçası
+2 yemek kaşığı zeytinyağı
+Yarım su bardağı sıcak su
+Tuz, karabiber, kekik
+Pişirme kağıdı`,instructions:`1. Eti, küp doğranmış patates ve havucu, bezelyeyi, soğanı ve biberi geniş bir kapta birleştir.
+2. Salça, zeytinyağı, sıcak su ve baharatları ekleyip harmanla.
+3. Karışımı pişirme kağıtlarına porsiyonlar halinde paylaştırıp paket gibi kapat.
+4. Paketleri fırın tepsisine diz.
+5. 190 derece fırında etler yumuşayana kadar yaklaşık 50–60 dakika pişir.
+6. Dikkatlice açarak sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'main-sebzeli-guvec',name:'Sebzeli Güveç',category:'Ana yemekler',time:65,servings:4,ingredients:`2 adet patlıcan
+2 adet kabak
+2 adet patates
+2 adet domates
+2 adet yeşil biber
+1 adet kuru soğan
+2 diş sarımsak
+1 yemek kaşığı domates salçası
+3 yemek kaşığı zeytinyağı
+1 su bardağı sıcak su
+Tuz, karabiber, kekik`,instructions:`1. Sebzeleri yıkayıp iri küpler halinde doğra. Patlıcanı acısı çıksın diye kısa süre tuzlu suda bekletip süz.
+2. Güveç kabına soğan, sarımsak ve sebzeleri sırayla yerleştir.
+3. Salçayı sıcak su, zeytinyağı ve baharatlarla karıştırıp sebzelerin üzerine dök.
+4. Kabın üzerini kapat.
+5. 190 derece fırında sebzeler yumuşayana kadar 45–55 dakika pişir.
+6. Birkaç dakika dinlendirip sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'mez-icli-kofte',name:'İçli Köfte',category:'Mezeler',time:90,servings:6,ingredients:`Dış harcı için: 2 su bardağı ince köftelik bulgur
+Yarım su bardağı irmik
+1 yemek kaşığı un
+1 yemek kaşığı biber salçası
+1 adet yumurta
+Tuz ve kimyon
+İç harcı için: 300 g kıyma
+2 adet kuru soğan
+Yarım su bardağı ince çekilmiş ceviz
+2 yemek kaşığı sıvı yağ
+Karabiber, pul biber, tuz`,instructions:`1. İç harç için soğanı yağda kavur. Kıymayı ekleyip pişir; ceviz ve baharatları ilave edip soğumaya bırak.
+2. Bulguru ve irmiği geniş kaba alıp üzerini az miktarda sıcak suyla ıslat. Şişince salça, un, yumurta, tuz ve kimyonu ekle.
+3. Karışımı yoğurarak şekil verilebilecek, bütünlüklü bir hamur elde et.
+4. Elini ıslatıp hamurdan parçalar al. Ortasını dikkatlice açıp soğumuş kıymalı harçtan koy.
+5. Uçlarını kapatıp oval köfte şekli ver.
+6. Köfteleri kaynar tuzlu suda partiler halinde, yüzeye çıkıp pişene kadar haşla. İstersen fırında da pişirebilirsin.`,rating:0,favorite:false,photo:''},
+{id:'mez-kasarli-mantar',name:'Kaşarlı Mantar',category:'Mezeler',time:30,servings:4,ingredients:`500 g kültür mantarı
+1 yemek kaşığı tereyağı
+1 yemek kaşığı zeytinyağı
+2 diş sarımsak
+1 su bardağı rendelenmiş kaşar peyniri
+Tuz ve karabiber
+İsteğe bağlı kekik`,instructions:`1. Mantarları temizleyip iri dilimler halinde doğra.
+2. Tavada tereyağı ve zeytinyağını ısıt. Mantarları yüksekçe ateşte suyunu salıp çekene kadar sotele.
+3. Sarımsak, tuz, karabiber ve isteğe bağlı kekiği ekleyip karıştır.
+4. Mantarları fırına dayanıklı küçük kaplara paylaştır ve üzerlerine kaşar serp.
+5. 200 derece fırında kaşar eriyip hafifçe kızarana kadar 5–8 dakika pişir.
+6. Sıcak servis et.`,rating:0,favorite:false,photo:''}
+];
+let yeniTarifEklendi = false;
+for (const tarif of yeniAnaYemeklerVeMezeler) {
+ if (!recipes.some(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'))) {
+  recipes.unshift(tarif); yeniTarifEklendi = true;
+ }
+}
+// Kahvaltılıklar kategorisine eklenen yeni tarifler.
+const yeniKahvaltiliklar=[
+{id:'kah-krep',name:'Krep',category:'Kahvaltılıklar',time:25,servings:4,ingredients:`2 adet yumurta
+2 su bardağı süt
+1,5 su bardağı un
+1 yemek kaşığı sıvı yağ
+Yarım çay kaşığı tuz
+Pişirmek için az miktarda tereyağı veya sıvı yağ`,instructions:`1. Yumurtaları bir kasede çırp. Sütü ve sıvı yağı ekleyip karıştır.
+2. Unu ve tuzu azar azar ilave ederek pürüzsüz, akışkan bir hamur hazırla.
+3. Yapışmaz tavayı hafifçe yağlayıp ısıt.
+4. Bir kepçe hamur dökerek tavaya ince bir tabaka halinde yay.
+5. Altı pişince çevirip diğer tarafını da kısa süre pişir.
+6. Kalan hamur bitene kadar tekrarla. Peynir, bal veya reçelle servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-pankek',name:'Pankek',category:'Kahvaltılıklar',time:25,servings:4,ingredients:`2 adet yumurta
+2 yemek kaşığı toz şeker
+1,5 su bardağı süt
+2 su bardağı un
+1 paket kabartma tozu
+1 paket vanilin
+2 yemek kaşığı sıvı yağ`,instructions:`1. Yumurta ve şekeri çırp.
+2. Sütü ve sıvı yağı ekleyip karıştır.
+3. Un, kabartma tozu ve vanilini eleyerek ilave et; pürüzsüz bir hamur elde et.
+4. Isıtılmış yapışmaz tavaya küçük bir kepçe hamur dök.
+5. Üzeri göz göz olunca pankeki çevir ve diğer yüzünü pişir.
+6. Hamur bitene kadar devam et. Meyve, bal veya pekmezle servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-sigara-boregi',name:'Sigara Böreği',category:'Kahvaltılıklar',time:35,servings:6,ingredients:`3 adet hazır yufka
+200 g beyaz peynir
+Yarım demet maydanoz
+2 yemek kaşığı su
+Kızartmak için sıvı yağ`,instructions:`1. Beyaz peyniri çatalla ezip ince kıyılmış maydanozla karıştır.
+2. Yufkaları üst üste koyup önce dörde, sonra her parçayı üçgen olacak şekilde kes.
+3. Geniş kenara peynirli harçtan koy. Kenarları içe katlayıp sıkıca sar.
+4. Ucunu az suyla ıslatarak kapat.
+5. Tavada yağı orta ateşte ısıt. Börekleri partiler halinde, kontrollü biçimde altın rengini alana kadar kızart.
+6. Fazla yağını süzdürüp sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-kavurmali-yumurta',name:'Kavurmalı Yumurta',category:'Kahvaltılıklar',time:15,servings:2,ingredients:`150 g dana kavurma
+3 adet yumurta
+1 yemek kaşığı tereyağı
+İsteğe bağlı pul biber ve karabiber
+Az miktarda tuz`,instructions:`1. Kavurmayı küçük parçalara ayır.
+2. Tavada tereyağını eritip kavurmayı ekle; kısık-orta ateşte ısınana kadar çevir.
+3. Yumurtaları ayrı bir kapta hafifçe çırp veya doğrudan tavaya kır.
+4. Yumurtalar istediğin kıvama gelene kadar pişir.
+5. Gerekirse az tuz ve baharat ekleyip sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-sucuklu-yumurta',name:'Sucuklu Yumurta',category:'Kahvaltılıklar',time:10,servings:2,ingredients:`100 g sucuk
+3 adet yumurta
+1 tatlı kaşığı tereyağı (isteğe bağlı)
+İsteğe bağlı pul biber ve karabiber`,instructions:`1. Sucuğu ince dilimler halinde kes.
+2. Sucukları ısıtılmış tavaya dizip kendi yağını salarak hafifçe kızarana kadar pişir. Gerekirse az tereyağı ekle.
+3. Yumurtaları sucukların üzerine kır.
+4. Sarılarını bütün bırakabilir veya yumurtaları hafifçe karıştırabilirsin.
+5. Yumurta beyazları pişince ocaktan al. Sıcak servis et.`,rating:0,favorite:false,photo:''}
+];
+for (const tarif of yeniKahvaltiliklar) {
+ if (!recipes.some(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'))) {
+  recipes.unshift(tarif); yeniTarifEklendi = true;
+ }
+}
+
+// Kahvaltılıklar için önerilen ek tarifler. Mevcut Menemen tarifi zaten bulunduğundan yeniden eklenmez.
+const yeniKahvaltiEkleri = [
+{id:'kah-kasarli-omlet',name:'Kaşarlı Omlet',category:'Kahvaltılıklar',time:10,servings:2,ingredients:`3 adet yumurta
+Yarım su bardağı rendelenmiş kaşar peyniri
+1 yemek kaşığı süt
+1 tatlı kaşığı tereyağı
+Tuz ve karabiber
+İsteğe bağlı ince kıyılmış maydanoz`,instructions:`1. Yumurtaları süt, tuz ve karabiberle bir kasede çırp.
+2. Tereyağını yapışmaz tavada orta-kısık ateşte erit.
+3. Yumurta karışımını tavaya dök ve tabanı hafifçe toparlanana kadar pişir.
+4. Rendelenmiş kaşarı omletin yarısına yay.
+5. Omleti spatulayla ikiye katla; peynir eriyene kadar kısık ateşte pişir.
+6. İsteğe bağlı maydanoz serperek sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-patatesli-omlet',name:'Patatesli Omlet',category:'Kahvaltılıklar',time:25,servings:2,ingredients:`2 orta boy patates
+4 adet yumurta
+1 küçük kuru soğan (isteğe bağlı)
+2 yemek kaşığı zeytinyağı
+Tuz, karabiber ve pul biber
+İsteğe bağlı maydanoz`,instructions:`1. Patatesleri soyup küçük küpler halinde doğra. Soğan kullanacaksan ince doğra.
+2. Zeytinyağını tavada ısıt. Patatesleri ekleyip orta-kısık ateşte ara sıra karıştırarak yumuşayana kadar pişir.
+3. Soğanı ekleyip birkaç dakika daha kavur.
+4. Yumurtaları tuz ve baharatlarla çırpıp patateslerin üzerine dök.
+5. Tavanın kapağını kapat ve omletin altı pişip üstü toparlanana kadar kısık ateşte beklet. Dilersen dikkatlice ters çevirerek diğer yüzünü de pişir.
+6. Maydanoz serperek sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-peynirli-borek',name:'Peynirli Börek',category:'Kahvaltılıklar',time:50,servings:6,ingredients:`3 adet hazır yufka
+250 g beyaz peynir
+Yarım demet maydanoz
+1 su bardağı süt
+Yarım su bardağı sıvı yağ
+1 adet yumurta
+Üzeri için çörek otu veya susam`,instructions:`1. Beyaz peyniri çatalla ez ve ince kıyılmış maydanozla karıştır.
+2. Süt, sıvı yağ ve yumurtayı bir kasede çırparak sosu hazırla.
+3. Fırın tepsisini hafifçe yağla. İlk yufkayı tepsiye serip üzerine sostan sür.
+4. İkinci yufkayı parçalara ayırarak yerleştir; aralarına sostan gezdir ve peynirli harcı eşitçe dağıt.
+5. Son yufkayı kapatıp kalan sosu üzerine sür. Dilimleyip çörek otu veya susam serp.
+6. Önceden ısıtılmış 180 derece fırında üzeri kızarana kadar yaklaşık 30–35 dakika pişir. Birkaç dakika dinlendirip servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-patates-kizartmasi',name:'Patates Kızartması',category:'Kahvaltılıklar',time:25,servings:4,ingredients:`4 orta boy patates
+Kızartmak için sıvı yağ
+Tuz
+İsteğe bağlı kekik, toz kırmızı biber veya sarımsaklı yoğurt`,instructions:`1. Patatesleri soyup parmak kalınlığında dilimle.
+2. Kararmamaları için kısa süre soğuk suda beklet; ardından süzüp temiz bir bezle tamamen kurula.
+3. Yağı uygun bir tavada dikkatlice ısıt.
+4. Patatesleri tavayı aşırı doldurmadan partiler halinde, altın rengini alıp yumuşayana kadar kızart.
+5. Kevgirle alıp kâğıt havlu üzerinde fazla yağını süzdür.
+6. Sıcakken tuz ve dilediğin baharatlarla tatlandır.`,rating:0,favorite:false,photo:''},
+{id:'kah-bazlama-tost',name:'Bazlama Tost',category:'Kahvaltılıklar',time:15,servings:2,ingredients:`1 adet orta boy bazlama
+4–5 dilim kaşar peyniri
+4 dilim sucuk (isteğe bağlı)
+1 tatlı kaşığı tereyağı
+İsteğe bağlı domates ve yeşil biber`,instructions:`1. Bazlamayı enlemesine ikiye kes.
+2. Alt parçanın üzerine kaşar peynirini yerleştir. Kullanacaksan sucuk, domates veya biber ekle.
+3. Üst parçayı kapatıp bazlamanın dış yüzeylerine çok az tereyağı sür.
+4. Tost makinesini ısıt ve bazlamayı yerleştir.
+5. Dışı kızarıp içindeki peynir eriyene kadar kontrollü biçimde pişir.
+6. Dilimleyerek sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-fransiz-tostu',name:'Fransız Tostu',category:'Kahvaltılıklar',time:15,servings:2,ingredients:`4 dilim kalın tost veya briyoş ekmeği
+2 adet yumurta
+Yarım su bardağı süt
+1 tatlı kaşığı toz şeker
+Yarım çay kaşığı tarçın
+1 tatlı kaşığı tereyağı
+İsteğe bağlı bal, pekmez veya meyve`,instructions:`1. Yumurta, süt, şeker ve tarçını geniş bir tabakta çırp.
+2. Ekmek dilimlerini karışıma iki taraflı batır; fazla karışımın akmasını bekle.
+3. Tereyağını yapışmaz tavada orta ateşte erit.
+4. Ekmekleri tavaya alıp her iki tarafları altın rengini alana kadar pişir.
+5. İçlerinin de ısınması için gerekirse ateşi biraz düşürüp kısa süre daha pişir.
+6. Bal, pekmez veya taze meyveyle sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'kah-peynirli-pogaca',name:'Peynirli Poğaça',category:'Kahvaltılıklar',time:55,servings:10,ingredients:`125 g yumuşamış tereyağı
+Yarım su bardağı yoğurt
+Yarım su bardağı sıvı yağ
+1 adet yumurta (akı hamura, sarısı üzerine)
+1 paket kabartma tozu
+1 tatlı kaşığı tuz
+3–3,5 su bardağı un
+İç harcı için 200 g beyaz peynir ve yarım demet maydanoz
+Üzeri için susam veya çörek otu`,instructions:`1. Tereyağı, yoğurt, sıvı yağ ve yumurta akını geniş bir kapta karıştır.
+2. Kabartma tozu ve tuzu ekle. Unu azar azar ilave ederek yumuşak, ele çok yapışmayan bir hamur yoğur.
+3. Peyniri ezip ince kıyılmış maydanozla karıştır.
+4. Hamurdan ceviz büyüklüğünde parçalar kopar. Elinde açıp ortasına peynirli harç koy ve kapat.
+5. Poğaçaları yağlı kâğıt serili tepsiye aralıklı diz. Üzerlerine yumurta sarısı sürüp susam veya çörek otu serp.
+6. Önceden ısıtılmış 180 derece fırında yaklaşık 20–25 dakika, üzerleri kızarana kadar pişir.`,rating:0,favorite:false,photo:''},
+{id:'kah-haslanmis-yumurta',name:'Haşlanmış Yumurta',category:'Kahvaltılıklar',time:10,servings:2,ingredients:`2 adet yumurta
+Yumurtaları örtecek kadar su
+İsteğe bağlı bir tutam tuz ve karabiber`,instructions:`1. Yumurtaları küçük bir tencereye dikkatlice yerleştir.
+2. Üzerlerini 2–3 cm geçecek kadar soğuk su ekle.
+3. Suyu kaynama noktasına getir. Kaynadıktan sonra rafadan için yaklaşık 4–5, kayısı kıvamı için 6–7, katı kıvam için 9–11 dakika pişir.
+4. Pişen yumurtaları dikkatlice soğuk suya alıp birkaç dakika beklet.
+5. Kabuklarını soy veya yumurtalıkta servis et. İsteğe göre tuz ve karabiber ekle.`,rating:0,favorite:false,photo:''},
+{id:'kah-kahvaltilik-acuka',name:'Kahvaltılık Acuka',category:'Kahvaltılıklar',time:15,servings:6,ingredients:`3 yemek kaşığı biber salçası
+1 yemek kaşığı domates salçası
+Yarım su bardağı ince çekilmiş ceviz
+2 diş sarımsak
+3 yemek kaşığı zeytinyağı
+2 yemek kaşığı galeta unu veya ince ekmek kırıntısı
+1 tatlı kaşığı nar ekşisi
+1 çay kaşığı kimyon
+1 çay kaşığı pul biber
+Yarım çay kaşığı kuru kekik
+İsteğe bağlı az tuz`,instructions:`1. Biber ve domates salçasını bir kasede karıştır.
+2. Ezilmiş sarımsağı, çekilmiş cevizi ve galeta ununu ekle.
+3. Zeytinyağı ve nar ekşisini ilave ederek karıştır.
+4. Kimyon, pul biber ve kekiği ekle. Tuzunu salçanın tuzluluğuna göre ayarla.
+5. Sürülebilir kıvam alana kadar karıştır; çok koyu olursa az zeytinyağı ekle.
+6. Buzdolabında 15–20 dakika dinlendirip kahvaltıda ekmekle servis et.`,rating:0,favorite:false,photo:''}
+];
+let yeniKahvaltiEkleriEklendi = false;
+for (const tarif of yeniKahvaltiEkleri) {
+ const bulunan = recipes.find(r => (r.name||'').trim().toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'));
+ if (!bulunan) {
+  recipes.unshift(tarif);
+  yeniKahvaltiEkleriEklendi = true;
+ }
+}
+if (yeniKahvaltiEkleriEklendi) persist();
+
+// Ezme tarifi önceki sürümde Mezeler kategorisinde bulunur; eksikse ekle.
+if (!recipes.some(r => (r.name||'').toLocaleLowerCase('tr') === 'ezme')) {
+ recipes.unshift({id:'mez-ezme',name:'Ezme',category:'Mezeler',time:20,servings:4,ingredients:`3 adet olgun domates\n2 adet sivri biber\n1 küçük kuru soğan\n1 diş sarımsak\nYarım demet maydanoz\n1 yemek kaşığı biber salçası\n2 yemek kaşığı zeytinyağı\n1 yemek kaşığı nar ekşisi\nYarım limonun suyu\nPul biber, sumak ve tuz`,instructions:`1. Domates, biber, soğan, sarımsak ve maydanozu çok ince doğra.\n2. Sebzelerin fazla suyunu süz.\n3. Salça, zeytinyağı, nar ekşisi ve limon suyunu ekle.\n4. Baharatlarla tatlandırıp karıştır.\n5. Soğuk servis et.`,rating:0,favorite:false,photo:''}); yeniTarifEklendi=true;
+}
+if (yeniTarifEklendi) persist();
+
+
+// Kullanıcının eklediği yeni tatlı tarifleri
+const yeniTatlilar = [
+{id:'tatli-islak-kek',name:'Islak Kek',category:'Tatlılar',time:45,servings:8,ingredients:`Keki için:
+3 adet yumurta
+1 su bardağı toz şeker
+1 su bardağı süt
+Yarım su bardağı sıvı yağ
+2 yemek kaşığı kakao
+1,5 su bardağı un
+1 paket kabartma tozu
+1 paket vanilin
+Sosu için:
+1,5 su bardağı süt
+Yarım su bardağı sıvı yağ
+Yarım su bardağı toz şeker
+2 yemek kaşığı kakao`,instructions:`1. Yumurtaları ve şekeri derin bir kapta açık renk alıp köpürene kadar çırp.
+2. Sütü ve sıvı yağı ekleyip karıştır. Kakao, un, kabartma tozu ve vanilini eleyerek ilave et; pürüzsüz olana kadar karıştır.
+3. Karışımı yağlanmış orta boy fırın tepsisine dök. Önceden ısıtılmış 180 derece fırında yaklaşık 25–30 dakika pişir. Kürdan temiz çıkınca fırından al.
+4. Sos için süt, sıvı yağ, şeker ve kakaoyu küçük bir tencerede şeker eriyene kadar ısıt; kaynatmana gerek yok.
+5. İlk sıcaklığı çıkan kekin üzerine kürdanla delikler aç. Ilık sosu kekin her yerine eşit şekilde dök.
+6. Kek sosunu çektikten sonra oda sıcaklığına gelmesini bekle. Dilersen buzdolabında dinlendirip dilimleyerek servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-firin-sutlac',name:'Fırın Sütlaç',category:'Tatlılar',time:50,servings:6,ingredients:`1 litre süt
+1 su bardağı toz şeker
+Yarım su bardağı pirinç
+2 su bardağı su
+2 yemek kaşığı nişasta
+1 paket vanilin
+Nişastayı açmak için yarım su bardağı süt`,instructions:`1. Pirinci yıkayıp 2 su bardağı suyla yumuşayana kadar haşla.
+2. Sütü ve şekeri ekleyip karıştırarak kaynat.
+3. Nişastayı yarım su bardağı soğuk sütle aç. Tencereden birkaç kaşık sıcak süt alıp ılıştır ve karışıma ekle.
+4. Sürekli karıştırarak birkaç dakika koyulaştır. Vanilini ekleyip ocaktan al.
+5. Sütlacı fırına dayanıklı kaselere paylaştır ve kaseleri fırın tepsisine diz. Tepsiye kaselerin yarısına gelecek kadar sıcak su koy.
+6. Önceden ısıtılmış 200 derece fırında üstleri kızarana kadar pişir. Soğutup servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-kunefe',name:'Künefe',category:'Tatlılar',time:35,servings:4,ingredients:`300 g tel kadayıf
+200 g tuzsuz künefe peyniri veya dil peyniri
+100 g tereyağı
+Şerbeti için:
+1,5 su bardağı toz şeker
+1,5 su bardağı su
+1 tatlı kaşığı limon suyu
+Üzeri için toz Antep fıstığı`,instructions:`1. Şeker ve suyu kaynat. Limon suyunu ekleyip 5 dakika daha kaynat ve soğumaya bırak.
+2. Tereyağını eritip tel kadayıfla iyice harmanla. Kadayıfı iki parçaya ayır.
+3. Künefe tavasının tabanına kadayıfın yarısını bastırarak yay.
+4. Peyniri kenarlara taşırmadan yerleştir. Kalan kadayıfı üzerine kapatıp iyice bastır.
+5. Kısık ateşte altı kızarana kadar pişir. Düz bir tabak yardımıyla ters çevirip diğer yüzünü de kızart.
+6. Ocaktan alınca soğuk şerbeti sıcak künefenin üzerine gezdir. Fıstıkla süsleyip sıcak servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-trilece',name:'Trileçe',category:'Tatlılar',time:75,servings:8,ingredients:`Keki için:
+5 adet yumurta
+1 su bardağı toz şeker
+1,5 su bardağı un
+1 paket kabartma tozu
+1 paket vanilin
+Sütlü karışım için:
+3 su bardağı süt
+1 paket krema (200 ml)
+Yarım su bardağı toz şeker
+Karamel için:
+1 su bardağı toz şeker
+1 yemek kaşığı tereyağı
+Yarım paket krema (100 ml)`,instructions:`1. Yumurta ve şekeri açık renkli, kabarık olana kadar çırp.
+2. Un, kabartma tozu ve vanilini eleyerek ekle; spatulayla söndürmeden karıştır.
+3. Yağlanmış dikdörtgen kalıpta 170 derece fırında yaklaşık 25–30 dakika pişir. Ilımaya bırak.
+4. Süt, krema ve şekeri karıştır. Ilık kekin üzerine kürdanla delikler açıp sütlü karışımı yavaşça dök.
+5. Karamel için şekeri tavada eritip kehribar rengi alınca tereyağını ekle. Kremayı dikkatlice ilave edip pürüzsüz olana kadar karıştır.
+6. Karamel ılınınca tatlının üzerine yay. Buzdolabında en az 3 saat dinlendirip dilimle.`,rating:0,favorite:false,photo:''},
+{id:'tatli-kazandibi',name:'Kazandibi',category:'Tatlılar',time:45,servings:6,ingredients:`1 litre süt
+1 su bardağı toz şeker
+3 yemek kaşığı pirinç unu
+2 yemek kaşığı nişasta
+1 yemek kaşığı un
+1 paket vanilin
+Tavayı yağlamak için 1 yemek kaşığı tereyağı
+Tabanı için 2 yemek kaşığı pudra şekeri`,instructions:`1. Pirinç unu, nişasta ve unu bir miktar soğuk sütle pürüzsüz olana kadar aç.
+2. Kalan sütü ve şekeri tencereye al. Unlu karışımı ekleyip sürekli karıştırarak koyulaşana kadar pişir.
+3. Vanilini ekleyip ocaktan al. Yapışmaz geniş bir tavayı tereyağıyla yağla ve pudra şekerini tabana eşitçe serp.
+4. Muhallebiyi tavaya dök. Kısık ateşte tabanı kontrollü biçimde renk alana kadar pişir.
+5. Tavayı ocaktan alıp soğumaya bırak. Buzdolabında birkaç saat dinlendir.
+6. Spatula yardımıyla şeritler halinde çıkarıp yanık yüzeyi üstte kalacak şekilde rulo yaparak servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-profiterol',name:'Profiterol',category:'Tatlılar',time:70,servings:6,ingredients:`Hamuru için:
+1 su bardağı su
+100 g tereyağı
+1 su bardağı un
+3 adet yumurta
+Bir tutam tuz
+Kreması için:
+2 su bardağı süt
+Yarım su bardağı toz şeker
+2 yemek kaşığı un
+1 yemek kaşığı nişasta
+1 yumurta sarısı
+1 paket vanilin
+Çikolata sosu için:
+100 g bitter çikolata
+1 paket krema (200 ml)`,instructions:`1. Su, tereyağı ve tuzu tencerede kaynat. Unu bir anda ekleyip hızlıca karıştırarak hamur toparlanana kadar pişir.
+2. Hamuru ılıt. Yumurtaları teker teker ekleyip her seferinde tamamen yedir.
+3. Hamuru sıkma torbasıyla yağlı kağıt serili tepsiye küçük parçalar halinde sık. 190 derece fırında kabarıp kızarana kadar yaklaşık 25–30 dakika pişir. Fırın kapağını pişerken açma.
+4. Krema için süt, şeker, un, nişasta ve yumurta sarısını karıştırarak koyulaşana kadar pişir. Vanilini ekleyip soğut.
+5. Pişen hamurlar soğuyunca altlarından veya yanlarından kremayla doldur.
+6. Kremayı ısıtıp ocaktan al, doğranmış çikolatayı ekleyerek erit. Ilık sosu profiterollerin üzerine dök.`,rating:0,favorite:false,photo:''},
+{id:'tatli-sufle',name:'Sufle',category:'Tatlılar',time:20,servings:4,ingredients:`100 g bitter çikolata
+2 yemek kaşığı tereyağı
+2 adet yumurta
+2 yemek kaşığı toz şeker
+2 yemek kaşığı un
+1 yemek kaşığı kakao
+Kapları yağlamak için tereyağı ve kakao`,instructions:`1. Fırını 200 dereceye ısıt. Sufle kaplarını tereyağıyla yağlayıp kakao serp.
+2. Çikolata ve tereyağını benmari usulü eritip ılımaya bırak.
+3. Yumurta ve şekeri çırp. Ilık çikolatalı karışımı ekle.
+4. Un ve kakaoyu eleyerek karışıma kat, fazla çırpmadan karıştır.
+5. Harcı kaplara paylaştır. Önceden ısıtılmış fırında yaklaşık 8–10 dakika pişir; süre kapların boyutuna göre değişebilir.
+6. Fırından çıkarıp kısa süre dinlendir. İsteğe göre pudra şekeriyle servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-cookie',name:'Cookie',category:'Tatlılar',time:30,servings:12,ingredients:`125 g oda sıcaklığında tereyağı
+Yarım su bardağı esmer şeker
+Çeyrek su bardağı toz şeker
+1 adet yumurta
+1,5 su bardağı un
+Yarım çay kaşığı karbonat
+1 paket vanilin
+Yarım su bardağı damla çikolata
+Bir tutam tuz`,instructions:`1. Tereyağı ve şekerleri krema kıvamına gelene kadar karıştır.
+2. Yumurtayı ekleyip karıştır. Un, karbonat, vanilin ve tuzu ilave et.
+3. Damla çikolataları ekleyip hamuru toparla. Hamuru buzdolabında 20 dakika dinlendir.
+4. Ceviz büyüklüğünde parçaları yağlı kağıt serili tepsiye aralıklı yerleştir.
+5. Önceden ısıtılmış 180 derece fırında kenarları hafif kızarana kadar 10–12 dakika pişir.
+6. Tepside birkaç dakika bekletip soğumaya bırak.`,rating:0,favorite:false,photo:''},
+{id:'tatli-ayva',name:'Ayva Tatlısı',category:'Tatlılar',time:80,servings:4,ingredients:`2 adet büyük ayva
+1,5 su bardağı toz şeker
+1 su bardağı su
+4 adet karanfil
+1 adet çubuk tarçın
+Yarım limonun suyu
+Servis için kaymak veya ceviz`,instructions:`1. Ayvaları soyup ortadan ikiye böl. Çekirdek yataklarını çıkar; çekirdekleri renk vermesi için sakla.
+2. Ayvaları limonlu suya alarak kararmalarını önle.
+3. Tencereye ayvaları çukur kısımları yukarı bakacak şekilde diz. Şekeri üzerlerine paylaştır.
+4. Su, karanfil, tarçın ve ayva çekirdeklerini ekle.
+5. Kapağı kapalı olarak kısık ateşte ayvalar yumuşayıp renk alana kadar yaklaşık 50–60 dakika pişir. Ara sıra şerbetinden üzerlerine gezdir.
+6. Soğuduktan sonra kaymak veya cevizle servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-irmik-helvasi',name:'İrmik Helvası',category:'Tatlılar',time:30,servings:6,ingredients:`1,5 su bardağı irmik
+100 g tereyağı
+2 yemek kaşığı sıvı yağ
+1 yemek kaşığı dolmalık fıstık (isteğe bağlı)
+Şerbeti için:
+1,5 su bardağı süt
+1 su bardağı su
+1 su bardağı toz şeker`,instructions:`1. Süt, su ve şekeri bir kapta şeker eriyene kadar karıştır; kaynatmak gerekmez.
+2. Tereyağı ve sıvı yağı geniş tencerede erit. Kullanacaksan fıstıkları ekleyip hafifçe kavur.
+3. İrmiği ekle. Kısık-orta ateşte sürekli karıştırarak rengi altın sarısına dönene kadar kavur.
+4. Sıcaklığına dikkat ederek sütlü karışımı azar azar ekle ve karıştır.
+5. Kapağı kapalı şekilde kısık ateşte sıvıyı çekene kadar pişir.
+6. Ocaktan alıp 10 dakika dinlendir. Karıştırıp servis et.`,rating:0,favorite:false,photo:''},
+{id:'tatli-kabak',name:'Kabak Tatlısı',category:'Tatlılar',time:60,servings:6,ingredients:`1 kg soyulmuş bal kabağı
+2 su bardağı toz şeker
+2–3 adet karanfil (isteğe bağlı)
+Servis için tahin ve ceviz`,instructions:`1. Bal kabağını eşit büyüklükte dilimle ve geniş tencereye yerleştir.
+2. Şekeri üzerine eşitçe serp. Kapağı kapalı olarak birkaç saat, mümkünse bir gece beklet; kabak suyunu salacaktır.
+3. Karanfili ekle. Kısık ateşte kabaklar yumuşayana kadar yaklaşık 30–40 dakika pişir. Gerekirse az miktarda su ekle.
+4. Kabakları dağılmamaları için dikkatlice servis tabağına al.
+5. Tenceredeki şerbeti birkaç dakika koyulaştırıp kabakların üzerine gezdir.
+6. Soğuyunca tahin ve cevizle servis et.`,rating:0,favorite:false,photo:''}
+];
+let tatliEklendi = false;
+for (const tarif of yeniTatlilar) {
+ if (!recipes.some(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'))) {
+  recipes.unshift(tarif); tatliEklendi = true;
+ }
+}
+if (tatliEklendi) persist();
+
+// Kullanıcının eklediği yeni salata tarifleri
+const yeniSalatalar = [
+{id:'sal-roka',name:'Roka Salatası',category:'Salatalar',time:10,servings:4,ingredients:`1 büyük demet taze roka
+10–12 adet cherry domates veya 2 adet domates
+1 küçük kırmızı soğan
+Yarım limonun suyu
+3 yemek kaşığı zeytinyağı
+2 yemek kaşığı nar ekşisi (isteğe bağlı)
+2 yemek kaşığı iri kırılmış ceviz (isteğe bağlı)
+Tuz`,instructions:`1. Rokayı bol suyla yıka ve salata kurutucusunda veya temiz bir bez üzerinde iyice kurut.
+2. Cherry domatesleri ikiye böl; normal domates kullanıyorsan dilimle.
+3. Kırmızı soğanı ince piyazlık doğra.
+4. Roka, domates ve soğanı geniş bir salata kasesine al.
+5. Limon suyu, zeytinyağı, isteğe bağlı nar ekşisi ve tuzu küçük bir kapta karıştır.
+6. Sosu servis etmeden hemen önce salataya ekleyip nazikçe harmanla. İstersen ceviz serperek servis et.`,rating:0,favorite:false,photo:''},
+{id:'sal-akdeniz',name:'Akdeniz Salatası',category:'Salatalar',time:15,servings:4,ingredients:`1 küçük göbek marul veya kıvırcık
+Yarım demet roka
+1 adet salatalık
+2 adet domates
+Yarım kırmızı soğan
+Yarım su bardağı siyah veya yeşil zeytin
+100 g beyaz peynir
+3 yemek kaşığı zeytinyağı
+Yarım limonun suyu
+1 tatlı kaşığı kekik
+Tuz ve karabiber`,instructions:`1. Marul ve rokayı yıkayıp iyice kurut, iri parçalar halinde doğra.
+2. Salatalık ve domatesleri dilimle; kırmızı soğanı ince piyazlık doğra.
+3. Sebzeleri salata kasesine al. Zeytinleri ekle.
+4. Zeytinyağı, limon suyu, kekik, az tuz ve karabiberi karıştır.
+5. Sosu salatanın üzerine gezdirip nazikçe harmanla.
+6. Beyaz peyniri küp veya ufalanmış halde üzerine ekleyerek servis et.`,rating:0,favorite:false,photo:''},
+{id:'sal-tabule',name:'Tabule',category:'Salatalar',time:25,servings:4,ingredients:`Yarım su bardağı ince köftelik bulgur
+Yarım su bardağı sıcak su
+2 büyük demet maydanoz
+Yarım demet taze nane
+2 adet domates
+2 dal taze soğan
+Yarım limonun suyu
+3 yemek kaşığı zeytinyağı
+Tuz
+İsteğe bağlı 1 yemek kaşığı nar ekşisi`,instructions:`1. Bulguru bir kaseye al, üzerine sıcak suyu dök ve kapağını kapatarak 10–15 dakika şişmeye bırak. Ardından soğumaya bırak.
+2. Maydanoz ve naneyi yıkayıp çok ince kıy.
+3. Domatesleri küçük küpler halinde, taze soğanları ince doğra.
+4. Soğuyan bulguru çatalla havalandır. Maydanoz, nane, domates ve taze soğanı ekle.
+5. Limon suyu, zeytinyağı, tuz ve isteğe bağlı nar ekşisini ilave edip karıştır.
+6. Kısa süre dinlendir ve taze servis et.`,rating:0,favorite:false,photo:''},
+{id:'sal-babagannus',name:'Babagannuş',category:'Salatalar',time:40,servings:4,ingredients:`3 adet orta boy patlıcan
+1 adet kapya biber
+1 adet domates
+1 diş sarımsak
+2 yemek kaşığı tahin
+Yarım limonun suyu
+2 yemek kaşığı zeytinyağı
+2 yemek kaşığı ince kıyılmış maydanoz
+Tuz ve kimyon
+İsteğe bağlı 1 yemek kaşığı nar ekşisi`,instructions:`1. Patlıcanları ve kapya biberi fırında veya ocakta kabukları közlenip içleri yumuşayana kadar pişir.
+2. Ilınınca kabuklarını soy. Patlıcanları bıçakla ince ince kıy; biberi küçük doğra.
+3. Domatesin kabuğunu soyup küçük küpler halinde doğra.
+4. Sarımsağı ez. Tahin, limon suyu, zeytinyağı, tuz ve kimyonla karıştır.
+5. Patlıcan, biber ve domatesi sosla birleştir. İstersen nar ekşisi ekle.
+6. Servis tabağına al, maydanoz serp ve üzerine az zeytinyağı gezdir. Ilık veya soğuk servis et.`,rating:0,favorite:false,photo:''},
+{id:'sal-patates',name:'Patates Salatası',category:'Salatalar',time:35,servings:6,ingredients:`5 adet orta boy patates
+4 dal taze soğan
+Yarım demet maydanoz
+Yarım demet dereotu
+1 adet limonun suyu
+4 yemek kaşığı zeytinyağı
+1 tatlı kaşığı pul biber
+1 çay kaşığı sumak
+Tuz ve karabiber
+İsteğe bağlı 4–5 adet kornişon turşu`,instructions:`1. Patatesleri kabuklarıyla birlikte yumuşayana kadar haşla. Ilınınca kabuklarını soy ve iri küpler halinde doğra.
+2. Taze soğanı, maydanozu ve dereotunu ince ince kıy. İsteğe bağlı turşuları doğra.
+3. Limon suyu, zeytinyağı, pul biber, sumak, tuz ve karabiberi küçük bir kapta karıştır.
+4. Patatesleri geniş bir kaseye al. Yeşillikleri ve isteğe bağlı turşuyu ekle.
+5. Sosu üzerine döküp patatesleri ezmeden nazikçe harmanla.
+6. 10 dakika dinlendirip servis et.`,rating:0,favorite:false,photo:''},
+{id:'sal-kereviz',name:'Kereviz Salatası',category:'Salatalar',time:20,servings:4,ingredients:`2 orta boy kereviz
+1 su bardağı koyu kıvamlı yoğurt
+2 yemek kaşığı mayonez (isteğe bağlı)
+1 diş sarımsak
+Yarım limonun suyu
+2 yemek kaşığı dövülmüş ceviz
+Tuz
+Üzeri için dereotu veya ceviz`,instructions:`1. Yoğurdu ezilmiş sarımsak, tuz ve isteğe bağlı mayonezle bir kasede pürüzsüz olana kadar karıştır.
+2. Kerevizleri soyup kararmamaları için limonlu su dolu bir kaba al.
+3. Kerevizleri iri rendele ve fazla suyunu hafifçe sık.
+4. Rendelenmiş kerevizi bekletmeden yoğurtlu karışıma ekleyip karıştır.
+5. Cevizleri ilave et ve servis tabağına al.
+6. Üzerini dereotu veya cevizle süsle. Buzdolabında kısa süre dinlendirip soğuk servis et.`,rating:0,favorite:false,photo:''}
+];
+let salataDegisti = false;
+for (const tarif of yeniSalatalar) {
+ const bulunan = recipes.find(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'));
+ if (bulunan) {
+  if (bulunan.category !== 'Salatalar') { bulunan.category = 'Salatalar'; salataDegisti = true; }
+ } else {
+  recipes.unshift(tarif);
+  salataDegisti = true;
+ }
+}
+if (salataDegisti) persist();
+
+
+// Kullanıcının eklediği içecek tarifleri
+const yeniIcecekler = [
+{id:'icecek-cilekli-smoothie',name:'Çilekli Smoothie',category:'İçecekler',time:10,servings:2,ingredients:`1 su bardağı taze veya dondurulmuş çilek
+1 adet küçük olgun muz
+1 su bardağı süt
+3 yemek kaşığı yoğurt
+1 tatlı kaşığı bal (isteğe bağlı)
+3–4 adet buz küpü`,instructions:`1. Çilekleri yıka ve saplarını çıkar. Dondurulmuş çilek kullanıyorsan doğrudan blendera alabilirsin.
+2. Muzu dilimleyip çileklerle birlikte blendera koy.
+3. Sütü, yoğurdu ve kullanacaksan balı ekle.
+4. Pürüzsüz ve köpüklü bir kıvam alana kadar blenderdan geçir.
+5. Daha soğuk bir içecek için buz küplerini ekleyip kısa süre daha karıştır.
+6. Bardaklara paylaştırıp bekletmeden servis et.`,rating:0,favorite:false,photo:''},
+{id:'icecek-seftalili-ice-tea',name:'Şeftalili Ice Tea',category:'İçecekler',time:25,servings:4,ingredients:`2 adet olgun şeftali
+4 su bardağı su
+2 poşet siyah çay veya 2 tatlı kaşığı dökme çay
+2–3 yemek kaşığı toz şeker veya bal (damak tadına göre)
+Yarım limonun suyu
+Servis için buz ve birkaç dilim limon`,instructions:`1. Şeftalileri yıka, çekirdeklerini çıkar ve dilimle.
+2. Bir tencerede şeftalileri 2 su bardağı suyla 8–10 dakika, yumuşayana kadar hafifçe kaynat.
+3. Ayrı bir kapta çayı 2 su bardağı sıcak suyla 5 dakika demle; poşetleri veya çay yapraklarını çıkar.
+4. Şeftalileri çatalla ez veya karışımı süzerek şeftali özünü al. İstersen pürüzsüz olması için blenderdan geçir.
+5. Şeftali özünü demlenmiş çayla birleştir. Şeker veya balı ve limon suyunu ekleyip karıştır.
+6. Soğuması için buzdolabında beklet. Buz ve limon dilimleriyle soğuk servis et.`,rating:0,favorite:false,photo:''},
+{id:'icecek-altin-sut',name:'Altın Süt',category:'İçecekler',time:10,servings:2,ingredients:`2 su bardağı süt
+1 çay kaşığı zerdeçal
+Yarım çay kaşığı tarçın
+Bir tutam karabiber
+1 çay kaşığı bal (isteğe bağlı)
+Yarım çay kaşığı rendelenmiş taze zencefil (isteğe bağlı)`,instructions:`1. Sütü küçük bir tencereye al ve orta-kısık ateşte ısıtmaya başla; kaynatmamaya dikkat et.
+2. Zerdeçal, tarçın, karabiber ve kullanacaksan zencefili ekle.
+3. Baharatlar eşit dağılana kadar tel çırpıcıyla karıştır.
+4. Kısık ateşte 4–5 dakika, ara sıra karıştırarak ısıt.
+5. Ocaktan alıp biraz ılınmasını bekle. Ilıyınca istersen bal ekle.
+6. Sıcak olarak fincanlara paylaştırıp servis et.`,rating:0,favorite:false,photo:''}
+];
+let icecekDegisti = false;
+for (const tarif of yeniIcecekler) {
+ const bulunan = recipes.find(r => (r.name||'').toLocaleLowerCase('tr') === tarif.name.toLocaleLowerCase('tr'));
+ if (bulunan) {
+  if (bulunan.category !== 'İçecekler') { bulunan.category = 'İçecekler'; icecekDegisti = true; }
+ } else {
+  recipes.unshift(tarif);
+  icecekDegisti = true;
+ }
+}
+if (icecekDegisti) persist();
+
+function readData(){try{let x=JSON.parse(localStorage.getItem('tarifDefteri'));return Array.isArray(x)?x:EXAMPLES.map(r=>({...r}));}catch{return EXAMPLES.map(r=>({...r}));}}
+function persist(){try{localStorage.setItem('tarifDefteri',JSON.stringify(recipes));}catch{notify('Kayıt alanı dolu olabilir. Daha küçük bir fotoğraf deneyin.');}}
+const photoCategoryTags={'Kahvaltılıklar':'breakfast','Ana yemekler':'food','Çorbalar':'soup','Salatalar':'salad','Mezeler':'appetizer','Tatlılar':'dessert','Hamur işleri':'pastry','İçecekler':'drink','Soslar':'sauce'};
+function autoFoodPhoto(name,category=''){const term=String(name||'food').trim()||'food';return 'https://loremflickr.com/640/420/'+encodeURIComponent(term)+'?lock='+encodeURIComponent(term+'-'+category);}
+function fallbackFoodPhoto(category=''){const term=photoCategoryTags[category]||'food';return 'https://loremflickr.com/640/420/'+term+'?lock='+encodeURIComponent('lezzet-dunyam-'+term);}
+function foodEmoji(category=''){
+ if(category==='Soslar') return '<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 48 48" role="img" aria-label="Sos şişesi"><defs><linearGradient id="sauceGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d6"/><stop offset="1" stop-color="#e7a65c"/></linearGradient><linearGradient id="sauceFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e94b2f"/><stop offset="1" stop-color="#a91f19"/></linearGradient></defs><rect x="20" y="3" width="8" height="5" rx="1.2" fill="#b92e22" stroke="#7e201b" stroke-width=".8"/><path d="M19 8h10v4l3 3.5c1.7 1.8 2.5 3.5 2.5 6v18c0 3-1.8 4.5-4.5 4.5H18c-2.7 0-4.5-1.5-4.5-4.5v-18c0-2.5.8-4.2 2.5-6L19 12z" fill="url(#sauceGlass)" stroke="#9b6738" stroke-width="1.3"/><path d="M17 19h14v21H17z" fill="url(#sauceFill)" opacity=".96"/><path d="M19 12h10v3H19z" fill="#f4c98f" stroke="#9b6738" stroke-width=".7"/><rect x="16.5" y="25" width="15" height="10" rx="2" fill="#fff7e9" stroke="#d9b98e" stroke-width=".7"/><text x="24" y="31.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.5" font-weight="800" letter-spacing=".2" fill="#a52b20">SOS</text><path d="M17 18c-1.2 1.3-1.5 2.2-1.5 4v15" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".85"/></svg>';
+ return ({'Kahvaltılıklar':'🍳','Ana yemekler':'🍲','Çorbalar':'🥣','Salatalar':'🥗','Mezeler':'🫒','Tatlılar':'🍰','Hamur işleri':'🥐','İçecekler':'🥤'}[category]||'🍽️');
+}
+// Fotoğrafı olmayan veya önceki otomatik bağlantıyı kullanan tariflere yemek adına göre görsel ekle.
+// Kullanıcının kendi yüklediği fotoğraflar korunur.
+let photosAdded=false;recipes.forEach(r=>{if(!r.photo||String(r.photo).includes('loremflickr.com')){const next=autoFoodPhoto(r.name,r.category);if(r.photo!==next){r.photo=next;photosAdded=true;}}});if(photosAdded)persist();
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notify(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function star(n){return n?'★'.repeat(n)+'☆'.repeat(5-n):'Puanlanmadı'}
+function render(){let q=document.getElementById('search').value.toLocaleLowerCase('tr');let list=recipes.filter(r=>(view!=='favorites'||r.favorite)&&(category==='Tümü'||r.category===category)&&(!q||(r.name+' '+r.ingredients+' '+r.category).toLocaleLowerCase('tr').includes(q)));document.getElementById('favCount').textContent=recipes.filter(r=>r.favorite).length;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===category));document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===category));document.getElementById('viewTitle').textContent=view==='favorites'?'Favorilerim':category==='Tümü'?'Tariflerin':category;document.getElementById('viewDesc').textContent=view==='favorites'?'En sevdiğin tarifler burada.':'Bugün mutfağında ne var?';let grid=document.getElementById('recipeGrid');if(!list.length){grid.className='';grid.innerHTML=`<div class="empty"><div class="emoji">🍽️</div><strong>${q?'Aramana uygun tarif bulunamadı.':'Burada henüz tarif yok.'}</strong>${q?'Başka bir kelime deneyebilirsin.':'İlk tarifini ekleyerek defterini oluşturmaya başla.'}</div>`;return;}grid.className='grid';grid.innerHTML=list.map(r=>`<article class="card" data-open="${safe(r.id)}"><div class="photo">${r.category==='Soslar'?foodEmoji('Soslar'):r.photo?`<img src="${r.photo}" data-fallback="${fallbackFoodPhoto(r.category)}" alt="${safe(r.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.fallbackUsed){this.dataset.fallbackUsed='1';this.src=this.dataset.fallback;}else{this.style.display='none';this.parentElement.textContent='${foodEmoji(r.category)}';}">`:`${foodEmoji(r.category)}`}</div><div class="body"><div class="top"><h3 class="name">${safe(r.name)}</h3><button class="fav" data-fav="${safe(r.id)}" title="Favori">${r.favorite?'♥':'♡'}</button></div><div class="meta">${safe(r.category)}${r.time?' · ⏱ '+r.time+' dk':''}${r.servings?' · '+r.servings+' kişilik':''}</div><div class="stars">${star(Number(r.rating)||0)}</div></div></article>`).join('');}
+function openForm(id=null){editing=id;photo='';document.getElementById('recipeForm').reset();document.getElementById('formTitle').textContent=id?'Tarifi düzenle':'Yeni tarif ekle';document.getElementById('deleteBtn').style.display=id?'inline-block':'none';if(id){let r=recipes.find(x=>x.id===id);if(!r)return;let categorySelect=document.getElementById('rCategory');if(r.category&&!CATS.includes(r.category)){let legacy=document.createElement('option');legacy.value=r.category;legacy.textContent=r.category+' (mevcut tarif)';legacy.hidden=true;categorySelect.appendChild(legacy);}document.getElementById('rName').value=r.name;categorySelect.value=r.category;document.getElementById('rTime').value=r.time||'';document.getElementById('rServings').value=r.servings||'';document.getElementById('rIngredients').value=r.ingredients;document.getElementById('rInstructions').value=r.instructions;document.getElementById('rRating').value=r.rating||0;photo=r.photo||'';}document.getElementById('formModal').classList.add('show');}
+function showDetail(id){let r=recipes.find(x=>x.id===id);if(!r)return;detail=id;document.getElementById('detailTitle').textContent=r.name;document.getElementById('detailContent').innerHTML=`${r.photo?`<img class="detailphoto" src="${r.photo}" data-fallback="${fallbackFoodPhoto(r.category)}" alt="${safe(r.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.fallbackUsed){this.dataset.fallbackUsed='1';this.src=this.dataset.fallback;}else{this.style.display='none';}">`:''}<div class="detailmeta"><span>${safe(r.category)}</span><span>⏱ ${r.time||'—'} dk</span><span>👥 ${r.servings||'—'} kişilik</span><span class="stars">${star(Number(r.rating)||0)}</span></div><div class="section"><h4>Malzemeler</h4><p>${safe(r.ingredients)}</p></div><div class="section"><h4>Yapılışı</h4><p>${safe(r.instructions)}</p></div>`;document.getElementById('detailModal').classList.add('show');}
+let cookRecipeId=null,cookSteps=[],cookStepIndex=0,timerInterval=null,timerEndAt=0,timerRemainingMs=0,timerRunning=false;
+function getInstructionSteps(instructions){let raw=String(instructions||'').trim();if(!raw)return ['Bu tarif için henüz yapılış adımı eklenmemiş.'];let lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(lines.length===1){let numbered=lines[0].split(/\s+(?=\d+[.)]\s+)/);if(numbered.length>1)lines=numbered;else{let sentences=lines[0].split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])/);if(sentences.length>1)lines=sentences;}}return lines.map(x=>x.replace(/^\s*(?:\d+\s*[.)-]\s*)/,'').trim()).filter(Boolean);}
+function renderCookStep(){let total=cookSteps.length,finished=cookStepIndex>=total;document.getElementById('cookStepLabel').textContent=finished?'TAMAMLANDI':`ADIM ${cookStepIndex+1} / ${total}`;document.getElementById('cookProgressBar').style.width=(finished?100:((cookStepIndex+1)/Math.max(total,1))*100)+'%';let card=document.getElementById('cookStepCard');card.classList.toggle('done',finished);document.getElementById('cookStepText').textContent=finished?'🎉 Tarif tamamlandı! Afiyet olsun!':cookSteps[cookStepIndex];document.getElementById('cookPrevBtn').disabled=cookStepIndex===0;document.getElementById('cookNextBtn').disabled=finished;document.getElementById('cookNextBtn').textContent=cookStepIndex===total-1?'Tarifi tamamla ✓':'Sonraki adım →';}
+function showCookingMode(id){let r=recipes.find(x=>x.id===id);if(!r)return;cookRecipeId=id;cookSteps=getInstructionSteps(r.instructions);cookStepIndex=0;document.getElementById('cookTitle').textContent='👨‍🍳 '+r.name;document.getElementById('cookRecipeInfo').textContent=`${r.category} · ${r.servings||'—'} kişilik · ${cookSteps.length} adım`;renderCookStep();document.getElementById('cookModal').classList.add('show');if(!timerRunning&&timerRemainingMs===0)updateTimerFromInputs();else renderTimer();}
+function renderTimer(){let ms=Math.max(0,timerRemainingMs);let total=Math.ceil(ms/1000);let mm=Math.floor(total/60),ss=total%60;document.getElementById('timerDisplay').textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');document.getElementById('timerStartBtn').textContent=timerRunning?'▶ Devam ediyor':'▶ Başlat';}
+function updateTimerFromInputs(){let mins=Math.min(999,Math.max(0,Number(document.getElementById('timerMinutes').value)||0));let secs=Math.min(59,Math.max(0,Number(document.getElementById('timerSeconds').value)||0));document.getElementById('timerMinutes').value=mins;document.getElementById('timerSeconds').value=secs;timerRemainingMs=(mins*60+secs)*1000;renderTimer();}
+function pauseTimer(silent=false){if(timerRunning){timerRemainingMs=Math.max(0,timerEndAt-Date.now());timerRunning=false;clearInterval(timerInterval);timerInterval=null;renderTimer();if(!silent)notify('Sayaç duraklatıldı.');}}
+function tickTimer(){timerRemainingMs=Math.max(0,timerEndAt-Date.now());renderTimer();if(timerRemainingMs<=0){timerRunning=false;clearInterval(timerInterval);timerInterval=null;timerRemainingMs=0;renderTimer();notify('⏰ Süre doldu! Kontrol etme zamanı.');}}
+function startTimer(){if(timerRunning)return;if(timerRemainingMs<=0)updateTimerFromInputs();if(timerRemainingMs<=0){notify('Önce sayaç için bir süre gir.');return;}timerEndAt=Date.now()+timerRemainingMs;timerRunning=true;renderTimer();timerInterval=setInterval(tickTimer,250);}
+function resetTimer(){pauseTimer(true);updateTimerFromInputs();notify('Sayaç sıfırlandı.');}
+function close(id){document.getElementById(id).classList.remove('show')}
+document.getElementById('rCategory').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');document.getElementById('categoryNav').innerHTML=CATS.map(c=>`<button class="nav" data-category="${safe(c)}">${safe(c)}</button>`).join('');document.getElementById('chips').innerHTML=['Tümü',...CATS].map(c=>`<button class="chip ${c==='Tümü'?'active':''}" data-filter="${safe(c)}">${safe(c)}</button>`).join('');
+document.addEventListener('click',e=>{let x=e.target.closest('[data-close]');if(x)close(x.dataset.close);let v=e.target.closest('[data-view]');if(v){view=v.dataset.view;category='Tümü';render()}let c=e.target.closest('[data-category]');if(c){category=c.dataset.category;view='all';render()}let f=e.target.closest('[data-filter]');if(f){category=f.dataset.filter;render()}let fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();let r=recipes.find(x=>x.id===fav.dataset.fav);r.favorite=!r.favorite;persist();render()}let card=e.target.closest('[data-open]');if(card&&!e.target.closest('[data-fav]'))showDetail(card.dataset.open)});
+document.querySelectorAll('.backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)close(b.id)}));document.getElementById('search').addEventListener('input',render);document.getElementById('addBtn').onclick=()=>openForm();document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('tarifTheme',document.body.classList.contains('dark')?'dark':'light');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ Açık tema':'🌙 Koyu tema'};if(localStorage.getItem('tarifTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ Açık tema'}
+document.getElementById('recipeForm').onsubmit=async e=>{e.preventDefault();let file=document.getElementById('rPhoto').files[0];if(file){if(file.size>2*1024*1024){notify('Fotoğraf en fazla 2 MB olabilir.');return}photo=await new Promise(resolve=>{let rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.readAsDataURL(file)})}let old=editing?recipes.find(x=>x.id===editing):null;let r={id:editing||('r'+Date.now()),name:document.getElementById('rName').value.trim(),category:document.getElementById('rCategory').value,time:Number(document.getElementById('rTime').value)||0,servings:Number(document.getElementById('rServings').value)||0,ingredients:document.getElementById('rIngredients').value.trim(),instructions:document.getElementById('rInstructions').value.trim(),rating:Number(document.getElementById('rRating').value),favorite:old?old.favorite:false,photo:photo||(old&&old.photo?old.photo:autoFoodPhoto(document.getElementById('rName').value.trim(),document.getElementById('rCategory').value))};if(editing)recipes=recipes.map(x=>x.id===editing?r:x);else recipes.unshift(r);persist();close('formModal');render();notify('Tarifin kaydedildi!')};
+document.getElementById('deleteBtn').onclick=()=>{if(editing&&confirm('Bu tarifi silmek istediğine emin misin?')){recipes=recipes.filter(x=>x.id!==editing);persist();close('formModal');render();notify('Tarif silindi.')}};document.getElementById('editBtn').onclick=()=>{close('detailModal');openForm(detail)};
+document.getElementById('cookModeBtn').onclick=()=>showCookingMode(detail);document.getElementById('cookPrevBtn').onclick=()=>{if(cookStepIndex>0){cookStepIndex--;renderCookStep()}};document.getElementById('cookNextBtn').onclick=()=>{if(cookStepIndex<cookSteps.length){cookStepIndex++;renderCookStep();if(cookStepIndex===cookSteps.length)notify('Tarif tamamlandı! Afiyet olsun.')}};document.getElementById('timerStartBtn').onclick=startTimer;document.getElementById('timerPauseBtn').onclick=()=>pauseTimer();document.getElementById('timerResetBtn').onclick=resetTimer;document.getElementById('timerMinutes').addEventListener('change',()=>{if(!timerRunning)updateTimerFromInputs()});document.getElementById('timerSeconds').addEventListener('change',()=>{if(!timerRunning)updateTimerFromInputs()});
+document.getElementById('suggestBtn').onclick=()=>{let pool=recipes;if(!pool.length){notify('Öneri için önce tarif ekle.');return}let r=pool[Math.floor(Math.random()*pool.length)];showDetail(r.id);notify('Bugünün önerisi: '+r.name)};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(recipes,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tarif-defteri-yedek.json';a.click();URL.revokeObjectURL(a.href);notify('Yedek dosyan hazır.')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.every(x=>x.name&&x.ingredients&&x.instructions))throw Error();if(confirm('Yedekteki tarifler mevcut tariflerinin yerine yüklensin mi?')){recipes=d;persist();render();notify('Yedek yüklendi.')}}catch{notify('Geçerli bir Tarif Defteri yedeği seç.')}e.target.value=''};
+render();
+</script></body></html>
