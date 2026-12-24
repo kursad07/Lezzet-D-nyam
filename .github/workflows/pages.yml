@@ -28,6 +28,8 @@ jobs:
           test -s index.html
           mkdir _site
           cp index.html _site/
+          mkdir -p _site/images/recipes
+          cp images/recipes/*.webp _site/images/recipes/
           echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
