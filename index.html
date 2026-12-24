@@ -5,158 +5,167 @@
 <title>Lezzet Dünyam</title>
 <style>
 *{box-sizing:border-box}
-/* The same palette tokens paint both the site and its colour samples. */
-[data-palette="feslegen"] {
-  --bg:#f5f6eb; --panel:#fffef8; --text:#20392c; --muted:#536454;
-  --accent:#236045; --soft:#deecd9; --line:#d5deca; --secondary:#c68a29;
-}
-[data-palette="tarcin"] {
-  --bg:#fff3e3; --panel:#fffcf7; --text:#442519; --muted:#735344;
-  --accent:#ac401c; --soft:#ffe1cb; --line:#edd4bb; --secondary:#e5a33a;
-}
-[data-palette="ege"] {
-  --bg:#edf7fc; --panel:#fbfeff; --text:#122e4a; --muted:#435f76;
-  --accent:#125799; --soft:#d7ecfc; --line:#c7deec; --secondary:#129887;
-}
-[data-palette="visne"] {
-  --bg:#fff1f2; --panel:#fffbfa; --text:#4a1e2d; --muted:#77515d;
-  --accent:#a31747; --soft:#ffdae5; --line:#efccd5; --secondary:#f28673;
-}
-[data-palette="lavanta"] {
-  --bg:#f5f1ff; --panel:#fefcff; --text:#302445; --muted:#655676;
-  --accent:#6841a0; --soft:#e9ddff; --line:#ddd2ee; --secondary:#cd75a2;
-}
-.dark[data-palette="feslegen"], .dark [data-palette="feslegen"] {
-  --bg:#101f19; --panel:#1b3026; --text:#f0f6e9; --muted:#b6cdbd;
-  --accent:#8cdbaa; --soft:#294936; --line:#385447; --secondary:#f3c378;
-}
-.dark[data-palette="tarcin"], .dark [data-palette="tarcin"] {
-  --bg:#241711; --panel:#35231b; --text:#fff2df; --muted:#dac0af;
-  --accent:#ffab77; --soft:#553121; --line:#604331; --secondary:#f4cd79;
-}
-.dark[data-palette="ege"], .dark [data-palette="ege"] {
-  --bg:#0d1c30; --panel:#152c43; --text:#ecf7ff; --muted:#b2cbdf;
-  --accent:#88caff; --soft:#1d4062; --line:#2c4a64; --secondary:#56d7c6;
-}
-.dark[data-palette="visne"], .dark [data-palette="visne"] {
-  --bg:#29131e; --panel:#3b1f2b; --text:#fff0f3; --muted:#dfbdcb;
-  --accent:#ff9cba; --soft:#60283e; --line:#66384b; --secondary:#ffb092;
-}
-.dark[data-palette="lavanta"], .dark [data-palette="lavanta"] {
-  --bg:#1d162c; --panel:#2c233f; --text:#f6eeff; --muted:#cfc1e3;
-  --accent:#c9adff; --soft:#483260; --line:#524268; --secondary:#ffa8ce;
-}
-body {
-  --on-accent:#fff;
-  --highlight:color-mix(in srgb,var(--panel) 45%,transparent);
-  --shadow:0 8px 26px color-mix(in srgb,var(--accent) 7%,transparent);
-  --rating:color-mix(in srgb,var(--secondary) 42%,var(--text));
-  --heart:#b2314c;
+body{
+  --bg:#faf9f6; --panel:#fff; --text:#302923; --muted:#71675f;
+  --line:#e6e1da; --accent:#a4401e; --soft:#f8eae1; --on-accent:#fff;
+  --rating:#985716; --placeholder:#f0ece5; --ink:#967663;
+  --shadow:0 6px 26px #432e2212;
   margin:0; background:var(--bg); color:var(--text);
-  font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;
-  position:relative; isolation:isolate;
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-body.dark {
-  color-scheme:dark; --on-accent:var(--bg); --shadow:0 10px 28px #0003;
-  --heart:#ff9ea9;
+body.dark{
+  color-scheme:dark;
+  --bg:#191715; --panel:#25221f; --text:#f6f2ea; --muted:#c0b6ad;
+  --line:#403b36; --accent:#f5ac82; --soft:#432d23; --on-accent:#28180f;
+  --rating:#ffca82; --placeholder:#302b26; --ink:#ccb098;
 }
-body::before {
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:
-    linear-gradient(180deg,transparent 56%,color-mix(in srgb,var(--accent) 6%,transparent) 56.2%,transparent 57%),
-    linear-gradient(90deg,transparent 7%,var(--highlight) 7.2% 7.5%,transparent 7.7% 31%,var(--highlight) 31.2% 31.5%,transparent 31.7% 63%,var(--highlight) 63.2% 63.5%,transparent 63.7%),
-    repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent) 4%,transparent) 0 1px,transparent 1px 72px),
-    linear-gradient(180deg,var(--bg) 55%,var(--line) 55% 57%,var(--soft) 57%);
+h1,h2,.name,.mhead h3{font-family:Georgia,"Times New Roman",serif;line-height:1.17;margin:0}
+button,input,summary{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{padding:0;background:none;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:auto;padding:0 36px 60px}
+header{display:flex;align-items:center;gap:32px;padding:23px 0;border-bottom:1px solid var(--line)}
+.brand,.actions,.btn,.tools,.meta,.title-row{display:flex;align-items:center}
+.brand{gap:10px;white-space:nowrap}
+.brand .icon{color:var(--accent);width:38px;height:38px;stroke-width:1.5}
+h1{font-size:27px;letter-spacing:-.7px}
+.actions{gap:12px;margin-left:auto}
+.btn{justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 15px;font-size:14px;font-weight:600;background:var(--panel);line-height:1.45}
+.btn:hover,.flat:hover,.menu[open] summary{color:var(--accent);background:var(--soft)}
+.primary,.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.primary:hover{filter:brightness(.92)}
+.flat{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);width:40px;height:40px;border-radius:10px}
+.menu{position:relative}
+.menu summary{list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu-box{position:absolute;top:calc(100% + 8px);right:0;width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:3}
+.menu-box button{display:flex;align-items:center;gap:10px;padding:11px;width:100%;border-radius:7px;font-size:14px}
+.menu-box button:hover{background:var(--bg)}
+.search{flex:1;max-width:420px;position:relative;margin:auto}
+.search .icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;padding:11px 12px 11px 44px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.5}
+.search input::placeholder{color:var(--muted);opacity:1}
+.title-row{gap:14px;margin:34px 0 16px}
+.title-row h2{font-size:clamp(30px,3vw,38px);letter-spacing:-1px}
+#viewDesc{font-size:14px;color:var(--muted);margin-top:6px}
+.tools{margin-left:auto;gap:14px}
+.tools button{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:550;padding:10px 4px}
+.tools button:hover,.tools button.active,.tools .icon{color:var(--accent)}
+.tools button+button{position:relative;margin-left:8px}
+.tools button+button::before{content:"";position:absolute;left:-12px;height:18px;width:1px;background:var(--line)}
+.active .heart,.fav[aria-pressed="true"] .icon{fill:currentColor}
+.count{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:clamp(15px,2vw,32px);overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:24px;scrollbar-width:thin}
+.chip{white-space:nowrap;padding:12px 0 14px;color:var(--muted);font-size:14px;font-weight:550;border-bottom:2px solid transparent}
+.chip:hover,.chip.active{color:var(--accent)}
+.chip.active{border-color:currentColor}
+.chip:focus-visible{outline-offset:-2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.card{min-width:0;position:relative;cursor:pointer;display:flex;flex-direction:column}
+.photo{aspect-ratio:3/2;background:var(--placeholder);border-radius:16px;display:grid;place-items:center;overflow:hidden;position:relative;color:var(--ink)}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.photo .icon{width:22%;height:42%;stroke-width:1.1}
+.body{padding:12px 2px 0}
+.name{font-size:21px;font-weight:600;letter-spacing:-.35px;overflow-wrap:anywhere}
+.name button{text-align:left}
+.name button::after{content:"";position:absolute;inset:0;border-radius:16px}
+.name button:focus-visible{outline:none}
+.name button:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px}
+.card:hover .name{color:var(--accent)}
+.fav{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:36px;height:36px;background:var(--panel);color:var(--muted);border-radius:50%;box-shadow:0 1px 5px #38201a14}
+.fav[aria-pressed="true"],.fav:hover{color:var(--accent)}
+.meta{flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:12.5px;margin-top:7px}
+.meta span{display:inline-flex;gap:4px;align-items:center}
+.meta .icon{width:15px;height:15px}
+.stars{color:var(--rating);font-size:13px}
+.empty{padding:52px 15px;text-align:center;color:var(--muted)}
+.empty strong{display:block;margin-bottom:6px;color:var(--text);font-size:18px}
+#themeBtn .sun,.dark #themeBtn .moon{display:none}
+.dark #themeBtn .sun{display:block}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+  .wrap{padding-inline:24px}
+  header{gap:18px}
+  .actions{gap:6px}
 }
-#paletteToggle {
-  display:inline-flex; align-items:center; gap:8px;
+@media(max-width:820px){
+  header{flex-wrap:wrap;gap:15px;padding:16px 0}
+  .search{order:3;flex:0 0 100%;max-width:none}
+  .search input{font-size:16px}
+  .title-row{margin:22px 0 8px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-#paletteToggle::after {
-  content:""; width:6px; height:6px; border:solid currentColor;
-  border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:-3px 1px 0 2px;
+@media(max-width:600px){
+  .wrap{padding:0 15px calc(26px + env(safe-area-inset-bottom))}
+  .actions{gap:2px}
+  .actions .flat{width:35px}
+  .brand{gap:6px}
+  .brand .icon{width:30px;height:30px}
+  h1{font-size:22px}
+  #addBtn{padding:8px 10px;font-size:13px;gap:3px;min-height:40px}
+  #addBtn .icon{width:16px}
+  .title-row{flex-wrap:wrap;gap:6px 12px}
+  .title-row h2{font-size:28px}
+  .tools{width:100%;margin:0;justify-content:space-between}
+  .tools button+button::before{display:none}
+  .tools button{padding:7px 0;font-size:13px}
+  .chip{font-size:13px;padding:9px 0 12px}
+  .chips{margin-bottom:18px;gap:20px}
+  .grid{gap:24px 14px}
+  .name{font-size:18px}
+  .meta{font-size:12px;gap:4px 9px}
+  .meta .category{flex-basis:100%}
+  .photo{border-radius:12px}
+  .fav{top:7px;right:7px;width:33px;height:33px}
+  .fav .icon{width:18px}
+  .body{padding:10px 0 0}
 }
-#paletteToggle[aria-expanded="true"]::after {
-  transform:rotate(225deg); margin-top:4px;
+@media(max-width:430px){
+  #addBtn span{display:none}
+  #addBtn{width:38px;padding:0}
+  #addBtn .icon{width:19px}
 }
-.sample {
-  display:block; width:48px; height:20px; border-radius:7px;
-  background:linear-gradient(90deg,var(--accent) 40%,var(--secondary) 40% 70%,var(--soft) 70%);
-  box-shadow:inset 0 0 0 1px #0001;
+@media(max-width:360px){
+  .grid{grid-template-columns:1fr}
+  .wrap{padding-inline:11px}
+  header{column-gap:6px}
+  h1{font-size:19px}
+  .brand{gap:4px}
+  .brand .icon{width:26px}
+  .meta .category{flex-basis:auto}
 }
-#paletteToggle .sample {width:30px; height:16px; border-radius:5px}
-#palettes:not([hidden]) {
-  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;
-  margin:-8px 0 24px;
-}
-.palette-option {
-  display:flex; align-items:center; justify-content:center; gap:9px;
-  min-height:46px; padding:8px 4px; font:650 14px/1.3 system-ui,sans-serif;
-  color:var(--text); background:var(--panel); border:1px solid var(--line);
-  border-radius:12px; cursor:pointer;
-}
-.palette-option:hover {border-color:var(--accent)}
-.palette-option[aria-pressed="true"] {
-  border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent);
-  color:var(--accent); font-weight:800;
-}
-.palette-option[aria-pressed="true"] .sample::before {
-  content:"✓"; display:grid; place-items:center; width:40%; height:100%;
-  color:var(--on-accent); font-size:13px;
-}
-button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:980px) {
-  header {flex-wrap:wrap}
-}
-@media(max-width:760px) {
-  #palettes:not([hidden]) {gap:5px; margin:-10px 0 18px}
-  .palette-option {flex-direction:column; gap:5px; padding:7px 1px; font-size:clamp(10px,3vw,13px)}
-  .palette-option .sample {width:min(86%,60px)}
-  .actions .btn {padding:10px; font-size:12px}
-  .search {min-width:150px}
-  #categoryNav {display:flex; gap:3px}
-  .side .nav {align-items:center; gap:5px}
-}
-.wrap{max-width:1240px;margin:auto;padding:26px 22px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:25px}h1{font-size:25px;line-height:1.1;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.layout{display:grid;grid-template-columns:225px 1fr;gap:22px}.side,.panel,.card,.empty{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:13px;height:max-content;position:sticky;top:16px}.navlabel{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800;padding:9px}.nav{width:100%;text-align:left;border:0;background:none;color:var(--text);padding:10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between}.nav.active,.nav:hover{background:var(--soft);color:var(--accent);font-weight:750}.count{color:var(--muted);font-size:12px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:0 0 17px}.welcome h2{font-size:23px;margin:0}.welcome p{margin:3px 0 0;color:var(--muted)}.toolbar{display:flex;gap:9px;margin-bottom:15px}.search{flex:1;position:relative}.search input{width:100%;padding:12px 13px 12px 40px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;outline:none}.search span{position:absolute;left:13px;top:8px;font-size:20px;color:var(--muted)}input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:12px;cursor:pointer}.chip.active{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:15px}.card{overflow:hidden;cursor:pointer;transition:transform .15s}.card:hover{transform:translateY(-3px);border-color:var(--accent)}.photo{height:145px;background:linear-gradient(135deg,var(--soft),var(--line));display:grid;place-items:center;font-size:42px;color:var(--accent);overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.top{display:flex;justify-content:space-between;gap:8px}.name{font-weight:800;font-size:16px;margin:0}.fav{border:0;background:none;color:var(--heart);font-size:21px;cursor:pointer;padding:0}.meta{font-size:12px;color:var(--muted);margin:7px 0}.stars{color:var(--rating);font-size:13px;letter-spacing:1px}.empty{padding:45px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:18px}.empty .emoji{font-size:36px;margin-bottom:10px}.backdrop{position:fixed;inset:0;background:#17110e99;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.backdrop.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 24px 70px #0004}.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.mhead h3{margin:0;font-size:21px}.close{border:0;background:none;color:var(--muted);font-size:25px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}.field textarea{min-height:105px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.mfoot{display:flex;justify-content:space-between;gap:9px;margin-top:17px}.right{display:flex;gap:8px}.detailphoto{width:100%;max-height:270px;object-fit:cover;border-radius:12px}.detailmeta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.section{margin:16px 0}.section h4{margin:0 0 6px}.section p{white-space:pre-wrap;color:var(--muted);margin:0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 17px;border-radius:30px;display:none;z-index:10}.toast.show{display:block}@media(max-width:760px){.wrap{padding:17px 12px}.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow:auto;gap:3px;padding:7px}.navlabel{display:none}.nav{white-space:nowrap;width:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.welcome{align-items:flex-start;flex-direction:column}.toolbar{flex-wrap:wrap}}
+.backdrop{position:fixed;inset:0;background:#17110e99;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.backdrop.show{display:flex}
+.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 24px 70px #0004}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.mhead h3{margin:0;font-size:21px}
+.close{border:0;background:none;color:var(--muted);font-size:25px;cursor:pointer}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:var(--muted);font-weight:750}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}
+.field textarea{min-height:105px;resize:vertical}
+.hint{font-size:11px;color:var(--muted)}
+.mfoot{display:flex;justify-content:space-between;gap:9px;margin-top:17px}
+.right{display:flex;gap:8px}
+.detailphoto{width:100%;max-height:270px;object-fit:cover;border-radius:12px}
+.detailmeta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}
+.section{margin:16px 0}
+.section h4{margin:0 0 6px}
+.section p{white-space:pre-wrap;color:var(--muted);margin:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 17px;border-radius:30px;display:none;z-index:10}
+.toast.show{display:block}
 
+@media(max-width:760px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 .cook-modal{width:min(760px,100%)}.cook-intro{color:var(--muted);font-size:13px;margin:-7px 0 16px}.cook-progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0 15px}.cook-progress>div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}.cook-step-label{font-size:12px;color:var(--accent);font-weight:850;letter-spacing:.08em;text-transform:uppercase}.cook-step-card{min-height:150px;padding:22px;border:1px solid var(--line);border-radius:15px;background:var(--bg);display:flex;align-items:center;margin:10px 0 14px}.cook-step-card p{font-size:clamp(18px,3vw,23px);line-height:1.55;margin:0;white-space:pre-wrap}.cook-step-card.done{justify-content:center;text-align:center;background:var(--soft)}.cook-step-card.done p{font-size:22px;font-weight:800;color:var(--accent)}.cook-navigation{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}.cook-timer{border:1px solid var(--line);border-radius:15px;padding:16px;background:color-mix(in srgb,var(--soft) 55%,var(--panel))}.cook-timer h4{margin:0 0 8px;font-size:16px}.timer-display{font-size:clamp(36px,8vw,52px);font-weight:850;letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums;padding:7px 0;color:var(--accent)}.timer-fields{display:flex;justify-content:center;align-items:end;gap:10px;flex-wrap:wrap}.timer-fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:11px;font-weight:750}.timer-fields input{width:88px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;text-align:center}.timer-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cook-tip{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0}@media(max-width:520px){.cook-step-card{min-height:170px;padding:16px}.cook-navigation .btn{flex:1}.timer-fields input{width:76px}}
 
-/* Telefon görünümü */
-@media (max-width:600px){
-  html{ -webkit-text-size-adjust:100%; }
-  body{font-size:14px;overflow-x:hidden}
-  .wrap{width:100%;max-width:100%;padding:14px 11px calc(24px + env(safe-area-inset-bottom))}
-  header{align-items:stretch;flex-direction:column;gap:12px;margin-bottom:15px}
-  .brand{gap:10px;min-width:0}
-  .logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px;font-size:22px}
-  h1{font-size:21px}
-  .sub{font-size:11px}
-  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
-  .actions .btn{width:100%;min-height:43px;padding:9px 7px;font-size:12px;white-space:nowrap}
-  #addBtn{grid-column:1/-1}
-  .layout{display:flex;flex-direction:column;gap:12px}
-  .side{position:static;top:auto;display:flex;align-items:center;gap:5px;width:100%;max-width:100%;padding:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
-  .side>.nav{flex:0 0 auto;width:auto;min-height:39px;white-space:nowrap;padding:8px 10px;font-size:12px}
-  #categoryNav{display:flex;flex:0 0 auto;gap:4px;width:max-content}
-  #categoryNav .nav{width:auto;min-height:39px;white-space:nowrap;padding:8px 10px;font-size:12px}
-  main{min-width:0;width:100%}
-  .welcome{align-items:flex-start;margin:0 0 12px}
-  .welcome h2{font-size:21px}
-  .welcome p{font-size:12px}
-  .toolbar{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
-  .search input{min-height:45px;font-size:14px}
-  #suggestBtn{width:100%;min-height:43px}
-  .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:0 1px 7px;margin-bottom:12px;scrollbar-width:thin}
-  .chip{flex:0 0 auto;min-height:35px;padding:7px 10px;white-space:nowrap}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .card{min-width:0;border-radius:13px}
-  .card:hover{transform:none}
-  .photo{height:clamp(100px,30vw,132px);font-size:34px}
-  .body{padding:9px}
-  .top{align-items:flex-start;gap:5px}
-  .name{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
-  .fav{width:30px;height:30px;flex:0 0 30px;font-size:20px}
-  .meta{font-size:10px;line-height:1.4;margin:6px 0}
-  .stars{font-size:11px}
+@media(max-width:600px){
+  html{-webkit-text-size-adjust:100%}
+  .field,.right{min-width:0}
+  .field input{max-width:100%}
   .backdrop{align-items:flex-end;justify-content:center;padding:0}
   .modal{width:100%;max-width:none;max-height:94dvh;max-height:94vh;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));border-bottom:0}
   .mhead{gap:10px;margin-bottom:13px}
@@ -184,65 +193,79 @@ button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
   .toast{left:11px;right:11px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;transform:translateY(15px);text-align:center}
   .toast.show{transform:translateY(0)}
 }
-@media (max-width:360px){
-  .wrap{padding-left:9px;padding-right:9px}
-  .grid{grid-template-columns:1fr}
-  .photo{height:155px}
-  .actions{gap:6px}
-  .actions .btn{font-size:11px}
-  .right{width:100%;margin-left:0}
-  .right .btn{flex:1}
-}
-@media (hover:none){
-  .card:hover{transform:none}
-}
-.rating-panel{margin:17px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 45%,var(--panel))}.rating-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.rating-heading span,.rating-note{color:var(--muted);font-size:12px}.rating-buttons{display:flex;gap:8px;margin-top:9px}.rating-button{width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:28px;line-height:1;cursor:pointer;touch-action:manipulation;transition:background .12s,border-color .12s,color .12s}.rating-button.selected{color:var(--rating,var(--accent));background:var(--soft);border-color:var(--accent)}.rating-button:hover,.rating-button:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:1px}.rating-note{margin:8px 0 0}@media(max-width:600px){.rating-panel{padding:12px}.rating-button{width:48px;height:48px;font-size:29px;flex:1;max-width:58px}}</style></head>
-<body data-palette="feslegen"><div class="wrap">
-<header><div class="brand"><div class="logo">♨</div><div><h1>Lezzet Dünyam</h1><div class="sub">En sevdiğin lezzetler, tek bir yerde.</div></div></div><div class="actions">
-<button class="btn" type="button" id="paletteToggle" aria-controls="palettes" aria-expanded="true"><span class="sample" aria-hidden="true"></span>Renk paleti</button>
-<button class="btn" id="themeBtn">🌙 Koyu tema</button><button class="btn" id="exportBtn">↧ Yedekle</button><button class="btn" id="importBtn">↥ Yedekten yükle</button><input hidden type="file" id="importFile" accept="application/json"><button class="btn primary" id="addBtn">＋ Tarif ekle</button></div></header>
-<div id="palettes" role="group" aria-label="Renk paletleri">
-  <button class="palette-option" type="button" data-palette="feslegen" aria-pressed="true"><span class="sample" aria-hidden="true"></span>Fesleğen</button>
-  <button class="palette-option" type="button" data-palette="tarcin" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Tarçın</button>
-  <button class="palette-option" type="button" data-palette="ege" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Ege</button>
-  <button class="palette-option" type="button" data-palette="visne" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Vişne</button>
-  <button class="palette-option" type="button" data-palette="lavanta" aria-pressed="false"><span class="sample" aria-hidden="true"></span>Lavanta</button>
+@media(max-width:360px){.right{width:100%;margin-left:0}.right .btn{flex:1}}
+.rating-panel{margin:17px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 45%,var(--panel))}.rating-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.rating-heading span,.rating-note{color:var(--muted);font-size:12px}.rating-buttons{display:flex;gap:8px;margin-top:9px}.rating-button{width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:28px;line-height:1;cursor:pointer;touch-action:manipulation;transition:background .12s,border-color .12s,color .12s}.rating-button.selected{color:var(--rating,var(--accent));background:var(--soft);border-color:var(--accent)}.rating-button:hover,.rating-button:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:1px}.rating-note{margin:8px 0 0}@media(max-width:600px){.rating-panel{padding:12px}.rating-button{width:48px;height:48px;font-size:29px;flex:1;max-width:58px}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chef" viewBox="0 0 32 32">
+    <path d="M7 20C-.5 18 1 7 9 8a7.4 7.4 0 0 1 14 0c8-1 9.5 10 2 12v7c-5 1.3-13 1.3-18 0zM7 23h18M12 18l-1-4m5 4v-5m4 5 1-4"/>
+  </symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.7C-2 6.4 6.1-.7 12 5.7 17.9-.7 26 6.4 20.4 12.7Z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0M16 5c4 .2 4 6 0 6m2 4c2 0 4 2 4 5"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+  <div class="brand"><svg class="icon" aria-hidden="true"><use href="#chef"/></svg><h1>Lezzet Dünyam</h1></div>
+  <label class="search">
+    <svg class="icon" aria-hidden="true"><use href="#magnify"/></svg>
+    <input type="search" id="search" placeholder="Tarif veya malzeme ara" aria-label="Tarif veya malzeme ara">
+  </label>
+  <div class="actions">
+    <button class="btn primary" id="addBtn" aria-label="Tarif ekle" title="Tarif ekle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Tarif ekle</span></button>
+    <button class="flat" id="themeBtn" aria-label="Koyu tema" title="Koyu tema">
+      <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>
+      <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+    </button>
+    <details class="menu" id="backupMenu">
+      <summary class="flat" aria-label="Yedekleme seçenekleri" title="Yedekleme seçenekleri"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width:3.8"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></summary>
+      <div class="menu-box">
+        <button id="exportBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Yedekle</button>
+        <button id="importBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Yedekten yükle</button>
+      </div>
+    </details>
+    <input hidden type="file" id="importFile" accept="application/json">
+  </div>
+</header>
+<main>
+  <div class="title-row">
+    <h2 id="viewTitle">Tariflerim</h2>
+    <span id="viewDesc" aria-live="polite"></span>
+    <div class="tools">
+      <button data-view="favorites" aria-pressed="false"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg>Favorilerim <span class="count" id="favCount">0</span></button>
+      <button id="suggestBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c5 0 9 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5m4-5C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg>Ne pişirsem?</button>
+    </div>
+  </div>
+  <nav class="chips" id="chips" aria-label="Tarif kategorileri"></nav>
+  <div id="recipeGrid" class="grid"></div>
+</main>
 </div>
-<div class="layout"><aside class="side"><div class="navlabel">Menü</div><button class="nav" data-view="favorites">♥ Favorilerim <span class="count" id="favCount">0</span></button><div class="navlabel">Kategoriler</div><div id="categoryNav"></div></aside>
-<main><div class="welcome"><div><h2 id="viewTitle">Tariflerin</h2><p id="viewDesc">Bugün mutfağında ne var?</p></div></div><div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Tarif adı veya malzemeye göre ara..."></div><button class="btn" id="suggestBtn">✨ Ne pişirsem?</button></div><div class="chips" id="chips"></div><div id="recipeGrid" class="grid"></div></main></div></div>
 <div class="backdrop" id="formModal"><div class="modal"><div class="mhead"><h3 id="formTitle">Yeni tarif ekle</h3><button class="close" data-close="formModal">×</button></div><form id="recipeForm"><div class="formgrid"><div class="field"><label>Tarif adı *</label><input id="rName" required maxlength="80" placeholder="Örn. Mercimek çorbası"></div><div class="field"><label>Kategori</label><select id="rCategory"></select></div><div class="field"><label>Hazırlama süresi (dk)</label><input id="rTime" type="number" min="0" max="1440" placeholder="30"></div><div class="field"><label>Kaç kişilik?</label><input id="rServings" type="number" min="1" max="100" placeholder="4"></div><div class="field full"><label>Malzemeler *</label><textarea id="rIngredients" required placeholder="Her malzemeyi ayrı satıra yaz."></textarea><span class="hint">Her malzemeyi ayrı bir satıra yaz.</span></div><div class="field full"><label>Yapılışı *</label><textarea id="rInstructions" required placeholder="Tarifin hazırlanışını adım adım yaz..."></textarea></div><div class="field"><label>Puanın</label><select id="rRating"><option value="0">Henüz puanlamadım</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div><div class="field"><label>Fotoğraf ekle</label><input id="rPhoto" type="file" accept="image/*"><span class="hint">En fazla 2 MB. Bilgisayarında saklanır.</span></div></div><div class="mfoot"><button type="button" class="btn" id="deleteBtn" style="display:none">Tarifi sil</button><div class="right"><button type="button" class="btn" data-close="formModal">Vazgeç</button><button class="btn primary">Kaydet</button></div></div></form></div></div>
 <div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="cookModal"><div class="modal cook-modal"><div class="mhead"><h3 id="cookTitle">👨‍🍳 Mutfak Modu</h3><button class="close" data-close="cookModal" aria-label="Mutfak modunu kapat">×</button></div><p class="cook-intro" id="cookRecipeInfo">Tarifini adım adım takip et.</p><div class="cook-step-label" id="cookStepLabel">ADIM 1</div><div class="cook-progress"><div id="cookProgressBar"></div></div><div class="cook-step-card" id="cookStepCard"><p id="cookStepText"></p></div><div class="cook-navigation"><button class="btn" id="cookPrevBtn">← Önceki</button><button class="btn primary" id="cookNextBtn">Sonraki adım →</button></div><div class="cook-timer"><h4 id="timerHeading">⏱️ Tarif sayacı</h4><div class="timer-display" id="timerDisplay">00:00</div><div class="timer-fields"><label>Dakika<input id="timerMinutes" type="number" min="0" max="999" value="0" inputmode="numeric"></label><label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div><div class="timer-buttons"><button class="btn primary" id="timerStartBtn">▶ Başlat</button><button class="btn" id="timerPauseBtn">Ⅱ Duraklat</button><button class="btn" id="timerResetBtn">↺ Sıfırla</button></div><p class="cook-tip" id="cookTimerTip">Sayaç, seçtiğin tarifin kendine ait süresiyle başlar.</p></div></div></div><div class="toast" id="toast"></div>
 <script>
-const paletteToggle = document.getElementById('paletteToggle');
-const palettes = document.getElementById('palettes');
-const paletteOptions = [...palettes.querySelectorAll('button')];
-
-function selectPalette(option) {
-  document.body.dataset.palette = option.dataset.palette;
-  paletteOptions.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
-  paletteToggle.setAttribute('aria-label', 'Renk paleti, seçili palet ' + option.textContent);
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.title = dark ? 'Açık tema' : 'Koyu tema';
+  themeBtn.setAttribute('aria-label', themeBtn.title);
 }
-
-function showPalettes(visible) {
-  palettes.hidden = !visible;
-  paletteToggle.setAttribute('aria-expanded', String(visible));
-}
-
-try {
-  const saved = localStorage.getItem('tarifPalette');
-  selectPalette(paletteOptions.find(button => button.dataset.palette === saved) || paletteOptions[0]);
-  showPalettes(localStorage.getItem('tarifPaletteHidden') !== 'true');
-} catch {
-  selectPalette(paletteOptions[0]);
-}
-
-paletteOptions.forEach(button => button.addEventListener('click', () => {
-  selectPalette(button);
-  try { localStorage.setItem('tarifPalette', button.dataset.palette); } catch {}
-}));
-paletteToggle.addEventListener('click', () => {
-  showPalettes(palettes.hidden);
-  try { localStorage.setItem('tarifPaletteHidden', String(palettes.hidden)); } catch {}
+try { applyTheme(localStorage.getItem('tarifTheme') === 'dark'); } catch {}
+themeBtn.onclick = () => {
+  const dark = !document.body.classList.contains('dark');
+  applyTheme(dark);
+  try { localStorage.setItem('tarifTheme', dark ? 'dark' : 'light'); } catch {}
+};
+const backupMenu = document.getElementById('backupMenu');
+document.addEventListener('click', event => {
+  if (!backupMenu.contains(event.target) || event.target.closest('.menu-box button')) backupMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && backupMenu.open) {
+    backupMenu.open = false;
+    backupMenu.querySelector('summary').focus();
+  }
 });
 
 const CATS=['Kahvaltılıklar','Ana yemekler','Çorbalar','Salatalar','Mezeler','Tatlılar','Hamur işleri','İçecekler','Soslar'];
@@ -2190,19 +2213,83 @@ function persist(){try{localStorage.setItem('tarifDefteri',JSON.stringify(recipe
 const photoCategoryTags={'Kahvaltılıklar':'breakfast','Ana yemekler':'food','Çorbalar':'soup','Salatalar':'salad','Mezeler':'appetizer','Tatlılar':'dessert','Hamur işleri':'pastry','İçecekler':'drink','Soslar':'sauce'};
 function autoFoodPhoto(name,category=''){const term=String(name||'food').trim()||'food';return 'https://loremflickr.com/640/420/'+encodeURIComponent(term)+'?lock='+encodeURIComponent(term+'-'+category);}
 function fallbackFoodPhoto(category=''){const term=photoCategoryTags[category]||'food';return 'https://loremflickr.com/640/420/'+term+'?lock='+encodeURIComponent('lezzet-dunyam-'+term);}
-function foodEmoji(category=''){
- if(category==='Soslar') return '<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 48 48" role="img" aria-label="Sos şişesi"><defs><linearGradient id="sauceGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d6"/><stop offset="1" stop-color="#e7a65c"/></linearGradient><linearGradient id="sauceFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e94b2f"/><stop offset="1" stop-color="#a91f19"/></linearGradient></defs><rect x="20" y="3" width="8" height="5" rx="1.2" fill="#b92e22" stroke="#7e201b" stroke-width=".8"/><path d="M19 8h10v4l3 3.5c1.7 1.8 2.5 3.5 2.5 6v18c0 3-1.8 4.5-4.5 4.5H18c-2.7 0-4.5-1.5-4.5-4.5v-18c0-2.5.8-4.2 2.5-6L19 12z" fill="url(#sauceGlass)" stroke="#9b6738" stroke-width="1.3"/><path d="M17 19h14v21H17z" fill="url(#sauceFill)" opacity=".96"/><path d="M19 12h10v3H19z" fill="#f4c98f" stroke="#9b6738" stroke-width=".7"/><rect x="16.5" y="25" width="15" height="10" rx="2" fill="#fff7e9" stroke="#d9b98e" stroke-width=".7"/><text x="24" y="31.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.5" font-weight="800" letter-spacing=".2" fill="#a52b20">SOS</text><path d="M17 18c-1.2 1.3-1.5 2.2-1.5 4v15" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".85"/></svg>';
- return ({'Kahvaltılıklar':'🍳','Ana yemekler':'🍲','Çorbalar':'🥣','Salatalar':'🥗','Mezeler':'🫒','Tatlılar':'🍰','Hamur işleri':'🥐','İçecekler':'🥤'}[category]||'🍽️');
-}
 // Fotoğrafı olmayan veya önceki otomatik bağlantıyı kullanan tariflere yemek adına göre görsel ekle.
 // Kullanıcının kendi yüklediği fotoğraflar korunur.
 let photosAdded=false;recipes.forEach(r=>{if(!r.photo||String(r.photo).includes('loremflickr.com')){const next=autoFoodPhoto(r.name,r.category);if(r.photo!==next){r.photo=next;photosAdded=true;}}});if(photosAdded)persist();
 function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function notify(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function star(n){return n?'★'.repeat(n)+'☆'.repeat(5-n):'Puanlanmadı'}
-function render(){let q=document.getElementById('search').value.toLocaleLowerCase('tr');let list=recipes.filter(r=>(view!=='favorites'||r.favorite)&&(category==='Tümü'||r.category===category)&&(!q||(r.name+' '+r.ingredients+' '+r.category).toLocaleLowerCase('tr').includes(q)));document.getElementById('favCount').textContent=recipes.filter(r=>r.favorite).length;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===category));document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===category));document.getElementById('viewTitle').textContent=view==='favorites'?'Favorilerim':category==='Tümü'?'Tariflerin':category;document.getElementById('viewDesc').textContent=view==='favorites'?'En sevdiğin tarifler burada.':'Bugün mutfağında ne var?';let grid=document.getElementById('recipeGrid');if(!list.length){grid.className='';grid.innerHTML=`<div class="empty"><div class="emoji">🍽️</div><strong>${q?'Aramana uygun tarif bulunamadı.':'Burada henüz tarif yok.'}</strong>${q?'Başka bir kelime deneyebilirsin.':'İlk tarifini ekleyerek defterini oluşturmaya başla.'}</div>`;return;}grid.className='grid';grid.innerHTML=list.map(r=>`<article class="card" data-open="${safe(r.id)}"><div class="photo">${r.category==='Soslar'?foodEmoji('Soslar'):r.photo?`<img src="${r.photo}" data-fallback="${fallbackFoodPhoto(r.category)}" alt="${safe(r.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.fallbackUsed){this.dataset.fallbackUsed='1';this.src=this.dataset.fallback;}else{this.style.display='none';this.parentElement.textContent='${foodEmoji(r.category)}';}">`:`${foodEmoji(r.category)}`}</div><div class="body"><div class="top"><h3 class="name">${safe(r.name)}</h3><button class="fav" data-fav="${safe(r.id)}" title="Favori">${r.favorite?'♥':'♡'}</button></div><div class="meta">${safe(r.category)}${r.time?' · ⏱ '+r.time+' dk':''}${r.servings?' · '+r.servings+' kişilik':''}</div><div class="stars">${star(Number(r.rating)||0)}</div></div></article>`).join('');}
+function icon(name) {
+  return `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+}
+function recipePhoto(r) {
+  // A single quiet category symbol stays visible if both image requests fail.
+  const symbols = {
+    'İçecekler':'M7 6h15l-2 21H9ZM15 15l3-12 6-1M8 13q4-2 7 0t6 0',
+    'Soslar':'M12 3h8v5h-8zm1 5v3l-4 5v12h14V16l-4-5V8M9 19h14m-14 5h14',
+    'Çorbalar':'M3 15h26q-2 11-13 11T3 15ZM11 28h10M10 11c3-3-3-4 0-7m6 7c3-3-3-4 0-7m6 7c3-3-3-4 0-7',
+    'Salatalar':'M3 16h26q-2 11-13 11T3 16ZM6 16Q2 5 15 6q8 8-1 10m-4-6 5 6m3-7q2-6 10-6 0 10-6 11m-1-3 3-3',
+    'Tatlılar':'M4 14l20-6 4 6v12H4ZM4 14h24M4 20h24M16 9V4',
+    'Kahvaltılıklar':'M4 16h18q0 9-9 9t-9-9Zm18 0 7-4M8 12q1-7 7-4t5 4',
+    'Hamur işleri':'M3 21c0-16 26-16 26 0v4H3ZM8 13l4 4m2-7 4 4m3-3 3 3',
+    'Mezeler':'M3 17h26q-2 10-13 10T3 17ZM6 14q4-6 10-5 1-6 9-6-1 9-9 6m3 3 6 2'
+  };
+  const symbol = symbols[r.category] || 'M4 22a12 12 0 0 1 24 0ZM2 26h28M16 10V6m-3 0h6';
+  const image = r.photo ? `<img src="${safe(r.photo)}" data-fallback="${safe(fallbackFoodPhoto(r.category))}" alt="${safe(r.name)}" loading="lazy" decoding="async">` : '';
+  return `<div class="photo"><svg viewBox="0 0 32 32" class="icon" aria-hidden="true"><path d="${symbol}"/></svg>${image}</div>`;
+}
+
+const grid = document.getElementById('recipeGrid');
+grid.addEventListener('error', event => {
+  const img = event.target;
+  if (img.tagName !== 'IMG') return;
+  if (img.dataset.fallback) {
+    img.src = img.dataset.fallback;
+    delete img.dataset.fallback;
+  } else img.remove();
+}, true);
+
+function render() {
+  const q = document.getElementById('search').value.toLocaleLowerCase('tr');
+  const favorites = view === 'favorites';
+  const list = recipes.filter(r => (!favorites || r.favorite)
+    && (category === 'Tümü' || r.category === category)
+    && (!q || (r.name+' '+r.ingredients+' '+r.category).toLocaleLowerCase('tr').includes(q)));
+  document.getElementById('favCount').textContent = recipes.filter(r => r.favorite).length;
+  const favButton = document.querySelector('[data-view="favorites"]');
+  favButton.classList.toggle('active', favorites);
+  favButton.setAttribute('aria-pressed', String(favorites));
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    const active = button.dataset.filter === category;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+  document.getElementById('viewTitle').textContent = favorites ? 'Favorilerim' : 'Tariflerim';
+  document.getElementById('viewDesc').textContent = list.length + ' tarif';
+  if (!list.length) {
+    grid.className = '';
+    grid.innerHTML = '<div class="empty"><strong>Tarif bulunamadı.</strong>' +
+      (q || category !== 'Tümü' ? 'Aramayı veya kategoriyi değiştirebilirsin.' : favorites ? 'Tariflerdeki kalbe dokunarak favorilerine ekleyebilirsin.' : 'İlk tarifini ekleyebilirsin.') + '</div>';
+    return;
+  }
+  grid.className = 'grid';
+  grid.innerHTML = list.map(r => `
+    <article class="card" data-open="${safe(r.id)}">
+      ${recipePhoto(r)}
+      <div class="body">
+        <h3 class="name"><button>${safe(r.name)}</button></h3>
+        <button class="fav" data-fav="${safe(r.id)}" title="${r.favorite?'Favorilerden çıkar':'Favorilere ekle'}" aria-label="${safe(r.name)} favorisi" aria-pressed="${!!r.favorite}">${icon('heart')}</button>
+        <div class="meta">
+          <span class="category">${safe(r.category)}</span>
+          ${r.time ? `<span>${icon('clock')}${safe(r.time)} dk</span>` : ''}
+          ${r.servings ? `<span>${icon('people')}${safe(r.servings)} kişilik</span>` : ''}
+          ${Number(r.rating) ? `<span class="stars" aria-label="${Number(r.rating)} yıldız">★ ${Number(r.rating)}</span>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+}
 function openForm(id=null){editing=id;photo='';document.getElementById('recipeForm').reset();document.getElementById('formTitle').textContent=id?'Tarifi düzenle':'Yeni tarif ekle';document.getElementById('deleteBtn').style.display=id?'inline-block':'none';if(id){let r=recipes.find(x=>x.id===id);if(!r)return;let categorySelect=document.getElementById('rCategory');if(r.category&&!CATS.includes(r.category)){let legacy=document.createElement('option');legacy.value=r.category;legacy.textContent=r.category+' (mevcut tarif)';legacy.hidden=true;categorySelect.appendChild(legacy);}document.getElementById('rName').value=r.name;categorySelect.value=r.category;document.getElementById('rTime').value=r.time||'';document.getElementById('rServings').value=r.servings||'';document.getElementById('rIngredients').value=r.ingredients;document.getElementById('rInstructions').value=r.instructions;document.getElementById('rRating').value=r.rating||0;photo=r.photo||'';}document.getElementById('formModal').classList.add('show');}
-function showDetail(id){let r=recipes.find(x=>x.id===id);if(!r)return;detail=id;document.getElementById('detailTitle').textContent=r.name;document.getElementById('detailContent').innerHTML=`${r.photo?`<img class="detailphoto" src="${r.photo}" data-fallback="${fallbackFoodPhoto(r.category)}" alt="${safe(r.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.fallbackUsed){this.dataset.fallbackUsed='1';this.src=this.dataset.fallback;}else{this.style.display='none';}">`:''}<div class="detailmeta"><span>${safe(r.category)}</span><span>⏱ ${r.time||'—'} dk</span><span>👥 ${r.servings||'—'} kişilik</span><span class="stars">${star(Number(r.rating)||0)}</span></div><div class="rating-panel"><div class="rating-heading"><strong>Bu tarife puan ver</strong><span>${Number(r.rating)||0}/5 yıldız</span></div><div class="rating-buttons" role="group" aria-label="Tarif puanı">${[1,2,3,4,5].map(n=>`<button type="button" class="rating-button ${n<=(Number(r.rating)||0)?'selected':''}" data-rate="${n}" aria-label="${n} yıldız" aria-pressed="${n===(Number(r.rating)||0)}">★</button>`).join('')}</div><p class="rating-note">${Number(r.rating)>0?'Puanın kaydedildi. Başka bir puan seçebilirsin.':'Beğenini yıldızlardan birine dokunarak paylaş.'}</p></div><div class="section"><h4>Malzemeler</h4><p>${safe(r.ingredients)}</p></div><div class="section"><h4>Yapılışı</h4><p>${safe(r.instructions)}</p></div>`;document.getElementById('detailModal').classList.add('show');}
+function showDetail(id){let r=recipes.find(x=>x.id===id);if(!r)return;detail=id;document.getElementById('detailTitle').textContent=r.name;document.getElementById('detailContent').innerHTML=`${r.photo?`<img class="detailphoto" src="${safe(r.photo)}" data-fallback="${fallbackFoodPhoto(r.category)}" alt="${safe(r.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.fallbackUsed){this.dataset.fallbackUsed='1';this.src=this.dataset.fallback;}else{this.style.display='none';}">`:''}<div class="detailmeta"><span>${safe(r.category)}</span><span>⏱ ${r.time||'—'} dk</span><span>👥 ${r.servings||'—'} kişilik</span><span class="stars">${star(Number(r.rating)||0)}</span></div><div class="rating-panel"><div class="rating-heading"><strong>Bu tarife puan ver</strong><span>${Number(r.rating)||0}/5 yıldız</span></div><div class="rating-buttons" role="group" aria-label="Tarif puanı">${[1,2,3,4,5].map(n=>`<button type="button" class="rating-button ${n<=(Number(r.rating)||0)?'selected':''}" data-rate="${n}" aria-label="${n} yıldız" aria-pressed="${n===(Number(r.rating)||0)}">★</button>`).join('')}</div><p class="rating-note">${Number(r.rating)>0?'Puanın kaydedildi. Başka bir puan seçebilirsin.':'Beğenini yıldızlardan birine dokunarak paylaş.'}</p></div><div class="section"><h4>Malzemeler</h4><p>${safe(r.ingredients)}</p></div><div class="section"><h4>Yapılışı</h4><p>${safe(r.instructions)}</p></div>`;document.getElementById('detailModal').classList.add('show');}
 let cookRecipeId=null,cookSteps=[],cookStepIndex=0,timerInterval=null,timerEndAt=0,timerRemainingMs=0,timerRunning=false,timerRecipeId=null,timerStatesByRecipe={};
 function getInstructionSteps(instructions){let raw=String(instructions||'').trim();if(!raw)return ['Bu tarif için henüz yapılış adımı eklenmemiş.'];let lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(lines.length===1){let numbered=lines[0].split(/\s+(?=\d+[.)]\s+)/);if(numbered.length>1)lines=numbered;else{let sentences=lines[0].split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])/);if(sentences.length>1)lines=sentences;}}return lines.map(x=>x.replace(/^\s*(?:\d+\s*[.)-]\s*)/,'').trim()).filter(Boolean);}
 function renderCookStep(){let total=cookSteps.length,finished=cookStepIndex>=total;document.getElementById('cookStepLabel').textContent=finished?'TAMAMLANDI':`ADIM ${cookStepIndex+1} / ${total}`;document.getElementById('cookProgressBar').style.width=(finished?100:((cookStepIndex+1)/Math.max(total,1))*100)+'%';let card=document.getElementById('cookStepCard');card.classList.toggle('done',finished);document.getElementById('cookStepText').textContent=finished?'🎉 Tarif tamamlandı! Afiyet olsun!':cookSteps[cookStepIndex];document.getElementById('cookPrevBtn').disabled=cookStepIndex===0;document.getElementById('cookNextBtn').disabled=finished;document.getElementById('cookNextBtn').textContent=cookStepIndex===total-1?'Tarifi tamamla ✓':'Sonraki adım →';}
@@ -2217,9 +2304,9 @@ function tickTimer(){timerRemainingMs=Math.max(0,timerEndAt-Date.now());renderTi
 function startTimer(){if(timerRunning)return;if(timerRemainingMs<=0)updateTimerFromInputs();if(timerRemainingMs<=0){notify('Önce sayaç için bir süre gir.');return;}timerEndAt=Date.now()+timerRemainingMs;timerRunning=true;renderTimer();timerInterval=setInterval(tickTimer,250);}
 function resetTimer(){pauseTimer(true);updateTimerFromInputs();notify('Sayaç sıfırlandı.');}
 function close(id){document.getElementById(id).classList.remove('show')}
-document.getElementById('rCategory').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');document.getElementById('categoryNav').innerHTML=CATS.map(c=>`<button class="nav" data-category="${safe(c)}">${safe(c)}</button>`).join('');document.getElementById('chips').innerHTML=['Tümü',...CATS].map(c=>`<button class="chip ${c==='Tümü'?'active':''}" data-filter="${safe(c)}">${safe(c)}</button>`).join('');
-document.addEventListener('click',e=>{let x=e.target.closest('[data-close]');if(x)close(x.dataset.close);let rate=e.target.closest('[data-rate]');if(rate){e.preventDefault();e.stopPropagation();let ratedRecipe=recipes.find(x=>x.id===detail);let score=Number(rate.dataset.rate);if(ratedRecipe&&score>=1&&score<=5){ratedRecipe.rating=score;persist();render();showDetail(detail);notify('Puanın kaydedildi!');}return;}let v=e.target.closest('[data-view]');if(v){view=v.dataset.view;category='Tümü';render()}let c=e.target.closest('[data-category]');if(c){category=c.dataset.category;view='all';render()}let f=e.target.closest('[data-filter]');if(f){category=f.dataset.filter;render()}let fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();let r=recipes.find(x=>x.id===fav.dataset.fav);r.favorite=!r.favorite;persist();render()}let card=e.target.closest('[data-open]');if(card&&!e.target.closest('[data-fav]'))showDetail(card.dataset.open)});
-document.querySelectorAll('.backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)close(b.id)}));document.getElementById('search').addEventListener('input',render);document.getElementById('addBtn').onclick=()=>openForm();document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('tarifTheme',document.body.classList.contains('dark')?'dark':'light');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ Açık tema':'🌙 Koyu tema'};if(localStorage.getItem('tarifTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ Açık tema'}
+document.getElementById('rCategory').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');document.getElementById('chips').innerHTML=['Tümü',...CATS].map(c=>`<button class="chip ${c==='Tümü'?'active':''}" data-filter="${safe(c)}">${safe(c)}</button>`).join('');
+document.addEventListener('click',e=>{let x=e.target.closest('[data-close]');if(x)close(x.dataset.close);let rate=e.target.closest('[data-rate]');if(rate){e.preventDefault();e.stopPropagation();let ratedRecipe=recipes.find(x=>x.id===detail);let score=Number(rate.dataset.rate);if(ratedRecipe&&score>=1&&score<=5){ratedRecipe.rating=score;persist();render();showDetail(detail);notify('Puanın kaydedildi!');}return;}let v=e.target.closest('[data-view]');if(v){view=view==='favorites'?'all':'favorites';category='Tümü';document.getElementById('chips').scrollLeft=0;render()}let f=e.target.closest('[data-filter]');if(f){category=f.dataset.filter;render()}let fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();let r=recipes.find(x=>x.id===fav.dataset.fav);r.favorite=!r.favorite;persist();render()}let card=e.target.closest('[data-open]');if(card&&!e.target.closest('[data-fav]'))showDetail(card.dataset.open)});
+document.querySelectorAll('.backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)close(b.id)}));document.getElementById('search').addEventListener('input',render);document.getElementById('addBtn').onclick=()=>openForm();
 document.getElementById('recipeForm').onsubmit=async e=>{e.preventDefault();let file=document.getElementById('rPhoto').files[0];if(file){if(file.size>2*1024*1024){notify('Fotoğraf en fazla 2 MB olabilir.');return}photo=await new Promise(resolve=>{let rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.readAsDataURL(file)})}let old=editing?recipes.find(x=>x.id===editing):null;let r={id:editing||('r'+Date.now()),name:document.getElementById('rName').value.trim(),category:document.getElementById('rCategory').value,time:Number(document.getElementById('rTime').value)||0,servings:Number(document.getElementById('rServings').value)||0,ingredients:document.getElementById('rIngredients').value.trim(),instructions:document.getElementById('rInstructions').value.trim(),rating:Number(document.getElementById('rRating').value),favorite:old?old.favorite:false,photo:photo||(old&&old.photo?old.photo:autoFoodPhoto(document.getElementById('rName').value.trim(),document.getElementById('rCategory').value))};if(editing)recipes=recipes.map(x=>x.id===editing?r:x);else recipes.unshift(r);persist();close('formModal');render();notify('Tarifin kaydedildi!')};
 document.getElementById('deleteBtn').onclick=()=>{if(editing&&confirm('Bu tarifi silmek istediğine emin misin?')){recipes=recipes.filter(x=>x.id!==editing);persist();close('formModal');render();notify('Tarif silindi.')}};document.getElementById('editBtn').onclick=()=>{close('detailModal');openForm(detail)};
 document.getElementById('cookModeBtn').onclick=()=>showCookingMode(detail);document.getElementById('cookPrevBtn').onclick=()=>{if(cookStepIndex>0){cookStepIndex--;renderCookStep()}};document.getElementById('cookNextBtn').onclick=()=>{if(cookStepIndex<cookSteps.length){cookStepIndex++;renderCookStep();if(cookStepIndex===cookSteps.length)notify('Tarif tamamlandı! Afiyet olsun.')}};document.getElementById('timerStartBtn').onclick=startTimer;document.getElementById('timerPauseBtn').onclick=()=>pauseTimer();document.getElementById('timerResetBtn').onclick=resetTimer;document.getElementById('timerMinutes').addEventListener('change',()=>{if(!timerRunning)updateTimerFromInputs()});document.getElementById('timerSeconds').addEventListener('change',()=>{if(!timerRunning)updateTimerFromInputs()});
