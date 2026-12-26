@@ -261,7 +261,7 @@ h1{font-size:27px;letter-spacing:-.7px}
   <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0M16 5c4 .2 4 6 0 6m2 4c2 0 4 2 4 5"/></symbol>
 </svg>
 
-<section class="auth-gate" id="authGate" aria-labelledby="authHeading">
+<section class="auth-gate" id="authGate" hidden aria-labelledby="authHeading">
   <div class="auth-card">
     <div class="auth-brand"><svg class="icon" aria-hidden="true"><use href="#chef"/></svg><span>Lezzet Dünyam</span></div>
     <h2 id="authHeading">Tarif dünyana hoş geldin</h2>
@@ -290,7 +290,7 @@ h1{font-size:27px;letter-spacing:-.7px}
   </div>
 </section>
 
-<div class="wrap" id="appShell" hidden>
+<div class="wrap" id="appShell">
 <header>
   <div class="brand"><svg class="icon" aria-hidden="true"><use href="#chef"/></svg><h1>Lezzet Dünyam</h1></div>
   <label class="search">
@@ -311,7 +311,7 @@ h1{font-size:27px;letter-spacing:-.7px}
       </div>
     </details>
     <input hidden type="file" id="importFile" accept="application/json">
-    <div class="account-chip"><span class="account-email" id="accountEmail"></span><button class="btn" id="signOutBtn" type="button">Çıkış</button></div>
+    <div class="account-chip"><span class="account-email" id="accountEmail">Ziyaretçi</span><button class="btn" id="accountBtn" type="button">Giriş / Üye ol</button><button class="btn" id="signOutBtn" type="button" hidden>Çıkış</button></div>
   </div>
 </header>
 <main>
@@ -2757,6 +2757,21 @@ function showAppForUser(user) {
   appShell.hidden = false;
   accountEmail.textContent = user.email || 'Hesabım';
   accountEmail.title = user.email || '';
+  document.getElementById('accountBtn').hidden = true;
+  document.getElementById('signOutBtn').hidden = false;
+  if (!appHasRendered) {
+    render();
+    appHasRendered = true;
+  }
+}
+function showGuestApp() {
+  activeUser = null;
+  authGate.hidden = true;
+  appShell.hidden = false;
+  accountEmail.textContent = 'Ziyaretçi';
+  accountEmail.title = 'Üye olmadan kullanım';
+  document.getElementById('accountBtn').hidden = !authClient;
+  document.getElementById('signOutBtn').hidden = true;
   if (!appHasRendered) {
     render();
     appHasRendered = true;
@@ -2778,6 +2793,7 @@ async function saveUserProfile(user) {
   if (error) console.warn('Profil kaydedilemedi:', error.message);
 }
 
+document.getElementById('accountBtn').addEventListener('click', showLoginGate);
 document.getElementById('authLoginTab').addEventListener('click', () => setAuthMode('login'));
 document.getElementById('authSignupTab').addEventListener('click', () => setAuthMode('signup'));
 
@@ -2844,9 +2860,7 @@ document.getElementById('signOutBtn').addEventListener('click', async () => {
     showAuthStatus('Çıkış yapılamadı. Yeniden dene.', true);
     return;
   }
-  showAuthStatus('Oturum kapatıldı.');
-  setAuthRoute('login');
-  showLoginGate();
+  showGuestApp();
 });
 
 authClient?.auth.onAuthStateChange((event, session) => {
@@ -2855,8 +2869,7 @@ authClient?.auth.onAuthStateChange((event, session) => {
     showAppForUser(session.user);
     Promise.resolve().then(() => saveUserProfile(session.user));
   } else if (event === 'SIGNED_OUT') {
-    setAuthRoute('login');
-    showLoginGate();
+    showGuestApp();
   }
 });
 
@@ -2868,8 +2881,7 @@ async function checkProtectedRoute() {
     if (currentAuthRoute() !== 'app') setAuthRoute('app');
     showAppForUser(data.user);
   } else {
-    if (currentAuthRoute() !== 'login') setAuthRoute('login');
-    showLoginGate();
+    showGuestApp();
   }
 }
 window.addEventListener('popstate', checkProtectedRoute);
@@ -2879,9 +2891,8 @@ window.addEventListener('popstate', checkProtectedRoute);
     if (!authClient) throw new Error('Supabase kitaplığı yüklenemedi.');
     await checkProtectedRoute();
   } catch (error) {
-    showLoginGate();
-    showAuthStatus('Giriş hizmetine bağlanılamadı. İnternet bağlantını kontrol edip sayfayı yenile.', true);
-    console.error(error);
+    showGuestApp();
+    console.error('Hesap hizmeti kullanılamıyor; site ziyaretçi olarak açıldı.', error);
   }
 })();
 
