@@ -2710,7 +2710,7 @@ document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.string
 
 const SUPABASE_URL = 'https://ucvbwmppaxswqgnvxueq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Np3bAtKHkpGpTDhlXksyhw_97W7DmmR';
-const authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const authClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 
 const authGate = document.getElementById('authGate');
 const appShell = document.getElementById('appShell');
@@ -2849,7 +2849,7 @@ document.getElementById('signOutBtn').addEventListener('click', async () => {
   showLoginGate();
 });
 
-authClient.auth.onAuthStateChange((event, session) => {
+authClient?.auth.onAuthStateChange((event, session) => {
   if (event === 'SIGNED_IN' && session?.user) {
     setAuthRoute('app');
     showAppForUser(session.user);
@@ -2861,6 +2861,7 @@ authClient.auth.onAuthStateChange((event, session) => {
 });
 
 async function checkProtectedRoute() {
+  if (!authClient) return;
   const { data, error } = await authClient.auth.getUser();
   if (error && !data?.user) console.warn('Oturum kontrolü:', error.message);
   if (data?.user) {
@@ -2875,7 +2876,7 @@ window.addEventListener('popstate', checkProtectedRoute);
 
 (async function initializeSupabaseAuth() {
   try {
-    if (!window.supabase?.createClient) throw new Error('Supabase kitaplığı yüklenemedi.');
+    if (!authClient) throw new Error('Supabase kitaplığı yüklenemedi.');
     await checkProtectedRoute();
   } catch (error) {
     showLoginGate();
