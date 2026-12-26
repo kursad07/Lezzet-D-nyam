@@ -194,7 +194,7 @@ h1{font-size:27px;letter-spacing:-.7px}
   .toast.show{transform:translateY(0)}
 }
 @media(max-width:360px){.right{width:100%;margin-left:0}.right .btn{flex:1}}
-.rating-panel{margin:17px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 45%,var(--panel))}.rating-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.rating-heading span,.rating-note{color:var(--muted);font-size:12px}.rating-buttons{display:flex;gap:8px;margin-top:9px}.rating-button{width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:28px;line-height:1;cursor:pointer;touch-action:manipulation;transition:background .12s,border-color .12s,color .12s}.rating-button.selected{color:var(--rating,var(--accent));background:var(--soft);border-color:var(--accent)}.rating-button:hover,.rating-button:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:1px}.rating-note{margin:8px 0 0}@media(max-width:600px){.rating-panel{padding:12px}.rating-button{width:48px;height:48px;font-size:29px;flex:1;max-width:58px}}
+.portion-panel,.reviews-panel{margin:17px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.portion-heading,.reviews-heading,.review-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.portion-heading span,.portion-note,.review-form-foot span,.reviews-heading span{font-size:12px;color:var(--muted)}.portion-panel label,.reviews-panel label{display:block;margin:12px 0 7px;font-size:13px;font-weight:650}.portion-controls{display:flex;align-items:center;gap:9px}.portion-controls input{width:90px;text-align:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:9px;font:inherit}.portion-step{width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:22px}.portion-note{margin:8px 0 0}.reviews-heading h4{margin:0}.reviews-panel textarea{width:100%;resize:vertical;min-height:82px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}.review-form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.review-list{margin-top:13px}.review-item{padding:12px 0;border-top:1px solid var(--line)}.review-meta strong{font-size:13px}.review-meta span{font-size:11px;color:var(--muted)}.review-item p,.no-reviews{margin:6px 0 0;white-space:pre-wrap;color:var(--muted);font-size:14px}.no-reviews{font-size:13px}@media(max-width:600px){.portion-panel,.reviews-panel{padding:12px}.portion-controls input{width:76px}.review-form-foot{align-items:flex-start;flex-direction:column}.review-form-foot .btn{width:100%;min-height:43px}}.rating-panel{margin:17px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 45%,var(--panel))}.rating-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.rating-heading span,.rating-note{color:var(--muted);font-size:12px}.rating-buttons{display:flex;gap:8px;margin-top:9px}.rating-button{width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:28px;line-height:1;cursor:pointer;touch-action:manipulation;transition:background .12s,border-color .12s,color .12s}.rating-button.selected{color:var(--rating,var(--accent));background:var(--soft);border-color:var(--accent)}.rating-button:hover,.rating-button:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:1px}.rating-note{margin:8px 0 0}@media(max-width:600px){.rating-panel{padding:12px}.rating-button{width:48px;height:48px;font-size:29px;flex:1;max-width:58px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -2473,7 +2473,55 @@ function render() {
     </article>`).join('');
 }
 function openForm(id=null){editing=id;photo='';document.getElementById('recipeForm').reset();document.getElementById('formTitle').textContent=id?'Tarifi düzenle':'Yeni tarif ekle';document.getElementById('deleteBtn').style.display=id?'inline-block':'none';if(id){let r=recipes.find(x=>x.id===id);if(!r)return;let categorySelect=document.getElementById('rCategory');if(r.category&&!CATS.includes(r.category)){let legacy=document.createElement('option');legacy.value=r.category;legacy.textContent=r.category+' (mevcut tarif)';legacy.hidden=true;categorySelect.appendChild(legacy);}document.getElementById('rName').value=r.name;categorySelect.value=r.category;document.getElementById('rTime').value=r.time||'';document.getElementById('rServings').value=r.servings||'';document.getElementById('rIngredients').value=r.ingredients;document.getElementById('rInstructions').value=r.instructions;document.getElementById('rRating').value=r.rating||0;photo=r.photo||'';}document.getElementById('formModal').classList.add('show');}
-function showDetail(id){let r=recipes.find(x=>x.id===id);if(!r)return;detail=id;document.getElementById('detailTitle').textContent=r.name;document.getElementById('detailContent').innerHTML=`${recipeImage(r, true)}<div class="detailmeta"><span>${safe(r.category)}</span><span>⏱ ${r.time||'—'} dk</span><span>👥 ${r.servings||'—'} kişilik</span><span class="stars">${star(Number(r.rating)||0)}</span></div><div class="rating-panel"><div class="rating-heading"><strong>Bu tarife puan ver</strong><span>${Number(r.rating)||0}/5 yıldız</span></div><div class="rating-buttons" role="group" aria-label="Tarif puanı">${[1,2,3,4,5].map(n=>`<button type="button" class="rating-button ${n<=(Number(r.rating)||0)?'selected':''}" data-rate="${n}" aria-label="${n} yıldız" aria-pressed="${n===(Number(r.rating)||0)}">★</button>`).join('')}</div><p class="rating-note">${Number(r.rating)>0?'Puanın kaydedildi. Başka bir puan seçebilirsin.':'Beğenini yıldızlardan birine dokunarak paylaş.'}</p></div><div class="section"><h4>Malzemeler</h4><p>${safe(r.ingredients)}</p></div><div class="section"><h4>Yapılışı</h4><p>${safe(r.instructions)}</p></div>`;document.getElementById('detailModal').classList.add('show');}
+function scaledIngredientText(text, baseServings, targetServings){
+ const base=Number(baseServings)>0?Number(baseServings):1;
+ const target=Number(targetServings)>0?Number(targetServings):base;
+ const factor=target/base;
+ return String(text||'').replace(/\d+(?:[.,]\d+)?(?:\/\d+)?/g, token=>{
+  let value;
+  if(token.includes('/')){const parts=token.split('/').map(Number);value=parts[1]?parts[0]/parts[1]:parts[0];}
+  else value=Number(token.replace(',','.'));
+  if(!Number.isFinite(value))return token;
+  const scaled=value*factor;
+  return String(Number(scaled.toFixed(2))).replace('.',',');
+ });
+}
+function showDetail(id){
+ let r=recipes.find(x=>x.id===id);if(!r)return;
+ detail=id;
+ const base=Number(r.servings)>0?Number(r.servings):1;
+ const reviews=Array.isArray(r.reviews)?r.reviews:[];
+ document.getElementById('detailTitle').textContent=r.name;
+ document.getElementById('detailContent').innerHTML=`${recipeImage(r, true)}
+ <div class="detailmeta"><span>${safe(r.category)}</span><span>⏱ ${r.time||'—'} dk</span><span>👥 ${r.servings||'—'} kişilik</span><span class="stars">${star(Number(r.rating)||0)}</span></div>
+ <div class="rating-panel"><div class="rating-heading"><strong>Bu tarife puan ver</strong><span>${Number(r.rating)||0}/5 yıldız</span></div><div class="rating-buttons" role="group" aria-label="Tarif puanı">${[1,2,3,4,5].map(n=>`<button type="button" class="rating-button ${n<=(Number(r.rating)||0)?'selected':''}" data-rate="${n}" aria-label="${n} yıldız" aria-pressed="${n===(Number(r.rating)||0)}">★</button>`).join('')}</div><p class="rating-note">${Number(r.rating)>0?'Puanın kaydedildi. Başka bir puan seçebilirsin.':'Beğenini yıldızlardan birine dokunarak paylaş.'}</p></div>
+ <div class="portion-panel"><div class="portion-heading"><strong>🍽️ Porsiyonu ayarla</strong><span>Malzemeler otomatik hesaplanır</span></div><label for="portionCount">Kaç kişilik hazırlayacaksın?</label><div class="portion-controls"><button type="button" class="portion-step" data-portion-step="-1" aria-label="Bir porsiyon azalt">−</button><input id="portionCount" type="number" min="1" max="100" step="1" value="${base}" inputmode="numeric"><button type="button" class="portion-step" data-portion-step="1" aria-label="Bir porsiyon artır">+</button></div><p class="portion-note">Orijinal tarif: ${base} kişilik</p></div>
+ <div class="section"><h4>Malzemeler</h4><p id="scaledIngredients">${safe(r.ingredients)}</p></div>
+ <div class="section"><h4>Yapılışı</h4><p>${safe(r.instructions)}</p></div>
+ <section class="reviews-panel"><div class="reviews-heading"><h4>💬 Tarif yorumları</h4><span>${reviews.length} yorum</span></div>
+ <form id="reviewForm"><label for="reviewText">Bu tarifi denediysen yorumunu yaz</label><textarea id="reviewText" maxlength="500" rows="3" required placeholder="Tarifle ilgili deneyimini paylaş..."></textarea><div class="review-form-foot"><span>En fazla 500 karakter</span><button class="btn primary" type="submit">Yorumu kaydet</button></div></form>
+ <div class="review-list">${reviews.length?reviews.map(v=>`<article class="review-item"><div class="review-meta"><strong>Tarif takipçisi</strong><span>${safe(v.date||'')}</span></div><p>${safe(v.text||'')}</p></article>`).join(''):'<p class="no-reviews">Henüz yorum yok. İlk yorumu sen ekleyebilirsin.</p>'}</div></section>`;
+ const portionInput=document.getElementById('portionCount');
+ const updatePortion=()=>{
+  const target=Math.max(1,Math.min(100,Math.round(Number(portionInput.value)||base)));
+  portionInput.value=target;
+  document.getElementById('scaledIngredients').textContent=scaledIngredientText(r.ingredients,base,target);
+ };
+ portionInput.addEventListener('input',updatePortion);
+ document.getElementById('detailContent').querySelectorAll('[data-portion-step]').forEach(btn=>btn.addEventListener('click',()=>{
+  portionInput.value=Math.max(1,Math.min(100,(Number(portionInput.value)||base)+Number(btn.dataset.portionStep)));
+  updatePortion();
+ }));
+ document.getElementById('reviewForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const textValue=document.getElementById('reviewText').value.trim();
+  if(!textValue)return;
+  if(!Array.isArray(r.reviews))r.reviews=[];
+  r.reviews.push({text:textValue,date:new Date().toLocaleDateString('tr-TR')});
+  persist();showDetail(id);notify('Yorumun kaydedildi!');
+ });
+ document.getElementById('detailModal').classList.add('show');
+}
 let cookRecipeId=null,cookSteps=[],cookStepIndex=0,timerInterval=null,timerEndAt=0,timerRemainingMs=0,timerRunning=false,timerRecipeId=null,timerStatesByRecipe={};
 function getInstructionSteps(instructions){let raw=String(instructions||'').trim();if(!raw)return ['Bu tarif için henüz yapılış adımı eklenmemiş.'];let lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(lines.length===1){let numbered=lines[0].split(/\s+(?=\d+[.)]\s+)/);if(numbered.length>1)lines=numbered;else{let sentences=lines[0].split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])/);if(sentences.length>1)lines=sentences;}}return lines.map(x=>x.replace(/^\s*(?:\d+\s*[.)-]\s*)/,'').trim()).filter(Boolean);}
 function renderCookStep(){let total=cookSteps.length,finished=cookStepIndex>=total;document.getElementById('cookStepLabel').textContent=finished?'TAMAMLANDI':`ADIM ${cookStepIndex+1} / ${total}`;document.getElementById('cookProgressBar').style.width=(finished?100:((cookStepIndex+1)/Math.max(total,1))*100)+'%';let card=document.getElementById('cookStepCard');card.classList.toggle('done',finished);document.getElementById('cookStepText').textContent=finished?'🎉 Tarif tamamlandı! Afiyet olsun!':cookSteps[cookStepIndex];document.getElementById('cookPrevBtn').disabled=cookStepIndex===0;document.getElementById('cookNextBtn').disabled=finished;document.getElementById('cookNextBtn').textContent=cookStepIndex===total-1?'Tarifi tamamla ✓':'Sonraki adım →';}
