@@ -195,6 +195,34 @@ h1{font-size:27px;letter-spacing:-.7px}
 }
 @media(max-width:360px){.right{width:100%;margin-left:0}.right .btn{flex:1}}
 .portion-panel,.reviews-panel{margin:17px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.portion-heading,.reviews-heading,.review-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.portion-heading span,.portion-note,.review-form-foot span,.reviews-heading span{font-size:12px;color:var(--muted)}.portion-panel label,.reviews-panel label{display:block;margin:12px 0 7px;font-size:13px;font-weight:650}.portion-controls{display:flex;align-items:center;gap:9px}.portion-controls input{width:90px;text-align:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:9px;font:inherit}.portion-step{width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:22px}.portion-note{margin:8px 0 0}.reviews-heading h4{margin:0}.reviews-panel textarea{width:100%;resize:vertical;min-height:82px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}.review-form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.review-list{margin-top:13px}.review-item{padding:12px 0;border-top:1px solid var(--line)}.review-meta strong{font-size:13px}.review-meta span{font-size:11px;color:var(--muted)}.review-item p,.no-reviews{margin:6px 0 0;white-space:pre-wrap;color:var(--muted);font-size:14px}.no-reviews{font-size:13px}@media(max-width:600px){.portion-panel,.reviews-panel{padding:12px}.portion-controls input{width:76px}.review-form-foot{align-items:flex-start;flex-direction:column}.review-form-foot .btn{width:100%;min-height:43px}}.rating-panel{margin:17px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 45%,var(--panel))}.rating-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.rating-heading span,.rating-note{color:var(--muted);font-size:12px}.rating-buttons{display:flex;gap:8px;margin-top:9px}.rating-button{width:46px;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:28px;line-height:1;cursor:pointer;touch-action:manipulation;transition:background .12s,border-color .12s,color .12s}.rating-button.selected{color:var(--rating,var(--accent));background:var(--soft);border-color:var(--accent)}.rating-button:hover,.rating-button:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:1px}.rating-note{margin:8px 0 0}@media(max-width:600px){.rating-panel{padding:12px}.rating-button{width:48px;height:48px;font-size:29px;flex:1;max-width:58px}}
+
+/* Alışveriş listesi ve gelişmiş filtreler */
+.filter-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:-9px 0 22px}
+.advanced-filters[hidden]{display:none}
+.advanced-filters{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.advanced-filters .field select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--bg);color:var(--text);font:inherit}
+.filter-photo{display:flex;align-items:center;gap:8px;min-height:42px;color:var(--muted);font-size:13px}
+.filter-photo input{width:17px;height:17px;accent-color:var(--accent)}
+.filter-actions{display:flex;justify-content:flex-end}
+.ingredient-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ingredient-heading h4{margin:0}
+.ingredient-heading .btn{font-size:12px;padding:7px 10px}
+.shopping-modal{width:min(680px,100%)}
+.shopping-note{margin:-5px 0 13px;color:var(--muted);font-size:13px}
+.shopping-add{display:flex;gap:8px;margin:10px 0 16px}
+.shopping-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);font:inherit}
+.shopping-list{display:grid;gap:8px}
+.shopping-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.shopping-item label{display:flex;align-items:flex-start;gap:10px;min-width:0;cursor:pointer}
+.shopping-item input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.shopping-item label span{overflow-wrap:anywhere}
+.shopping-item.checked label span{text-decoration:line-through;color:var(--muted)}
+.shopping-item small{grid-column:1;color:var(--muted);font-size:11px;margin-left:28px}
+.shopping-item button{grid-column:2;grid-row:1/3;color:var(--muted);font-size:12px;padding:7px}
+.shopping-item button:hover{color:var(--accent)}
+.shopping-empty{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:760px){.advanced-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.filter-wrap{margin:-5px 0 18px}.advanced-filters{grid-template-columns:1fr;padding:12px}.filter-actions .btn{width:100%;min-height:42px}.ingredient-heading{align-items:flex-start;flex-direction:column}.ingredient-heading .btn{width:100%;min-height:42px}.shopping-add .btn{min-height:43px}.shopping-item{padding:10px}.shopping-modal .mfoot{flex-direction:column;align-items:stretch}.shopping-modal .mfoot>.btn,.shopping-modal .mfoot .right,.shopping-modal .mfoot .right .btn{width:100%;margin:0}.shopping-modal .mfoot .right{margin:0}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -236,14 +264,26 @@ h1{font-size:27px;letter-spacing:-.7px}
     <div class="tools">
       <button data-view="favorites" aria-pressed="false"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg>Favorilerim <span class="count" id="favCount">0</span></button>
       <button id="suggestBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c5 0 9 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5m4-5C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg>Ne pişirsem?</button>
+      <button id="shoppingBtn" aria-haspopup="dialog">🛒 Alışveriş listem <span class="count" id="shoppingCount">0</span></button>
     </div>
   </div>
   <nav class="chips" id="chips" aria-label="Tarif kategorileri"></nav>
+  <section class="filter-wrap" aria-label="Gelişmiş tarif filtreleri">
+    <button class="btn" id="advancedFilterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters">⚙️ Gelişmiş filtreler</button>
+    <div class="advanced-filters" id="advancedFilters" hidden>
+      <div class="field"><label for="filterMaxTime">En fazla hazırlama süresi</label><select id="filterMaxTime"><option value="0">Süre sınırı yok</option><option value="15">15 dakika</option><option value="30">30 dakika</option><option value="60">60 dakika</option><option value="120">120 dakika</option></select></div>
+      <div class="field"><label for="filterMinRating">En az puan</label><select id="filterMinRating"><option value="0">Tüm puanlar</option><option value="3">3 yıldız</option><option value="4">4 yıldız</option><option value="5">5 yıldız</option></select></div>
+      <div class="field"><label for="filterSort">Sıralama</label><select id="filterSort"><option value="default">Varsayılan</option><option value="name">İsme göre (A–Z)</option><option value="time">En kısa süre</option><option value="rating">En yüksek puan</option></select></div>
+      <label class="filter-photo"><input type="checkbox" id="filterHasPhoto"> Fotoğraflı tarifler</label>
+      <div class="filter-actions"><button class="btn" id="resetAdvancedFilters" type="button">Filtreleri sıfırla</button></div>
+    </div>
+  </section>
   <div id="recipeGrid" class="grid"></div>
 </main>
 </div>
 <div class="backdrop" id="formModal"><div class="modal"><div class="mhead"><h3 id="formTitle">Yeni tarif ekle</h3><button class="close" data-close="formModal">×</button></div><form id="recipeForm"><div class="formgrid"><div class="field"><label>Tarif adı *</label><input id="rName" required maxlength="80" placeholder="Örn. Mercimek çorbası"></div><div class="field"><label>Kategori</label><select id="rCategory"></select></div><div class="field"><label>Hazırlama süresi (dk)</label><input id="rTime" type="number" min="0" max="1440" placeholder="30"></div><div class="field"><label>Kaç kişilik?</label><input id="rServings" type="number" min="1" max="100" placeholder="4"></div><div class="field full"><label>Malzemeler *</label><textarea id="rIngredients" required placeholder="Her malzemeyi ayrı satıra yaz."></textarea><span class="hint">Her malzemeyi ayrı bir satıra yaz.</span></div><div class="field full"><label>Yapılışı *</label><textarea id="rInstructions" required placeholder="Tarifin hazırlanışını adım adım yaz..."></textarea></div><div class="field"><label>Puanın</label><select id="rRating"><option value="0">Henüz puanlamadım</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div><div class="field"><label>Fotoğraf ekle</label><input id="rPhoto" type="file" accept="image/*"><span class="hint">En fazla 2 MB. Bilgisayarında saklanır.</span></div></div><div class="mfoot"><button type="button" class="btn" id="deleteBtn" style="display:none">Tarifi sil</button><div class="right"><button type="button" class="btn" data-close="formModal">Vazgeç</button><button class="btn primary">Kaydet</button></div></div></form></div></div>
-<div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="cookModal"><div class="modal cook-modal"><div class="mhead"><h3 id="cookTitle">👨‍🍳 Mutfak Modu</h3><button class="close" data-close="cookModal" aria-label="Mutfak modunu kapat">×</button></div><p class="cook-intro" id="cookRecipeInfo">Tarifini adım adım takip et.</p><div class="cook-step-label" id="cookStepLabel">ADIM 1</div><div class="cook-progress"><div id="cookProgressBar"></div></div><div class="cook-step-card" id="cookStepCard"><p id="cookStepText"></p></div><div class="cook-navigation"><button class="btn" id="cookPrevBtn">← Önceki</button><button class="btn primary" id="cookNextBtn">Sonraki adım →</button></div><div class="cook-timer"><h4 id="timerHeading">⏱️ Tarif sayacı</h4><div class="timer-display" id="timerDisplay">00:00</div><div class="timer-fields"><label>Dakika<input id="timerMinutes" type="number" min="0" max="999" value="0" inputmode="numeric"></label><label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div><div class="timer-buttons"><button class="btn primary" id="timerStartBtn">▶ Başlat</button><button class="btn" id="timerPauseBtn">Ⅱ Duraklat</button><button class="btn" id="timerResetBtn">↺ Sıfırla</button></div><p class="cook-tip" id="cookTimerTip">Sayaç, seçtiğin tarifin kendine ait süresiyle başlar.</p></div></div></div><div class="toast" id="toast"></div>
+<div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="shoppingModal"><div class="modal shopping-modal" role="dialog" aria-modal="true" aria-labelledby="shoppingTitle"><div class="mhead"><h3 id="shoppingTitle">🛒 Alışveriş Listem</h3><button class="close" data-close="shoppingModal" aria-label="Alışveriş listesini kapat">×</button></div><p class="shopping-note" id="shoppingListMeta">Alışveriş için gerekenleri burada takip edebilirsin.</p><form id="shoppingAddForm" class="shopping-add"><input id="shoppingNewItem" maxlength="120" required placeholder="Listeye ürün ekle..." aria-label="Alışveriş listesine ürün ekle"><button class="btn primary" type="submit">Ekle</button></form><div id="shoppingList" class="shopping-list"></div><div class="mfoot"><button class="btn" id="clearCheckedShopping" type="button">Tamamlananları kaldır</button><div class="right"><button class="btn" data-close="shoppingModal" type="button">Kapat</button></div></div></div></div>
+<div class="backdrop" id="cookModal"><div class="modal cook-modal"><div class="mhead"><h3 id="cookTitle">👨‍🍳 Mutfak Modu</h3><button class="close" data-close="cookModal" aria-label="Mutfak modunu kapat">×</button></div><p class="cook-intro" id="cookRecipeInfo">Tarifini adım adım takip et.</p><div class="cook-step-label" id="cookStepLabel">ADIM 1</div><div class="cook-progress"><div id="cookProgressBar"></div></div><div class="cook-step-card" id="cookStepCard"><p id="cookStepText"></p></div><div class="cook-navigation"><button class="btn" id="cookPrevBtn">← Önceki</button><button class="btn primary" id="cookNextBtn">Sonraki adım →</button></div><div class="cook-timer"><h4 id="timerHeading">⏱️ Tarif sayacı</h4><div class="timer-display" id="timerDisplay">00:00</div><div class="timer-fields"><label>Dakika<input id="timerMinutes" type="number" min="0" max="999" value="0" inputmode="numeric"></label><label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div><div class="timer-buttons"><button class="btn primary" id="timerStartBtn">▶ Başlat</button><button class="btn" id="timerPauseBtn">Ⅱ Duraklat</button><button class="btn" id="timerResetBtn">↺ Sıfırla</button></div><p class="cook-tip" id="cookTimerTip">Sayaç, seçtiğin tarifin kendine ait süresiyle başlar.</p></div></div></div><div class="toast" id="toast"></div>
 <script>
 const themeBtn = document.getElementById('themeBtn');
 function applyTheme(dark) {
@@ -2393,6 +2433,26 @@ function handleImageError(event) {
 grid.addEventListener('error', handleImageError, true);
 document.getElementById('detailContent').addEventListener('error', handleImageError, true);
 
+function readShoppingList(){
+ try{const saved=JSON.parse(localStorage.getItem('lezzetDunyamShoppingList')||'[]');return Array.isArray(saved)?saved.filter(x=>x&&typeof x.text==='string').map((x,i)=>({id:String(x.id||('shop-'+i+'-'+Date.now())),text:String(x.text),recipe:String(x.recipe||''),checked:!!x.checked})):[];}catch{return [];}
+}
+let shoppingItems=readShoppingList();
+function updateShoppingCount(){const badge=document.getElementById('shoppingCount');if(badge)badge.textContent=shoppingItems.filter(x=>!x.checked).length;}
+function persistShoppingList(){try{localStorage.setItem('lezzetDunyamShoppingList',JSON.stringify(shoppingItems));}catch{notify('Alışveriş listesi kaydedilemedi. Tarayıcı depolama alanını kontrol et.');}updateShoppingCount();}
+function renderShoppingList(){
+ const host=document.getElementById('shoppingList');if(!host)return;
+ const remaining=shoppingItems.filter(x=>!x.checked).length;
+ document.getElementById('shoppingListMeta').textContent=shoppingItems.length?remaining+' ürün bekliyor · '+(shoppingItems.length-remaining)+' ürün tamamlandı':'Malzemeleri tariflerden ekleyebilir veya kendin yazabilirsin.';
+ host.innerHTML=shoppingItems.length?shoppingItems.map(item=>`<article class="shopping-item ${item.checked?'checked':''}"><label><input type="checkbox" data-shopping-toggle="${safe(item.id)}" ${item.checked?'checked':''}><span>${safe(item.text)}</span></label><small>${safe(item.recipe||'Elle eklendi')}</small><button type="button" data-shopping-remove="${safe(item.id)}" aria-label="${safe(item.text)} listesinden kaldır">Sil</button></article>`).join(''):'<div class="shopping-empty">Listen henüz boş. Bir tarifin malzemelerini alışveriş listene ekleyebilirsin.</div>';
+ updateShoppingCount();
+}
+function addShoppingIngredients(text,recipeName=''){
+ const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);let added=0;
+ lines.forEach(line=>{const key=line.toLocaleLowerCase('tr');const exists=shoppingItems.some(x=>x.text.trim().toLocaleLowerCase('tr')===key&&(x.recipe||'')===recipeName);if(!exists){shoppingItems.push({id:'shop-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),text:line,recipe:recipeName,checked:false});added++;}});
+ if(added){persistShoppingList();renderShoppingList();}return added;
+}
+
+
 function render() {
   // Eski yerel kayıtlarda eksik kalan ek sosları geri ekle.
   let ekSosGeriEklendi = false;
@@ -2436,9 +2496,19 @@ function render() {
 
   const q = document.getElementById('search').value.toLocaleLowerCase('tr');
   const favorites = view === 'favorites';
+  const maxTime=Number(document.getElementById('filterMaxTime').value)||0;
+  const minRating=Number(document.getElementById('filterMinRating').value)||0;
+  const photoOnly=document.getElementById('filterHasPhoto').checked;
+  const sortMode=document.getElementById('filterSort').value;
   const list = recipes.filter(r => (!favorites || r.favorite)
     && (!category || r.category === category)
-    && (!q || (r.name+' '+r.ingredients+' '+r.category).toLocaleLowerCase('tr').includes(q)));
+    && (!q || (r.name+' '+r.ingredients+' '+r.category).toLocaleLowerCase('tr').includes(q))
+    && (!maxTime || (Number(r.time)>0 && Number(r.time)<=maxTime))
+    && (Number(r.rating)||0)>=minRating
+    && (!photoOnly || !!r.photo || photographedRecipes.has(r.id)));
+  if(sortMode==='name') list.sort((a,b)=>(a.name||'').localeCompare(b.name||'','tr'));
+  if(sortMode==='time') list.sort((a,b)=>(Number(a.time)>0?Number(a.time):Infinity)-(Number(b.time)>0?Number(b.time):Infinity));
+  if(sortMode==='rating') list.sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0));
   document.getElementById('favCount').textContent = recipes.filter(r => r.favorite).length;
   const favButton = document.querySelector('[data-view="favorites"]');
   favButton.classList.toggle('active', favorites);
@@ -2496,7 +2566,7 @@ function showDetail(id){
  <div class="detailmeta"><span>${safe(r.category)}</span><span>⏱ ${r.time||'—'} dk</span><span>👥 ${r.servings||'—'} kişilik</span><span class="stars">${star(Number(r.rating)||0)}</span></div>
  <div class="rating-panel"><div class="rating-heading"><strong>Bu tarife puan ver</strong><span>${Number(r.rating)||0}/5 yıldız</span></div><div class="rating-buttons" role="group" aria-label="Tarif puanı">${[1,2,3,4,5].map(n=>`<button type="button" class="rating-button ${n<=(Number(r.rating)||0)?'selected':''}" data-rate="${n}" aria-label="${n} yıldız" aria-pressed="${n===(Number(r.rating)||0)}">★</button>`).join('')}</div><p class="rating-note">${Number(r.rating)>0?'Puanın kaydedildi. Başka bir puan seçebilirsin.':'Beğenini yıldızlardan birine dokunarak paylaş.'}</p></div>
  <div class="portion-panel"><div class="portion-heading"><strong>🍽️ Porsiyonu ayarla</strong><span>Malzemeler otomatik hesaplanır</span></div><label for="portionCount">Kaç kişilik hazırlayacaksın?</label><div class="portion-controls"><button type="button" class="portion-step" data-portion-step="-1" aria-label="Bir porsiyon azalt">−</button><input id="portionCount" type="number" min="1" max="100" step="1" value="${base}" inputmode="numeric"><button type="button" class="portion-step" data-portion-step="1" aria-label="Bir porsiyon artır">+</button></div><p class="portion-note">Orijinal tarif: ${base} kişilik</p></div>
- <div class="section"><h4>Malzemeler</h4><p id="scaledIngredients">${safe(r.ingredients)}</p></div>
+ <div class="section"><div class="ingredient-heading"><h4>Malzemeler</h4><button type="button" class="btn" id="addIngredientsBtn">🛒 Malzemeleri listeye ekle</button></div><p id="scaledIngredients">${safe(r.ingredients)}</p></div>
  <div class="section"><h4>Yapılışı</h4><p>${safe(r.instructions)}</p></div>
  <section class="reviews-panel"><div class="reviews-heading"><h4>💬 Tarif yorumları</h4><span>${reviews.length} yorum</span></div>
  <form id="reviewForm"><label for="reviewText">Bu tarifi denediysen yorumunu yaz</label><textarea id="reviewText" maxlength="500" rows="3" required placeholder="Tarifle ilgili deneyimini paylaş..."></textarea><div class="review-form-foot"><span>En fazla 500 karakter</span><button class="btn primary" type="submit">Yorumu kaydet</button></div></form>
@@ -2508,6 +2578,11 @@ function showDetail(id){
   document.getElementById('scaledIngredients').textContent=scaledIngredientText(r.ingredients,base,target);
  };
  portionInput.addEventListener('input',updatePortion);
+  document.getElementById('addIngredientsBtn').addEventListener('click',()=>{
+   const target=Math.max(1,Math.min(100,Math.round(Number(portionInput.value)||base)));
+   const added=addShoppingIngredients(scaledIngredientText(r.ingredients,base,target),r.name);
+   notify(added?added+' malzeme alışveriş listene eklendi.':'Bu tarifin malzemeleri zaten listende.');
+  });
  document.getElementById('detailContent').querySelectorAll('[data-portion-step]').forEach(btn=>btn.addEventListener('click',()=>{
   portionInput.value=Math.max(1,Math.min(100,(Number(portionInput.value)||base)+Number(btn.dataset.portionStep)));
   updatePortion();
@@ -2537,6 +2612,16 @@ function startTimer(){if(timerRunning)return;if(timerRemainingMs<=0)updateTimerF
 function resetTimer(){pauseTimer(true);updateTimerFromInputs();notify('Sayaç sıfırlandı.');}
 function close(id){document.getElementById(id).classList.remove('show')}
 document.getElementById('rCategory').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');document.getElementById('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===category?'active':''}" data-filter="${safe(c)}">${safe(c)}</button>`).join('');
+
+document.getElementById('shoppingBtn').onclick=()=>{renderShoppingList();document.getElementById('shoppingModal').classList.add('show');};
+document.getElementById('shoppingAddForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('shoppingNewItem');const value=field.value.trim();if(!value)return;addShoppingIngredients(value,'');field.value='';notify('Ürün alışveriş listene eklendi.');});
+document.getElementById('shoppingList').addEventListener('change',e=>{const box=e.target.closest('[data-shopping-toggle]');if(!box)return;const item=shoppingItems.find(x=>x.id===box.dataset.shoppingToggle);if(item){item.checked=box.checked;persistShoppingList();renderShoppingList();}});
+document.getElementById('shoppingList').addEventListener('click',e=>{const btn=e.target.closest('[data-shopping-remove]');if(!btn)return;shoppingItems=shoppingItems.filter(x=>x.id!==btn.dataset.shoppingRemove);persistShoppingList();renderShoppingList();});
+document.getElementById('clearCheckedShopping').onclick=()=>{const before=shoppingItems.length;shoppingItems=shoppingItems.filter(x=>!x.checked);persistShoppingList();renderShoppingList();notify((before-shoppingItems.length)+' tamamlanan ürün kaldırıldı.');};
+document.getElementById('advancedFilterToggle').onclick=()=>{const panel=document.getElementById('advancedFilters');panel.hidden=!panel.hidden;document.getElementById('advancedFilterToggle').setAttribute('aria-expanded',String(!panel.hidden));};
+['filterMaxTime','filterMinRating','filterSort','filterHasPhoto'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+document.getElementById('resetAdvancedFilters').onclick=()=>{document.getElementById('filterMaxTime').value='0';document.getElementById('filterMinRating').value='0';document.getElementById('filterSort').value='default';document.getElementById('filterHasPhoto').checked=false;render();notify('Filtreler sıfırlandı.');};
+renderShoppingList();
 document.addEventListener('click',e=>{let x=e.target.closest('[data-close]');if(x)close(x.dataset.close);let rate=e.target.closest('[data-rate]');if(rate){e.preventDefault();e.stopPropagation();let ratedRecipe=recipes.find(x=>x.id===detail);let score=Number(rate.dataset.rate);if(ratedRecipe&&score>=1&&score<=5){ratedRecipe.rating=score;persist();render();showDetail(detail);notify('Puanın kaydedildi!');}return;}let v=e.target.closest('[data-view]');if(v){view=view==='favorites'?'all':'favorites';category=null;document.getElementById('chips').scrollLeft=0;render()}let f=e.target.closest('[data-filter]');if(f){category=f.dataset.filter;render()}let fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();let r=recipes.find(x=>x.id===fav.dataset.fav);r.favorite=!r.favorite;persist();render()}let card=e.target.closest('[data-open]');if(card&&!e.target.closest('[data-fav]'))showDetail(card.dataset.open)});
 document.querySelectorAll('.backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)close(b.id)}));document.getElementById('search').addEventListener('input',render);document.getElementById('addBtn').onclick=()=>openForm();
 document.getElementById('recipeForm').onsubmit=async e=>{e.preventDefault();let file=document.getElementById('rPhoto').files[0];if(file){if(file.size>2*1024*1024){notify('Fotoğraf en fazla 2 MB olabilir.');return}photo=await new Promise(resolve=>{let rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.readAsDataURL(file)})}let old=editing?recipes.find(x=>x.id===editing):null;let r={id:editing||('r'+Date.now()),name:document.getElementById('rName').value.trim(),category:document.getElementById('rCategory').value,time:Number(document.getElementById('rTime').value)||0,servings:Number(document.getElementById('rServings').value)||0,ingredients:document.getElementById('rIngredients').value.trim(),instructions:document.getElementById('rInstructions').value.trim(),rating:Number(document.getElementById('rRating').value),reviews:old&&Array.isArray(old.reviews)?old.reviews:[],favorite:old?old.favorite:false,photo:photo||''};if(editing)recipes=recipes.map(x=>x.id===editing?r:x);else recipes.unshift(r);persist();close('formModal');render();notify('Tarifin kaydedildi!')};
