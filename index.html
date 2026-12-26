@@ -2651,7 +2651,7 @@ function showDetail(id){
  <form id="reviewForm"><label for="reviewName">Görünen adın (isteğe bağlı)</label><input id="reviewName" type="text" maxlength="40" placeholder="Ziyaretçi">
  <label for="reviewText">Yorumun</label><textarea id="reviewText" maxlength="500" rows="3" required placeholder="Tarifle ilgili deneyimini herkesle paylaş..."></textarea>
  <div class="review-form-foot"><span>En fazla 500 karakter</span><button class="btn primary" type="submit">Yorumu paylaş</button></div><p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p></form>
- <div class="review-list" id="reviewList"><p class="no-reviews">Ortak yorumlar yükleniyor...</p></div></section>
+ <div class="review-list" id="reviewList"><p class="no-reviews">Ortak yorumlar yükleniyor...</p></div></section>`;
  const portionInput=document.getElementById('portionCount');
  const updatePortion=()=>{
   const target=Math.max(1,Math.min(100,Math.round(Number(portionInput.value)||base)));
