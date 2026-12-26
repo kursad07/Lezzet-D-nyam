@@ -367,7 +367,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const CATS=['Kahvaltılıklar','Ana yemekler','Çorbalar','Salatalar','Mezeler','Tatlılar','Hamur işleri','İçecekler','Soslar'];
+const CATS=['Kahvaltılıklar','Ana yemekler','Çorbalar','Salatalar','Mezeler','Tatlılar','Hamur işleri','İçecekler','Soslar','Fast Food'];
 const EXAMPLES=[{id:'demo1',name:'Mercimek Çorbası',category:'Çorbalar',time:30,servings:4,ingredients:'1 su bardağı kırmızı mercimek\n1 adet soğan\n1 adet havuç\n5 su bardağı su\nTuz ve baharatlar',instructions:'Soğanı ve havucu doğra. Mercimekle birlikte tencereye alıp suyu ekle. Yumuşayana kadar pişir ve blenderdan geçir. Baharatlarla servis et.',rating:5,favorite:true,photo:''},{id:'demo2',name:'Menemen',category:'Kahvaltılıklar',time:15,servings:2,ingredients:'2 adet yumurta\n2 adet domates\n2 adet yeşil biber\n1 yemek kaşığı zeytinyağı\nTuz',instructions:'Biberleri yağda kavur. Domatesleri ekleyip yumuşat. Yumurtaları kır, karıştırarak pişir ve sıcak servis et.',rating:4,favorite:false,photo:''},{id:'demo3',name:'Fırında Sebzeli Makarna',category:'Ana yemekler',time:40,servings:4,ingredients:'1 paket makarna\n1 kabak\n1 kapya biber\n1 su bardağı rendelenmiş kaşar\n1 su bardağı süt',instructions:'Makarnayı haşla. Sebzeleri doğrayıp sotele. Fırın kabında sütle karıştır, üzerine kaşar serp. 180 derece fırında üzeri kızarana kadar pişir.',rating:0,favorite:false,photo:''}];
 let recipes=readData(),view='all',category=null,editing=null,detail=null,photo='';
 
@@ -1014,6 +1014,274 @@ Sucuk, zeytin, mantar ve yeşil biber (isteğe göre)`,
   photo:''
  });
  persist();
+}
+
+// Fast Food kategorisi: mevcut tarifleri koruyarak yeni tarifleri ekle.
+{
+ const fastFoodRecipes = [
+  {id:'ff-hamburger',name:'Hamburger',category:'Fast Food',time:35,servings:2,ingredients:`2 hamburger ekmeği
+250 gr dana kıyma
+2 dilim cheddar peyniri
+2 yaprak marul
+2 dilim domates
+2 dilim turşu
+1 yemek kaşığı sıvı yağ
+Tuz ve karabiber
+Ketçap ve mayonez`,instructions:`1. Kıymayı tuz ve karabiberle yoğurup iki eşit yassı köfte hazırla.
+2. Köfteleri hafif yağlanmış tavada iki yüzü de iyice pişene kadar kızart.
+3. Son dakikada cheddar peynirini köftelerin üzerine koyup erimesini sağla.
+4. Ekmekleri tavada hafifçe ısıt.
+5. Alt ekmeğe sos, marul, köfte, domates ve turşu yerleştir. Üst ekmekle kapat.`},
+  {id:'ff-tavuk-burger',name:'Tavuk Burger',category:'Fast Food',time:35,servings:2,ingredients:`2 hamburger ekmeği
+2 adet tavuk göğsü dilimi
+1 yumurta
+Yarım su bardağı un
+Yarım su bardağı galeta unu
+2 yaprak marul
+2 dilim domates
+2 yemek kaşığı mayonez
+Tuz, karabiber ve toz kırmızı biber`,instructions:`1. Tavukları eşit kalınlıkta inceltip tuz ve baharatlarla tatlandır.
+2. Tavukları önce una, sonra çırpılmış yumurtaya, ardından galeta ununa bulayın.
+3. Tavukları tavada az yağda veya fırında tamamen pişirin.
+4. Ekmekleri ısıtıp mayonez sürün.
+5. Marul, tavuk ve domatesi ekmeklerin arasına yerleştirerek servis edin.`},
+  {id:'ff-nuggets',name:'Chicken Nuggets',category:'Fast Food',time:30,servings:4,ingredients:`400 gr tavuk göğsü
+1 yumurta
+3 yemek kaşığı un
+1 su bardağı galeta unu
+Yarım çay bardağı süt
+Tuz
+Karabiber ve toz kırmızı biber
+Pişirmek için az miktarda yağ`,instructions:`1. Tavukları küçük, lokmalık parçalar halinde kesin.
+2. Yumurtayı sütle çırpın; unu ve galeta ununu ayrı tabaklara alın.
+3. Tavuk parçalarını sırasıyla un, yumurta ve galeta ununa bulayın.
+4. Yağlı kağıt serili tepsiye dizip üzerlerine az yağ sürün.
+5. Önceden ısıtılmış 200°C fırında tamamen pişip dışı kızarana kadar yaklaşık 18–22 dakika pişirin.`},
+  {id:'ff-patates',name:'Patates Kızartması',category:'Fast Food',time:30,servings:4,ingredients:`4 orta boy patates
+Soğuk su
+Tuz
+Pişirmek için sıvı yağ`,instructions:`1. Patatesleri soyup eşit kalınlıkta çubuklar halinde doğrayın.
+2. Nişastasının azalması için soğuk suda 15 dakika bekletin.
+3. Süzüp temiz bir bezle iyice kurulayın.
+4. Yağı uygun bir tavada ısıtın; patatesleri partiler halinde altın rengi alana ve içi yumuşayana kadar pişirin.
+5. Kağıt havlu üzerinde fazla yağını alıp tuzlayarak servis edin.`},
+  {id:'ff-pizza',name:'Pizza',category:'Fast Food',time:60,servings:4,ingredients:`Hamuru için:
+3 su bardağı un
+1 su bardağı ılık su
+1 paket instant maya (10 gr)
+1 tatlı kaşığı toz şeker
+1 tatlı kaşığı tuz
+2 yemek kaşığı zeytinyağı
+
+Sosu için:
+2 yemek kaşığı domates salçası
+2 yemek kaşığı zeytinyağı
+3 yemek kaşığı su
+1 çay kaşığı kekik
+
+Üzeri için:
+1,5 su bardağı rendelenmiş mozzarella veya kaşar
+Sucuk, zeytin, mantar ve yeşil biber`,instructions:`1. Ilık su, maya ve şekeri karıştırıp 5 dakika bekletin.
+2. Un, tuz ve zeytinyağını ekleyip yumuşak bir hamur yoğurun; üzerini örtüp 30–40 dakika mayalandırın.
+3. Salça, zeytinyağı, su ve kekiği karıştırarak sosu hazırlayın.
+4. Hamuru açıp tepsiye yerleştirin ve sosu üzerine yayın.
+5. Peynir ve seçtiğiniz malzemeleri ekleyin.
+6. Önceden ısıtılmış 220°C fırında kenarları kızarana kadar 12–15 dakika pişirin.`},
+  {id:'ff-hotdog',name:'Hot Dog',category:'Fast Food',time:15,servings:2,ingredients:`2 sosis
+2 uzun sandviç ekmeği
+2 yemek kaşığı ketçap
+2 yemek kaşığı hardal
+1 küçük salatalık turşusu
+İsteğe göre kızarmış soğan`,instructions:`1. Sosisleri sıcak suda veya tavada tamamen ısınana kadar pişirin.
+2. Ekmekleri ortadan yarıp hafifçe ısıtın.
+3. Sosisleri ekmeklerin içine yerleştirin.
+4. Ketçap, hardal, ince doğranmış turşu ve isteğe göre soğan ekleyerek servis edin.`},
+  {id:'ff-citir-tavuk',name:'Çıtır Tavuk',category:'Fast Food',time:40,servings:4,ingredients:`500 gr kemiksiz tavuk parçaları
+1 su bardağı yoğurt
+1 yumurta
+1 su bardağı un
+1 su bardağı mısır gevreği kırığı veya galeta unu
+1 çay kaşığı toz kırmızı biber
+Tuz ve karabiber
+Pişirmek için az yağ`,instructions:`1. Tavukları yoğurt, yumurta, tuz ve baharatlarla karıştırıp 15 dakika dinlendirin.
+2. Unu ve mısır gevreği kırığını ayrı tabaklara alın.
+3. Tavukları önce una, sonra yoğurtlu karışıma, ardından gevrek kırığına bulayın.
+4. Yağlı kağıt serili tepsiye dizip üzerlerine az yağ sürün.
+5. 200°C fırında tamamen pişip dışı çıtırlaşana kadar yaklaşık 20–25 dakika pişirin.`},
+  {id:'ff-sogan-halkasi',name:'Soğan Halkası',category:'Fast Food',time:25,servings:4,ingredients:`2 büyük kuru soğan
+1 su bardağı un
+Yarım su bardağı maden suyu
+1 yumurta
+Yarım su bardağı galeta unu
+Yarım çay kaşığı tuz
+Yarım çay kaşığı toz kırmızı biber
+Pişirmek için az yağ`,instructions:`1. Soğanları halka halka doğrayıp halkaları birbirinden ayırın.
+2. Un, maden suyu, yumurta ve baharatları pürüzsüz olana kadar çırpın.
+3. Soğan halkalarını önce bu karışıma, sonra galeta ununa bulayın.
+4. Yağlı kağıt serili tepsiye dizip üzerlerine az yağ sürün.
+5. 200°C fırında altın rengi alana kadar yaklaşık 15–18 dakika pişirin.`},
+  {id:'ff-club-sandvic',name:'Club Sandviç',category:'Fast Food',time:20,servings:2,ingredients:`6 dilim tost ekmeği
+2 dilim pişmiş tavuk göğsü
+2 dilim kaşar peyniri
+2 yaprak marul
+1 domates
+2 dilim hindi füme veya isteğe bağlı başka şarküteri ürünü
+2 yemek kaşığı mayonez`,instructions:`1. Ekmek dilimlerini hafifçe kızartın.
+2. İlk dilime mayonez sürüp marul, domates ve tavuk ekleyin.
+3. İkinci ekmeği koyup peynir ve diğer iç malzemeleri yerleştirin.
+4. Son ekmek dilimiyle kapatın.
+5. Sandviçi çapraz kesin; dağılmaması için kürdanla sabitleyerek servis edin.`},
+  {id:'ff-tavuk-durum',name:'Tavuk Dürüm',category:'Fast Food',time:30,servings:2,ingredients:`2 lavaş
+250 gr tavuk göğsü
+1 yemek kaşığı yoğurt
+1 yemek kaşığı zeytinyağı
+1 çay kaşığı kekik
+Yarım çay kaşığı toz kırmızı biber
+Marul, domates ve soğan
+Tuz ve karabiber`,instructions:`1. Tavukları ince şeritler halinde doğrayın.
+2. Yoğurt, zeytinyağı ve baharatlarla karıştırıp 10 dakika bekletin.
+3. Tavukları tavada tamamen pişirin.
+4. Lavaşları hafifçe ısıtın; içine marul, domates, soğan ve tavuk koyun.
+5. Kenarlarını kapatıp sıkıca sarın ve tavada kısa süre ısıtarak servis edin.`},
+  {id:'ff-citir-soganli-burger',name:'Çıtır Soğanlı Burger',category:'Fast Food',time:40,servings:2,ingredients:`2 hamburger ekmeği
+250 gr dana kıyma
+1 küçük kuru soğan
+Yarım su bardağı un
+1 yumurta
+Yarım su bardağı galeta unu
+2 dilim cheddar
+Marul ve turşu
+Tuz ve karabiber`,instructions:`1. Kıymayı tuz ve karabiberle yoğurup iki köfte hazırlayın ve tavada tamamen pişirin.
+2. Soğanı ince halkalar halinde kesin; una, yumurtaya ve galeta ununa bulayın.
+3. Soğan halkalarını yağlı kağıt üzerinde 200°C fırında kızarana kadar pişirin.
+4. Köftelerin üzerine cheddar koyup eritin.
+5. Ekmeklere marul, köfte, çıtır soğan ve turşu yerleştirerek servis edin.`},
+  {id:'ff-tavuk-doner',name:'Tavuk Döner',category:'Fast Food',time:45,servings:4,ingredients:`500 gr kemiksiz tavuk but veya göğüs
+3 yemek kaşığı yoğurt
+2 yemek kaşığı zeytinyağı
+1 tatlı kaşığı domates salçası
+1 çay kaşığı kekik
+Yarım çay kaşığı kimyon
+Tuz ve karabiber
+Servis için lavaş, domates ve marul`,instructions:`1. Tavukları ince şeritler halinde doğrayın.
+2. Yoğurt, yağ, salça ve baharatları karıştırıp tavuklarla harmanlayın.
+3. Buzdolabında 20 dakika dinlendirin.
+4. Geniş tavada tavukları tamamen pişene kadar soteleyin.
+5. Lavaş veya ekmek arasında sebzelerle servis edin.`},
+  {id:'ff-et-doner',name:'Et Döner',category:'Fast Food',time:50,servings:4,ingredients:`400 gr ince dilimlenmiş dana eti
+1 yemek kaşığı yoğurt
+1 yemek kaşığı zeytinyağı
+1 küçük soğanın suyu
+1 çay kaşığı kekik
+Yarım çay kaşığı kimyon
+Tuz ve karabiber
+Servis için lavaş ve domates`,instructions:`1. Yoğurt, zeytinyağı, soğan suyu ve baharatları karıştırın.
+2. Et dilimlerini bu karışımla harmanlayıp 20 dakika buzdolabında dinlendirin.
+3. Geniş ve kızgın tavada etleri partiler halinde tamamen pişirin.
+4. Lavaşları ısıtıp etleri içine yerleştirin.
+5. Domates ve isteğe bağlı soğanla sıcak servis edin.`},
+  {id:'ff-balik-ekmek',name:'Balık Ekmek',category:'Fast Food',time:30,servings:2,ingredients:`2 balık fileto (uskumru veya uygun başka balık)
+2 sandviç ekmeği
+1 yemek kaşığı zeytinyağı
+Yarım limon
+Marul
+1 küçük kırmızı soğan
+Maydanoz
+Tuz ve karabiber`,instructions:`1. Balık filetolarını tuz, karabiber ve limonla tatlandırın.
+2. Tavada zeytinyağıyla her iki yüzünü tamamen pişirin.
+3. Ekmekleri hafifçe ısıtın.
+4. İçlerine marul, ince doğranmış soğan, maydanoz ve balığı yerleştirin.
+5. Limon sıkarak sıcak servis edin.`},
+  {id:'ff-kumpir',name:'Kumpir',category:'Fast Food',time:70,servings:2,ingredients:`2 büyük patates
+2 yemek kaşığı tereyağı
+1 su bardağı rendelenmiş kaşar
+4 yemek kaşığı rus salatası
+4 yemek kaşığı mısır
+4 yemek kaşığı doğranmış kornişon turşu
+Zeytin ve tuz`,instructions:`1. Patatesleri yıkayıp kurulayın; 200°C fırında yumuşayana kadar yaklaşık 50–60 dakika pişirin.
+2. Sıcakken ortadan açıp içini çatalla ezin.
+3. Tereyağı, kaşar ve tuzu ekleyerek karıştırın.
+4. Üzerine rus salatası, mısır, turşu ve zeytin yerleştirin.
+5. Sıcakken servis edin.`},
+  {id:'ff-nachos',name:'Nachos',category:'Fast Food',time:25,servings:3,ingredients:`1 paket tortilla cipsi
+1 su bardağı rendelenmiş cheddar veya kaşar
+Yarım su bardağı haşlanmış mısır
+1 küçük domates
+2 yemek kaşığı jalapeno turşusu
+2 yemek kaşığı yoğurt
+1 yemek kaşığı limon suyu`,instructions:`1. Fırına dayanıklı tabağa tortilla cipslerini yayın.
+2. Üzerine peynir ve mısırı serpiştirin.
+3. 180°C fırında peynir eriyene kadar 5–7 dakika ısıtın.
+4. Doğranmış domates ve jalapeno ekleyin.
+5. Yoğurtla limon suyunu karıştırıp üzerine gezdirerek servis edin.`},
+  {id:'ff-taco',name:'Taco',category:'Fast Food',time:30,servings:4,ingredients:`8 küçük taco kabuğu veya tortilla
+250 gr dana kıyma
+1 küçük soğan
+1 yemek kaşığı zeytinyağı
+1 çay kaşığı kimyon
+1 çay kaşığı toz kırmızı biber
+Marul ve domates
+Yarım su bardağı rendelenmiş kaşar
+Tuz`,instructions:`1. Soğanı doğrayıp zeytinyağında yumuşatın.
+2. Kıymayı ekleyip tamamen pişirin; kimyon, kırmızı biber ve tuzla tatlandırın.
+3. Taco kabuklarını paket talimatına göre ısıtın.
+4. İçlerine kıymalı harç, marul, domates ve peynir koyun.
+5. Sıcakken servis edin.`},
+  {id:'ff-quesadilla',name:'Quesadilla',category:'Fast Food',time:25,servings:2,ingredients:`2 büyük tortilla
+150 gr pişmiş tavuk
+1 su bardağı rendelenmiş kaşar
+Yarım kapya biber
+1 küçük soğan
+1 yemek kaşığı zeytinyağı
+Tuz ve karabiber`,instructions:`1. Biber ve soğanı ince doğrayıp zeytinyağında yumuşatın.
+2. Pişmiş tavukları ekleyip baharatlarla karıştırın.
+3. Tortillanın yarısına peynir ve tavuklu harç koyup diğer yarısını kapatın.
+4. Yapışmaz tavada iki yüzünü de kızartıp peynir eriyene kadar pişirin.
+5. Üçgen dilimleyerek servis edin.`},
+  {id:'ff-tost-sandvic',name:'Tost Sandviç',category:'Fast Food',time:15,servings:2,ingredients:`4 dilim tost ekmeği
+4 dilim kaşar peyniri
+2 dilim domates
+2 dilim hindi füme veya isteğe bağlı şarküteri ürünü
+1 tatlı kaşığı tereyağı
+Kekik`,instructions:`1. Ekmeklerin dış yüzeylerine ince tereyağı sürün.
+2. İç yüzeylere kaşar, domates ve seçtiğiniz iç malzemeyi yerleştirin.
+3. Bir tutam kekik serpip diğer ekmek dilimiyle kapatın.
+4. Tost makinesinde veya tavada peynir eriyip ekmekler kızarana kadar pişirin.
+5. Sıcak servis edin.`},
+  {id:'ff-lahmacun',name:'Lahmacun',category:'Fast Food',time:55,servings:6,ingredients:`Hamuru için:
+3 su bardağı un
+1 su bardağı ılık su
+1 tatlı kaşığı tuz
+1 yemek kaşığı zeytinyağı
+
+İç harcı için:
+300 gr dana kıyma
+1 soğan
+1 domates
+1 yeşil biber
+Yarım demet maydanoz
+1 yemek kaşığı domates salçası
+1 yemek kaşığı biber salçası
+Tuz, karabiber ve pul biber`,instructions:`1. Un, su, tuz ve zeytinyağıyla yumuşak bir hamur yoğurun; üzerini örtüp 20 dakika dinlendirin.
+2. Soğan, domates, biber ve maydanozu çok ince doğrayın.
+3. Sebzeleri kıyma, salçalar ve baharatlarla karıştırın.
+4. Hamurdan bezeler alıp ince yuvarlaklar açın.
+5. İç harcı hamurların üzerine ince tabaka halinde yayın.
+6. Önceden ısıtılmış 230°C fırında hamur pişip kenarları kızarana kadar yaklaşık 7–10 dakika pişirin.`}
+ ];
+ let changed=false;
+ for (const tarif of fastFoodRecipes) {
+  const existing=recipes.find(r=>(r.name||'').toLocaleLowerCase('tr')===tarif.name.toLocaleLowerCase('tr') || r.id===tarif.id);
+  if(existing){
+   if(tarif.name==='Pizza' && existing.category!=='Fast Food'){existing.category='Fast Food';changed=true;}
+  }else{
+   recipes.unshift({...tarif,rating:0,favorite:false,photo:''});
+   changed=true;
+  }
+ }
+ const pizza=recipes.find(r=>(r.name||'').toLocaleLowerCase('tr')==='pizza');
+ if(pizza && pizza.category!=='Fast Food'){pizza.category='Fast Food';changed=true;}
+ if(changed) persist();
 }
 
 // Kullanıcının eklediği tarif: Sosisli Poğaça
