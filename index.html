@@ -2848,6 +2848,7 @@ authForm.addEventListener('submit', async event => {
     if (/invalid login credentials/i.test(message)) friendly = 'E-posta veya şifre hatalı.';
     else if (/email not confirmed/i.test(message)) friendly = 'Önce e-posta adresini doğrulamalısın.';
     else if (/already registered/i.test(message)) friendly = 'Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı dene.';
+    else if (/over_email_send_rate_limit|email rate limit exceeded/i.test(message)) friendly = 'Supabase’in saatlik e-posta gönderim sınırı dolmuş. Bir süre sonra tekrar deneyebilirsin. Bu sırada Lezzet Dünyam’ı üye olmadan kullanmaya devam edebilirsin.';
     else if (/password should be at least/i.test(message)) friendly = 'Şifren en az 6 karakter olmalı.';
     showAuthStatus(friendly, true);
   } finally {
