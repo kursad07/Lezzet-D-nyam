@@ -2362,6 +2362,19 @@ grid.addEventListener('error', handleImageError, true);
 document.getElementById('detailContent').addEventListener('error', handleImageError, true);
 
 function render() {
+  // Ana yemekleri her çizimde doğrula; eski yerel kayıtlar eksik olsa da tarifler görünür.
+  let mainCourseRecoveryChanged = false;
+  yeniAnaYemekTarifleri.forEach(t => {
+    const exists = recipes.some(r =>
+      r.id === t.id ||
+      (r.name || '').toLocaleLowerCase('tr') === t.name.toLocaleLowerCase('tr')
+    );
+    if (!exists) {
+      recipes.push({...t});
+      mainCourseRecoveryChanged = true;
+    }
+  });
+  if (mainCourseRecoveryChanged) persist();
   // Güvenli açılış kontrolü: eski tarayıcı kayıtlarında eksik kalan kahvaltılıkları ekle.
   const breakfastRecoveryRecipes=[{"id":"breakfast-extra-1","name":"Sade Omlet","category":"Kahvaltılıklar","time":8,"servings":1,"ingredients":"2 yumurta\n1 yemek kaşığı süt\n1 tatlı kaşığı tereyağı\nBir tutam tuz","instructions":"Yumurtaları süt ve tuzla çırp. Tavada tereyağını erit. Karışımı ekleyip kısık-orta ateşte kenarları toparlanana kadar pişir. Sıcak servis et.","rating":0,"favorite":false,"photo":""},{"id":"breakfast-extra-2","name":"Peynirli Omlet","category":"Kahvaltılıklar","time":10,"servings":1,"ingredients":"2 yumurta\n2 yemek kaşığı ufalanmış beyaz peynir\n1 tatlı kaşığı tereyağı\nMaydanoz\nKarabiber","instructions":"Yumurtaları çırp. Tavada tereyağını eritip yumurtayı dök. Üzerine peynir ve maydanoz ekle. Omletin altı pişince ikiye katla ve servis et.","rating":0,"favorite":false,"photo":""},{"id":"breakfast-extra-3","name":"Yumurtalı Ekmek","category":"Kahvaltılıklar","time":12,"servings":2,"ingredients":"4 dilim ekmek\n2 yumurta\n2 yemek kaşığı süt\nBir tutam tuz\nPişirmek için az sıvı yağ","instructions":"Yumurta, süt ve tuzu çırp. Ekmek dilimlerini karışıma iki taraflı batır. Hafif yağlanmış tavada iki yüzünü de kızartarak pişir.","rating":0,"favorite":false,"photo":""},{"id":"breakfast-extra-4","name":"Patatesli Börek","category":"Kahvaltılıklar","time":35,"servings":4,"ingredients":"3 yufka\n3 orta boy patates\n1 küçük soğan\n2 yemek kaşığı sıvı yağ\nTuz, karabiber, pul biber\nSosu için 1 çay bardağı süt ve 1 yumurta","instructions":"Patatesleri haşlayıp ezin. Soğanı yağda kavurup patates ve baharatlarla karıştır. Yufkaları soslayıp iç harcı paylaştırarak sar. Tepsiye diz, kalan sosu üzerine sür ve 180 derece fırında kızarana kadar pişir.","rating":0,"favorite":false,"photo":""},{"id":"breakfast-extra-5","name":"Kaşarlı Gözleme","category":"Kahvaltılıklar","time":20,"servings":2,"ingredients":"2 adet hazır gözleme hamuru veya yufka\n1 su bardağı rendelenmiş kaşar\n1 tatlı kaşığı tereyağı","instructions":"Hamurun yarısına kaşarı yay ve diğer yarısını üzerine kapat. Kenarlarını bastır. Isıtılmış tavada iki tarafını pişir. Üzerine tereyağı sürerek servis et.","rating":0,"favorite":false,"photo":""},{"id":"breakfast-extra-6","name":"Sucuklu Tost","category":"Kahvaltılıklar","time":8,"servings":1,"ingredients":"2 dilim tost ekmeği\n4-5 dilim sucuk\n2 dilim kaşar peyniri\n1 tatlı kaşığı tereyağı","instructions":"Sucuk dilimlerini tavada kısa süre pişir. Ekmek arasına sucuk ve kaşarı yerleştir. Tost makinesinde veya tavada peynir eriyene kadar kızart.","rating":0,"favorite":false,"photo":""},{"id":"breakfast-extra-7","name":"Patatesli Mücver","category":"Kahvaltılıklar","time":20,"servings":3,"ingredients":"2 orta boy patates\n1 yumurta\n3 yemek kaşığı un\n2 yemek kaşığı ince kıyılmış maydanoz\nTuz, karabiber\nPişirmek için az sıvı yağ","instructions":"Patatesleri rendeleyip fazla suyunu sık. Yumurta, un, maydanoz ve baharatlarla karıştır. Karışımdan kaşıkla alıp hafif yağlanmış tavada iki tarafını da altın rengi olana kadar pişir.","rating":0,"favorite":false,"photo":""}];
   let breakfastRecoveryChanged=false;
