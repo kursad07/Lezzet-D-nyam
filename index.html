@@ -265,7 +265,7 @@ h1{font-size:27px;letter-spacing:-.7px}
   <div class="auth-card">
     <div class="auth-brand"><svg class="icon" aria-hidden="true"><use href="#chef"/></svg><span>Lezzet Dünyam</span></div>
     <h2 id="authHeading">Tarif dünyana hoş geldin</h2>
-    <p class="auth-intro">Tariflerine ulaşmak için hesabına giriş yap veya yeni bir hesap oluştur.</p>
+    <p class="auth-intro">Tariflere üye olmadan doğrudan ulaşabilirsin. Hesap oluşturmak tamamen isteğe bağlıdır.</p>
     <div class="auth-tabs" role="group" aria-label="Hesap işlemi">
       <button type="button" id="authLoginTab" class="active" aria-pressed="true">Giriş yap</button>
       <button type="button" id="authSignupTab" aria-pressed="false">Üye ol</button>
@@ -284,6 +284,7 @@ h1{font-size:27px;letter-spacing:-.7px}
         <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="En az 6 karakter">
       </div>
       <button class="btn primary auth-submit" id="authSubmit" type="submit">Giriş yap</button>
+      <button class="btn" id="guestContinueBtn" type="button">Üye olmadan devam et</button>
     </form>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite" hidden></p>
     <p class="auth-note">Yeni hesaplarda e-posta doğrulaması istenebilir. Gelen doğrulama bağlantısını açtıktan sonra giriş yapabilirsin.</p>
@@ -2794,6 +2795,7 @@ async function saveUserProfile(user) {
 }
 
 document.getElementById('accountBtn').addEventListener('click', showLoginGate);
+document.getElementById('guestContinueBtn').addEventListener('click', showGuestApp);
 document.getElementById('authLoginTab').addEventListener('click', () => setAuthMode('login'));
 document.getElementById('authSignupTab').addEventListener('click', () => setAuthMode('signup'));
 
