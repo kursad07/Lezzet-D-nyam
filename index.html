@@ -249,6 +249,26 @@ h1{font-size:27px;letter-spacing:-.7px}
 @media(max-width:760px){.auth-card{padding:25px}}
 @media(max-width:600px){.auth-gate{padding:16px}.auth-card{padding:22px 18px}.account-email{display:none}.account-chip .btn{padding:8px 10px;font-size:12px}}
 
+
+/* Evdeki malzemelerle tarif bul */
+.ingredient-finder-modal{width:min(820px,100%)}
+.ingredient-finder-note{color:var(--muted);font-size:14px;margin:-5px 0 14px}
+.ingredient-finder-input{min-height:112px}
+.ingredient-finder-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 16px}
+.ingredient-finder-results{display:grid;gap:11px}
+.ingredient-result{border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--bg)}
+.ingredient-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ingredient-result h4{margin:0 0 4px;font-size:16px}
+.ingredient-result-meta,.ingredient-result-match,.ingredient-result-missing{margin:5px 0;color:var(--muted);font-size:13px}
+.ingredient-result-match strong{color:#32845b}
+.ingredient-result-missing strong{color:var(--accent)}
+.ingredient-match-badge{white-space:nowrap;font-size:12px;font-weight:800;border-radius:999px;background:var(--soft);color:var(--accent);padding:5px 9px}
+.ingredient-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.ingredient-result-actions .btn{font-size:13px;padding:8px 11px}
+.ingredient-result-actions .btn:disabled{opacity:.55;cursor:default}
+.ingredient-finder-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+@media(max-width:520px){.ingredient-finder-modal{padding:16px}.ingredient-result-head{display:block}.ingredient-match-badge{display:inline-block;margin-top:6px}}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -322,6 +342,7 @@ h1{font-size:27px;letter-spacing:-.7px}
     <div class="tools">
       <button data-view="favorites" aria-pressed="false"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg>Favorilerim <span class="count" id="favCount">0</span></button>
       <button id="suggestBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c5 0 9 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5m4-5C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg>Ne pişirsem?</button>
+      <button id="ingredientFinderBtn" type="button" aria-haspopup="dialog">🥕 Malzemelerle tarif bul</button>
       <button id="shoppingBtn" aria-haspopup="dialog">🛒 Alışveriş listem <span class="count" id="shoppingCount">0</span></button>
     </div>
   </div>
@@ -340,7 +361,8 @@ h1{font-size:27px;letter-spacing:-.7px}
 </main>
 </div>
 <div class="backdrop" id="formModal"><div class="modal"><div class="mhead"><h3 id="formTitle">Yeni tarif ekle</h3><button class="close" data-close="formModal">×</button></div><form id="recipeForm"><div class="formgrid"><div class="field"><label>Tarif adı *</label><input id="rName" required maxlength="80" placeholder="Örn. Mercimek çorbası"></div><div class="field"><label>Kategori</label><select id="rCategory"></select></div><div class="field"><label>Hazırlama süresi (dk)</label><input id="rTime" type="number" min="0" max="1440" placeholder="30"></div><div class="field"><label>Kaç kişilik?</label><input id="rServings" type="number" min="1" max="100" placeholder="4"></div><div class="field full"><label>Malzemeler *</label><textarea id="rIngredients" required placeholder="Her malzemeyi ayrı satıra yaz."></textarea><span class="hint">Her malzemeyi ayrı bir satıra yaz.</span></div><div class="field full"><label>Yapılışı *</label><textarea id="rInstructions" required placeholder="Tarifin hazırlanışını adım adım yaz..."></textarea></div><div class="field"><label>Puanın</label><select id="rRating"><option value="0">Henüz puanlamadım</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div><div class="field"><label>Fotoğraf ekle</label><input id="rPhoto" type="file" accept="image/*"><span class="hint">En fazla 2 MB. Bilgisayarında saklanır.</span></div></div><div class="mfoot"><button type="button" class="btn" id="deleteBtn" style="display:none">Tarifi sil</button><div class="right"><button type="button" class="btn" data-close="formModal">Vazgeç</button><button class="btn primary">Kaydet</button></div></div></form></div></div>
-<div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="shoppingModal"><div class="modal shopping-modal" role="dialog" aria-modal="true" aria-labelledby="shoppingTitle"><div class="mhead"><h3 id="shoppingTitle">🛒 Alışveriş Listem</h3><button class="close" data-close="shoppingModal" aria-label="Alışveriş listesini kapat">×</button></div><p class="shopping-note" id="shoppingListMeta">Alışveriş için gerekenleri burada takip edebilirsin.</p><form id="shoppingAddForm" class="shopping-add"><input id="shoppingNewItem" maxlength="120" required placeholder="Listeye ürün ekle..." aria-label="Alışveriş listesine ürün ekle"><button class="btn primary" type="submit">Ekle</button></form><div id="shoppingList" class="shopping-list"></div><div class="mfoot"><button class="btn" id="clearCheckedShopping" type="button">Tamamlananları kaldır</button><div class="right"><button class="btn" data-close="shoppingModal" type="button">Kapat</button></div></div></div></div>
+<div class="backdrop" id="detailModal"><div class="modal"><div class="mhead"><h3 id="detailTitle">Tarif</h3><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="mfoot"><button class="btn" id="editBtn">Düzenle</button><div class="right"><button class="btn primary" id="cookModeBtn">👨‍🍳 Mutfak Modu</button><button class="btn" data-close="detailModal">Kapat</button></div></div></div></div><div class="backdrop" id="ingredientFinderModal"><div class="modal ingredient-finder-modal" role="dialog" aria-modal="true" aria-labelledby="ingredientFinderTitle"><div class="mhead"><h3 id="ingredientFinderTitle">🥕 Evdeki Malzemelerle Tarif Bul</h3><button class="close" data-close="ingredientFinderModal" aria-label="Malzeme bulucuyu kapat">×</button></div><p class="ingredient-finder-note">Evde bulunan malzemeleri yaz. Her malzemeyi ayrı satıra yazabilir veya virgülle ayırabilirsin. Tarifleri eşleşme oranına göre sıralayacağız.</p><div class="field"><label for="ingredientFinderInput">Evde hangi malzemeler var?</label><textarea class="ingredient-finder-input" id="ingredientFinderInput" placeholder="Örn.&#10;Yumurta&#10;Domates&#10;Peynir&#10;Un"></textarea></div><div class="ingredient-finder-actions"><button class="btn primary" id="ingredientFinderSearch" type="button">Tarifleri bul</button><button class="btn" type="button" data-close="ingredientFinderModal">Kapat</button></div><div class="ingredient-finder-results" id="ingredientFinderResults" aria-live="polite"><div class="ingredient-finder-empty">Malzemelerini yazınca uygun tarifler burada görünecek.</div></div></div></div>
+<div class="backdrop" id="shoppingModal"><div class="modal shopping-modal" role="dialog" aria-modal="true" aria-labelledby="shoppingTitle"><div class="mhead"><h3 id="shoppingTitle">🛒 Alışveriş Listem</h3><button class="close" data-close="shoppingModal" aria-label="Alışveriş listesini kapat">×</button></div><p class="shopping-note" id="shoppingListMeta">Alışveriş için gerekenleri burada takip edebilirsin.</p><form id="shoppingAddForm" class="shopping-add"><input id="shoppingNewItem" maxlength="120" required placeholder="Listeye ürün ekle..." aria-label="Alışveriş listesine ürün ekle"><button class="btn primary" type="submit">Ekle</button></form><div id="shoppingList" class="shopping-list"></div><div class="mfoot"><button class="btn" id="clearCheckedShopping" type="button">Tamamlananları kaldır</button><div class="right"><button class="btn" data-close="shoppingModal" type="button">Kapat</button></div></div></div></div>
 <div class="backdrop" id="cookModal"><div class="modal cook-modal"><div class="mhead"><h3 id="cookTitle">👨‍🍳 Mutfak Modu</h3><button class="close" data-close="cookModal" aria-label="Mutfak modunu kapat">×</button></div><p class="cook-intro" id="cookRecipeInfo">Tarifini adım adım takip et.</p><div class="cook-step-label" id="cookStepLabel">ADIM 1</div><div class="cook-progress"><div id="cookProgressBar"></div></div><div class="cook-step-card" id="cookStepCard"><p id="cookStepText"></p></div><div class="cook-navigation"><button class="btn" id="cookPrevBtn">← Önceki</button><button class="btn primary" id="cookNextBtn">Sonraki adım →</button></div><div class="cook-timer"><h4 id="timerHeading">⏱️ Tarif sayacı</h4><div class="timer-display" id="timerDisplay">00:00</div><div class="timer-fields"><label>Dakika<input id="timerMinutes" type="number" min="0" max="999" value="0" inputmode="numeric"></label><label>Saniye<input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div><div class="timer-buttons"><button class="btn primary" id="timerStartBtn">▶ Başlat</button><button class="btn" id="timerPauseBtn">Ⅱ Duraklat</button><button class="btn" id="timerResetBtn">↺ Sıfırla</button></div><p class="cook-tip" id="cookTimerTip">Sayaç, seçtiğin tarifin kendine ait süresiyle başlar.</p></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
@@ -2804,6 +2826,97 @@ function addShoppingIngredients(text,recipeName=''){
  if(added){persistShoppingList();renderShoppingList();}return added;
 }
 
+const ingredientFinderResults = document.getElementById('ingredientFinderResults');
+const ingredientFinderMatches = new Map();
+const ingredientFinderUnits = new Set([
+  'adet','gram','gr','kilogram','kg','miligram','mg','mililitre','ml','litre','lt',
+  'demet','paket','dilim','tutam','dis','bas','avuç','avuc','kavanoz','kutu','parca',
+  'dal','sap','yaprak','kasik','bardak','kase','fincan','kupa','tepeleme','silme',
+  'orta','boy','buyuk','kucuk','yarim','ceyrek','bir','iki',
+  'uc','dort','bes','alti','yedi','sekiz','dokuz','on','ve','ile'
+]);
+function ingredientFinderTokens(value){
+  let text=String(value||'').toLocaleLowerCase('tr-TR');
+  text=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+  text=text.replace(/\b\d+(?:[.,]\d+)?\b/g,' ');
+  text=text.replace(/\b(?:su bardagi|yemek kasigi|tatli kasigi|cay kasigi|cay bardagi)\b/g,' ');
+  text=text.replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  return text.split(' ').filter(Boolean).filter(token=>{
+    if(ingredientFinderUnits.has(token))return false;
+    if(token.length>5 && /(?:lar|ler)$/.test(token))token=token.slice(0,-3);
+    return token.length>1;
+  }).map(token=>{
+    if(token.length>5 && /(?:lar|ler)$/.test(token))return token.slice(0,-3);
+    return token;
+  });
+}
+function ingredientFinderLineMatches(userIngredient,recipeLine){
+  const userTokens=ingredientFinderTokens(userIngredient);
+  const recipeTokens=ingredientFinderTokens(recipeLine);
+  if(!userTokens.length||!recipeTokens.length)return false;
+  return userTokens.some(a=>recipeTokens.some(b=>a===b||(a.length>=4&&(a.includes(b)||b.includes(a)))));
+}
+function analyzeIngredientMatches(input){
+  const userIngredients=String(input||'').split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+  if(!userIngredients.length)return [];
+  return recipes.map(recipe=>{
+    const lines=String(recipe.ingredients||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(!lines.length)return null;
+    const matched=lines.filter(line=>userIngredients.some(item=>ingredientFinderLineMatches(item,line)));
+    const missing=lines.filter(line=>!userIngredients.some(item=>ingredientFinderLineMatches(item,line)));
+    if(!matched.length)return null;
+    return {recipe:recipe,matched:matched,missing:missing,percent:Math.round((matched.length/lines.length)*100)};
+  }).filter(Boolean).sort((a,b)=>b.percent-a.percent||b.matched.length-a.matched.length||a.missing.length-b.missing.length||(Number(a.recipe.time)||9999)-(Number(b.recipe.time)||9999));
+}
+function runIngredientFinder(){
+  const input=document.getElementById('ingredientFinderInput').value;
+  const items=String(input||'').split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+  if(!items.length){
+    ingredientFinderResults.innerHTML='<div class="ingredient-finder-empty">Önce evindeki malzemeleri yaz.</div>';
+    document.getElementById('ingredientFinderInput').focus();
+    return;
+  }
+  const matches=analyzeIngredientMatches(input);
+  ingredientFinderMatches.clear();
+  matches.forEach(item=>ingredientFinderMatches.set(String(item.recipe.id),item));
+  if(!matches.length){
+    ingredientFinderResults.innerHTML='<div class="ingredient-finder-empty">Bu malzemelerle eşleşen bir tarif bulamadık. Birkaç farklı malzeme daha ekleyip tekrar deneyebilirsin.</div>';
+    return;
+  }
+  ingredientFinderResults.innerHTML='<p class="ingredient-finder-note">'+matches.length+' tarif bulundu. En uygun eşleşmeler üstte.</p>'+matches.slice(0,20).map(item=>{
+    const recipe=item.recipe;
+    const missingText=item.missing.length?item.missing.slice(0,5).map(safe).join(', ')+(item.missing.length>5?' ve '+(item.missing.length-5)+' malzeme daha':''):'Tüm malzemeler eşleşti!';
+    const matchedText=item.matched.slice(0,5).map(safe).join(', ')+(item.matched.length>5?' ve '+(item.matched.length-5)+' malzeme daha':'');
+    const time=Number(recipe.time)>0?' · '+Number(recipe.time)+' dk':'';
+    const addLabel=item.missing.length?'Eksikleri alışveriş listeme ekle':'Eksik malzeme yok';
+    return '<article class="ingredient-result"><div class="ingredient-result-head"><div><h4>'+safe(recipe.name||'İsimsiz tarif')+'</h4><div class="ingredient-result-meta">'+safe(recipe.category||'Kategori belirtilmemiş')+time+'</div></div><span class="ingredient-match-badge">%'+item.percent+' uyum</span></div><p class="ingredient-result-match"><strong>✓ Eşleşenler:</strong> '+matchedText+'</p><p class="ingredient-result-missing"><strong>Eksikler:</strong> '+missingText+'</p><div class="ingredient-result-actions"><button class="btn primary" type="button" data-finder-open="'+safe(String(recipe.id))+'">Tarifi görüntüle</button><button class="btn" type="button" data-finder-add="'+safe(String(recipe.id))+'" '+(item.missing.length?'':'disabled')+'>'+addLabel+'</button></div></article>';
+  }).join('');
+}
+document.getElementById('ingredientFinderBtn').onclick=()=>{
+  document.getElementById('ingredientFinderModal').classList.add('show');
+  document.getElementById('ingredientFinderInput').focus();
+};
+document.getElementById('ingredientFinderSearch').onclick=runIngredientFinder;
+document.getElementById('ingredientFinderInput').addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==='Enter')runIngredientFinder();
+});
+ingredientFinderResults.addEventListener('click',event=>{
+  const openButton=event.target.closest('[data-finder-open]');
+  if(openButton){
+    const recipeId=openButton.dataset.finderOpen;
+    close('ingredientFinderModal');
+    showDetail(recipeId);
+    return;
+  }
+  const addButton=event.target.closest('[data-finder-add]');
+  if(addButton){
+    const item=ingredientFinderMatches.get(String(addButton.dataset.finderAdd));
+    if(!item||!item.missing.length)return;
+    const added=addShoppingIngredients(item.missing.join('\n'),item.recipe.name||'');
+    notify(added+' eksik malzeme alışveriş listene eklendi.');
+  }
+});
+
 
 function render() {
   // Eski yerel kayıtlarda eksik kalan ek sosları geri ekle.
@@ -3007,6 +3120,9 @@ document.getElementById('recipeForm').onsubmit=async e=>{e.preventDefault();let 
 document.getElementById('deleteBtn').onclick=()=>{if(editing&&confirm('Bu tarifi silmek istediğine emin misin?')){recipes=recipes.filter(x=>x.id!==editing);persist();close('formModal');render();notify('Tarif silindi.')}};document.getElementById('editBtn').onclick=()=>{close('detailModal');openForm(detail)};
 document.getElementById('cookModeBtn').onclick=()=>showCookingMode(detail);document.getElementById('cookPrevBtn').onclick=()=>{if(cookStepIndex>0){cookStepIndex--;renderCookStep()}};document.getElementById('cookNextBtn').onclick=()=>{if(cookStepIndex<cookSteps.length){cookStepIndex++;renderCookStep();if(cookStepIndex===cookSteps.length)notify('Tarif tamamlandı! Afiyet olsun.')}};document.getElementById('timerStartBtn').onclick=startTimer;document.getElementById('timerPauseBtn').onclick=()=>pauseTimer();document.getElementById('timerResetBtn').onclick=resetTimer;document.getElementById('timerMinutes').addEventListener('change',()=>{if(!timerRunning)updateTimerFromInputs()});document.getElementById('timerSeconds').addEventListener('change',()=>{if(!timerRunning)updateTimerFromInputs()});
 document.getElementById('suggestBtn').onclick=()=>{let pool=recipes;if(!pool.length){notify('Öneri için önce tarif ekle.');return}let r=pool[Math.floor(Math.random()*pool.length)];showDetail(r.id);notify('Bugünün önerisi: '+r.name)};
+
+document.getElementById('ingredientFinderBtn').setAttribute('aria-controls','ingredientFinderModal');
+
 document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(recipes,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tarif-defteri-yedek.json';a.click();URL.revokeObjectURL(a.href);notify('Yedek dosyan hazır.')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.every(x=>x.name&&x.ingredients&&x.instructions))throw Error();if(confirm('Yedekteki tarifler mevcut tariflerinin yerine yüklensin mi?')){recipes=d;persist();render();notify('Yedek yüklendi.')}}catch{notify('Geçerli bir Tarif Defteri yedeği seç.')}e.target.value=''};
 
 const SUPABASE_URL = 'https://ucvbwmppaxswqgnvxueq.supabase.co';
